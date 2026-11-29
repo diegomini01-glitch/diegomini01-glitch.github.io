@@ -1,0 +1,93 @@
+import { h, append, clear, icon, toast, date, confirmDialog, promptDialog, CHAPTER_LABEL } from '../ui.js';
+import { api } from '../api.js';
+
+export async function render(el, { state }) {
+  if (!state.isAdmin) { append(clear(el), h('p', null, 'Acceso restringido.')); return; }
+  const o = await api.admin.overview();
+  const file = h('input', { type: 'file', accept: 'application/json', 'aria-label': 'Archivo de importación' });
+  const importBtn = h('button', { class: 'btn primary sm', onclick: async () => {
+      const f = file.files?.[0]; if (!f) return toast('Selecciona el archivo JSON generado con build_import.py');
+      importBtn.disabled = true;
+      try {
+        const payload = JSON.parse(await f.text());
+        // import in chunks so large banks stay under request limits
+        const qs = payload.questions || [];
+        let res = await api.admin.import({ topics: payload.topics, concepts: payload.concepts, questions: [], validation_records: [] });
+        const totals = { questions_written: 0, unchanged: 0, conflicts: [] };
+        for (let i = 0; i < qs.length; i += 150) {
+          res = await api.admin.import({ questions: qs.slice(i, i + 150) });
+          totals.questions_written += res.questions_written; totals.unchanged += res.unchanged; totals.conflicts.push(...res.conflicts);
+        }
+        const recs = payload.validation_records || [];
+        let nrec = 0;
+        for (let i = 0; i < recs.length; i += 300) nrec += (await api.admin.import({ validation_records: recs.slice(i, i + 300) })).validation_records;
+        toast(`Importación: ${totals.questions_written} escritas, ${totals.unchanged} sin cambios, ${nrec} registros QA, ${totals.conflicts.length} conflictos`);
+        if (totals.conflicts.length) console.warn('Conflictos', totals.conflicts);
+        render(el, { state });
+      } catch (e) { toast(e.message); } finally { importBtn.disabled = false; }
+    } }, 'Importar');
+
+  const download = async () => {
+    const data = await api.admin.exportQa();
+    const blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
+    const a = h('a', { href: URL.createObjectURL(blob), download: `qa-export-${new Date().toISOString().slice(0, 10)}.json` });
+    document.body.append(a); a.click(); a.remove();
+  };
+
+  append(clear(el), 
+    h('div', { class: 'page-head' }, h('div', null, h('h1', null, 'Administración'), h('p', null, 'Banco de preguntas, validación, incidencias y configuración.')),
+      h('button', { class: 'btn sm', onclick: download }, 'Exportar informe QA')),
+    h('section', { class: 'card' }, h('h2', null, 'Cobertura del banco'),
+      h('div', { class: 'scroll-x' }, h('table', { class: 'simple' },
+        h('thead', null, h('tr', null, ['Módulo', 'Disponibles', 'Estados (versión actual)', 'Desactivadas', 'Dificultad', 'Teoría/Práctica', 'Conceptos cubiertos'].map((t) => h('th', null, t)))),
+        h('tbody', null, o.coverage.map((c) => h('tr', null, h('td', null, CHAPTER_LABEL[c.chapter_id]), h('td', null, c.servable),
+          h('td', { class: 'small' }, JSON.stringify(c.by_status || {})), h('td', null, c.disabled),
+          h('td', { class: 'small' }, JSON.stringify(c.by_difficulty || {})), h('td', { class: 'small' }, JSON.stringify(c.by_kind || {})),
+          h('td', null, `${c.concepts_covered}/${c.concepts}`))))))),
+    h('section', { class: 'card', style: { marginTop: '16px' } }, h('h2', null, `Informes de estudiantes (${o.reports.length})`),
+      o.reports.length ? h('div', { class: 'list' }, o.reports.map((r) => h('div', { class: 'item' },
+        h('div', { class: 'body' }, h('div', { class: 'title small' }, `${r.question_id} v${r.version} · ${date(r.created_at)}`),
+          h('div', { class: 'small' }, r.stem), h('div', { class: 'sub' }, `Motivo: ${r.reason}`)),
+        h('div', { class: 'actions row' },
+          h('button', { class: 'btn sm', onclick: async () => { await api.admin.updateReport(r.id, 'in_review', null); render(el, { state }); } }, 'En revisión'),
+          h('button', { class: 'btn sm danger', onclick: async () => {
+            const ok = await confirmDialog({ title: 'Confirmar error', body: 'La pregunta se desactivará hasta importar una versión corregida y revalidada.', ok: 'Confirmar error', danger: true });
+            if (ok) { await api.admin.updateReport(r.id, 'confirmed_error', 'Confirmado por administración'); render(el, { state }); } } }, 'Error confirmado'),
+          h('button', { class: 'btn sm ghost', onclick: async () => { await api.admin.updateReport(r.id, 'dismissed', null); render(el, { state }); } }, 'Descartar')))))
+        : h('p', { class: 'empty' }, 'No hay informes abiertos.')),
+    h('div', { class: 'grid g2', style: { marginTop: '16px' } },
+      h('section', { class: 'card stack' }, h('h2', null, 'Desactivar o reactivar una pregunta'),
+        (() => {
+          const qid = h('input', { type: 'text', placeholder: 'Q-CH2-0001', 'aria-label': 'Identificador' });
+          return h('div', { class: 'stack' }, qid, h('div', { class: 'row' },
+            h('button', { class: 'btn sm danger', onclick: async () => {
+              const reason = await promptDialog({ title: 'Motivo de la desactivación', placeholder: 'Motivo…' });
+              if (reason) { try { await api.admin.setActive(qid.value.trim(), false, reason); toast('Desactivada'); } catch (e) { toast(e.message); } } } }, 'Desactivar'),
+            h('button', { class: 'btn sm', onclick: async () => { try { await api.admin.setActive(qid.value.trim(), true, null); toast('Reactivada'); } catch (e) { toast(e.message); } } }, 'Reactivar')));
+        })(),
+        h('h2', { style: { marginTop: '10px' } }, 'Importar preguntas validadas'),
+        h('p', { class: 'small muted' }, 'Archivo generado con project/aml/tools/build_import.py desde el repositorio privado. Las versiones existentes no se sobrescriben.'),
+        h('div', { class: 'row' }, file, importBtn)),
+      h('section', { class: 'card stack' }, h('h2', null, 'Estudiantes y adaptaciones de tiempo'),
+        h('div', { class: 'list' }, (o.students || []).map((s) => h('div', { class: 'item' }, h('div', { class: 'body' }, h('div', { class: 'small' }, s.email),
+          h('div', { class: 'sub' }, `Factor de tiempo ×${s.time_factor}${s.is_test_user ? ' · cuenta de pruebas' : ''}`)),
+          h('button', { class: 'btn sm', onclick: async () => {
+            const v = await promptDialog({ title: `Factor de tiempo para ${s.email}`, body: 'Entre 1.00 y 3.00. Se aplica a exámenes nuevos.', placeholder: String(s.time_factor) });
+            if (v) { try { await api.admin.setStudent(s.email, Number(v.replace(',', '.')), s.is_test_user); render(el, { state }); } catch (e) { toast(e.message); } } } }, 'Cambiar'))))),
+        h('h2', { style: { marginTop: '10px' } }, 'Umbrales de aprobado'),
+        h('table', { class: 'simple' }, h('tbody', null, o.chapters_config.map((c) => h('tr', null, h('td', null, CHAPTER_LABEL[c.id]),
+          h('td', null, `${c.pass_total_pct}% global / ${c.pass_chapter_pct}% capítulo`),
+          h('td', null, h('button', { class: 'btn sm ghost', onclick: async () => {
+            const v = await promptDialog({ title: `Umbral de ${CHAPTER_LABEL[c.id]}`, body: 'Formato: global/capítulo, por ejemplo 80/80. Se aplica a intentos nuevos.', placeholder: `${c.pass_total_pct}/${c.pass_chapter_pct}` });
+            const m = /^(\d{1,3})\s*\/\s*(\d{1,3})$/.exec(v || '');
+            if (m) { await api.admin.setThresholds(c.id, Number(m[1]), Number(m[2])); render(el, { state }); } } }, 'Editar')))))))),
+    h('div', { class: 'grid g2', style: { marginTop: '16px' } },
+      h('section', { class: 'card' }, h('h2', null, 'Preguntas con peor rendimiento'),
+        o.question_stats.length ? h('table', { class: 'simple' }, h('tbody', null, o.question_stats.map((q) => h('tr', null, h('td', null, q.question_id),
+          h('td', null, `${q.accuracy}% acierto`), h('td', null, `${q.answers} respuestas`), h('td', null, `${q.timeouts} sin tiempo`)))))
+          : h('p', { class: 'empty' }, 'Aún no hay datos suficientes (se excluyen las cuentas de prueba).')),
+      h('section', { class: 'card' }, h('h2', null, 'Errores técnicos del motor de exámenes'),
+        o.errors.length ? h('div', { class: 'list' }, o.errors.map((e) => h('details', { class: 'item' },
+          h('summary', null, `${date(e.created_at)} · ${e.context}`), h('pre', { class: 'xs', style: { whiteSpace: 'pre-wrap' } }, JSON.stringify(e.detail, null, 1)))))
+          : h('p', { class: 'empty' }, 'Sin errores registrados.')));
+}

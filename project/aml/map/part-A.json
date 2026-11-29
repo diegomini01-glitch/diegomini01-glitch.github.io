@@ -1,0 +1,4934 @@
+[
+ {
+  "concept_id": "C00-PRE-01",
+  "chapter_id": "COMP",
+  "section_id": null,
+  "article": "PREAMBULO",
+  "subsection": "I",
+  "topic_id": "pre_origen",
+  "topic_label": "Origen de la política de prevención del blanqueo",
+  "rule": "La política de prevención del blanqueo de capitales surge a finales de la década de 1980 como reacción a la preocupación por la criminalidad financiera derivada del tráfico de drogas.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   6
+  ],
+  "source_text": "La política de prevención del blanqueo de capitales surge a finales de la década de 1980 como reacción a la creciente preocupación que planteaba la criminalidad financiera derivada del tráfico de drogas.",
+  "importance": 1,
+  "question_suitability": "theory",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C00-PRE-02",
+  "chapter_id": "COMP",
+  "section_id": null,
+  "article": "PREAMBULO",
+  "subsection": "II",
+  "topic_id": "pre_gafi",
+  "topic_label": "Creación del GAFI y sus Recomendaciones",
+  "rule": "La política internacional coordinada se manifestó en la creación en 1989 del GAFI; sus Recomendaciones, aprobadas en 1990, se convirtieron en estándar internacional e inspiraron la Primera Directiva (91/308/CEE, de 10 de junio de 1991).",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [
+   {
+    "concept_id": "C00-PRE-03",
+    "distinction": "1989 creación GAFI / 1990 Recomendaciones / 1991 Primera Directiva frente a la Tercera Directiva 2005/60/CE que transpone esta Ley"
+   }
+  ],
+  "pdf_pages": [
+   6
+  ],
+  "source_text": "cuya más importante manifestación fue la creación en 1989 del Grupo de Acción Financiera (GAFI). Las Recomendaciones del GAFI, aprobadas en 1990, pronto se convirtieron en el estándar internacional en la materia",
+  "importance": 2,
+  "question_suitability": "theory",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C00-PRE-03",
+  "chapter_id": "COMP",
+  "section_id": null,
+  "article": "PREAMBULO",
+  "subsection": "III",
+  "topic_id": "pre_transposicion",
+  "topic_label": "Directivas transpuestas y Reglamento 1781/2006",
+  "rule": "La Ley transpone la Directiva 2005/60/CE (Tercera Directiva, de 26 de octubre de 2005), desarrollada por la Directiva 2006/70/CE (1 de agosto de 2006, sobre «personas del medio político», diligencia simplificada y exención por actividad financiera ocasional o muy limitada), y establece el régimen sancionador del Reglamento (CE) 1781/2006 sobre información del ordenante en transferencias de fondos.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C00-PRE-04"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   6
+  ],
+  "source_text": "la presente Ley transpone la Directiva 2005/60/CE del Parlamento Europeo y del Consejo, de 26 de octubre de 2005, relativa a la prevención de la utilización del sistema financiero para el blanqueo de capitales y para la financiación del terrorismo",
+  "importance": 2,
+  "question_suitability": "theory",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C00-PRE-04",
+  "chapter_id": "COMP",
+  "section_id": null,
+  "article": "PREAMBULO",
+  "subsection": "IV",
+  "topic_id": "pre_norma_minimos",
+  "topic_label": "Tercera Directiva como norma de mínimos",
+  "rule": "La Tercera Directiva incorpora las Recomendaciones del GAFI revisadas en 2003, establece solo un marco general y es una norma de mínimos (art. 5), lo que justifica que la Ley contenga, como la Ley 19/1993, disposiciones más rigurosas que la Directiva.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   6
+  ],
+  "source_text": "la Tercera Directiva es una norma de mínimos, como señala de forma rotunda su artículo 5, que ha de ser reforzada o extendida atendiendo a los concretos riesgos existentes en cada Estado miembro",
+  "importance": 2,
+  "question_suitability": "theory",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C00-PRE-05",
+  "chapter_id": "COMP",
+  "section_id": null,
+  "article": "PREAMBULO",
+  "subsection": "V",
+  "topic_id": "pre_terminologia_prp",
+  "topic_label": "Terminología «personas con responsabilidad pública»",
+  "rule": "Se opta por la locución «personas con responsabilidad pública» para lo que la Directiva denomina «personas del medio político», por ser más exacta y expresiva en castellano; se mantiene en lo posible el régimen vigente para reducir costes de adaptación.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A14-01"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   6,
+   7
+  ],
+  "source_text": "se ha optado por la locución «personas con responsabilidad pública» para aludir a lo que la Directiva denomina «personas del medio político», por entender que aquélla es más exacta y expresiva en castellano",
+  "importance": 2,
+  "question_suitability": "theory",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C00-PRE-06",
+  "chapter_id": "COMP",
+  "section_id": null,
+  "article": "PREAMBULO",
+  "subsection": "VI",
+  "topic_id": "pre_rango_legal",
+  "topic_label": "Elevación de rango del Reglamento de la Ley 19/1993",
+  "rule": "Se elevan de rango previsiones del Reglamento de la Ley 19/1993 (Real Decreto 925/1995, de 9 de junio), dando una Ley más extensa y 'reglamentista', técnica preferida por tratarse de deberes específicos que encuentran mejor acomodo en normas de rango legal.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   7
+  ],
+  "source_text": "se han elevado de rango diversas previsiones contenidas en el Reglamento de la Ley 19/1993, de 28 de diciembre, aprobado por Real Decreto 925/1995, de 9 de junio",
+  "importance": 1,
+  "question_suitability": "theory",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C00-PRE-07",
+  "chapter_id": "COMP",
+  "section_id": null,
+  "article": "PREAMBULO",
+  "subsection": "VII",
+  "topic_id": "pre_unificacion",
+  "topic_label": "Unificación de los regímenes de blanqueo y financiación del terrorismo",
+  "rule": "Se unifican los regímenes preventivos de blanqueo y de financiación del terrorismo, poniendo fin a la dualidad de la Ley 19/1993 y la Ley 12/2003, de 21 de mayo, que había reproducido las obligaciones de prevención; la Ley 12/2003 se mantiene en lo relativo al bloqueo.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C00-PRE-08"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   7
+  ],
+  "source_text": "sin perjuicio de mantener la Ley 12/2003, de 21 de mayo, en lo relativo al bloqueo, se procede a regular de forma unitaria en la presente Ley los aspectos preventivos tanto del blanqueo de capitales como de la financiación del terrorismo",
+  "importance": 2,
+  "question_suitability": "theory",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C00-PRE-08",
+  "chapter_id": "COMP",
+  "section_id": null,
+  "article": "PREAMBULO",
+  "subsection": "VIII",
+  "topic_id": "pre_reparto_competencias",
+  "topic_label": "Bloqueo frente a régimen sancionador preventivo",
+  "rule": "El bloqueo, como decisión operativa, se mantiene en el ámbito del Ministerio del Interior (Comisión de Vigilancia de Actividades de Financiación del Terrorismo acuerda el bloqueo o congelación); la incoación e instrucción de expedientes sancionadores por incumplimiento de obligaciones de prevención se atribuye a la Comisión de Prevención del Blanqueo de Capitales e Infracciones Monetarias, situada en la Secretaría de Estado de Economía y con participación de los supervisores financieros.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [
+   "Ministerio del Interior",
+   "Comisión de Vigilancia de Actividades de Financiación del Terrorismo",
+   "Comisión de Prevención del Blanqueo de Capitales e Infracciones Monetarias",
+   "Secretaría de Estado de Economía"
+  ],
+  "related_concepts": [],
+  "confusable_with": [
+   {
+    "concept_id": "C01-A01-11",
+    "distinction": "La Comisión de Vigilancia (Interior) acuerda bloqueos; la Comisión de Prevención instruye sanciones preventivas y determina países terceros equivalentes"
+   }
+  ],
+  "pdf_pages": [
+   7
+  ],
+  "source_text": "El bloqueo, como decisión operativa, se mantendrá en el ámbito del Ministerio del Interior, atribuyéndose, por el contrario, a la Comisión de Prevención del Blanqueo de Capitales e Infracciones Monetarias, situada orgánicamente en la Secretaría de Estado de Economía",
+  "importance": 2,
+  "question_suitability": "theory",
+  "pending_amendment": false,
+  "notes": "Descripción histórica del Preámbulo (2010); la ubicación orgánica puede haber cambiado en normas posteriores no recogidas aquí."
+ },
+ {
+  "concept_id": "C01-A01-01",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "1",
+  "subsection": "1",
+  "topic_id": "objeto_ley",
+  "topic_label": "Objeto de la Ley",
+  "rule": "La Ley tiene por objeto proteger la integridad del sistema financiero y de otros sectores de actividad económica mediante obligaciones de prevención del blanqueo de capitales y de la financiación del terrorismo.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   7
+  ],
+  "source_text": "La presente Ley tiene por objeto la protección de la integridad del sistema financiero y de otros sectores de actividad económica mediante el establecimiento de obligaciones de prevención del blanqueo de capitales y de la financiación del terrorismo.",
+  "importance": 2,
+  "question_suitability": "theory",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A01-02",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "1",
+  "subsection": "2.a",
+  "topic_id": "def_blanqueo_conversion",
+  "topic_label": "Blanqueo: conversión o transferencia",
+  "rule": "Es blanqueo la conversión o transferencia de bienes, a sabiendas de su procedencia de actividad delictiva, con el propósito de ocultar o encubrir su origen ilícito o de ayudar a los implicados a eludir las consecuencias jurídicas de sus actos.",
+  "conditions": [
+   "Conocimiento de la procedencia delictiva",
+   "Propósito de ocultar/encubrir o de ayudar a eludir consecuencias"
+  ],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [
+   {
+    "concept_id": "C01-A01-03",
+    "distinction": "2.a exige además un propósito (ocultar/ayudar); 2.b es la ocultación misma de naturaleza, origen, localización, etc."
+   }
+  ],
+  "pdf_pages": [
+   7
+  ],
+  "source_text": "La conversión o la transferencia de bienes, a sabiendas de que dichos bienes proceden de una actividad delictiva o de la participación en una actividad delictiva, con el propósito de ocultar o encubrir el origen ilícito de los bienes",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A01-03",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "1",
+  "subsection": "2.b",
+  "topic_id": "def_blanqueo_ocultacion",
+  "topic_label": "Blanqueo: ocultación o encubrimiento",
+  "rule": "Es blanqueo la ocultación o encubrimiento de la naturaleza, origen, localización, disposición, movimiento o propiedad real de bienes o derechos sobre bienes, a sabiendas de su procedencia delictiva.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C01-A01-02"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   7
+  ],
+  "source_text": "La ocultación o el encubrimiento de la naturaleza, el origen, la localización, la disposición, el movimiento o la propiedad real de bienes o derechos sobre bienes, a sabiendas de que dichos bienes proceden de una actividad delictiva",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A01-04",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "1",
+  "subsection": "2.c",
+  "topic_id": "def_blanqueo_adquisicion",
+  "topic_label": "Blanqueo: adquisición, posesión o utilización",
+  "rule": "Es blanqueo la adquisición, posesión o utilización de bienes sabiendo, en el momento de su recepción, que proceden de actividad delictiva.",
+  "conditions": [
+   "El conocimiento debe existir en el momento de la recepción"
+  ],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   7
+  ],
+  "source_text": "La adquisición, posesión o utilización de bienes, a sabiendas, en el momento de la recepción de los mismos, de que proceden de una actividad delictiva",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A01-05",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "1",
+  "subsection": "2.d",
+  "topic_id": "def_blanqueo_participacion",
+  "topic_label": "Blanqueo: participación, asociación, tentativa y ayuda",
+  "rule": "También es blanqueo la participación en las conductas anteriores, la asociación para cometerlas, las tentativas y el hecho de ayudar, instigar o aconsejar a alguien para realizarlas o facilitar su ejecución.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   8
+  ],
+  "source_text": "La participación en alguna de las actividades mencionadas en las letras anteriores, la asociación para cometer este tipo de actos, las tentativas de perpetrarlas y el hecho de ayudar, instigar o aconsejar a alguien para realizarlas o facilitar su ejecución.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A01-06",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "1",
+  "subsection": "2 (párr. 2)",
+  "topic_id": "autoblanqueo",
+  "topic_label": "Autoblanqueo",
+  "rule": "Existe blanqueo aun cuando las conductas sean realizadas por la persona o personas que cometieron la actividad delictiva que generó los bienes.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   8
+  ],
+  "source_text": "Existirá blanqueo de capitales aun cuando las conductas descritas en las letras precedentes sean realizadas por la persona o personas que cometieron la actividad delictiva que haya generado los bienes.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A01-07",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "1",
+  "subsection": "2 (párr. 3)",
+  "topic_id": "def_bienes_procedentes",
+  "topic_label": "Bienes procedentes de una actividad delictiva",
+  "rule": "Son bienes procedentes de actividad delictiva todo tipo de activos cuya adquisición o posesión tenga origen en un delito (materiales o inmateriales, muebles o inmuebles, tangibles o intangibles) y los documentos o instrumentos jurídicos, en cualquier forma incluida la electrónica o digital, que acrediten su propiedad o un derecho sobre ellos, incluida la cuota defraudada en delitos contra la Hacienda Pública.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   8
+  ],
+  "source_text": "con inclusión de la cuota defraudada en el caso de los delitos contra la Hacienda Pública",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A01-08",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "1",
+  "subsection": "2 (párr. 4)",
+  "topic_id": "blanqueo_extraterritorial",
+  "topic_label": "Blanqueo con actividad previa en otro Estado",
+  "rule": "Hay blanqueo aun cuando las actividades que generaron los bienes se desarrollaran en el territorio de otro Estado.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C01-A01-10"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   8
+  ],
+  "source_text": "Se considerará que hay blanqueo de capitales aun cuando las actividades que hayan generado los bienes se hubieran desarrollado en el territorio de otro Estado.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A01-09",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "1",
+  "subsection": "3",
+  "topic_id": "def_financiacion_terrorismo",
+  "topic_label": "Financiación del terrorismo",
+  "rule": "Es financiación del terrorismo el suministro, depósito, distribución o recogida de fondos o bienes, por cualquier medio, directa o indirectamente, con la intención de utilizarlos o con el conocimiento de que se utilizarán, íntegramente o en parte, para cometer cualquiera de los delitos de terrorismo del Código Penal.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [
+   {
+    "concept_id": "C01-A01-02",
+    "distinction": "La FT no exige origen ilícito de los fondos; atiende a su destino (delitos de terrorismo)"
+   }
+  ],
+  "pdf_pages": [
+   8
+  ],
+  "source_text": "se entenderá por financiación del terrorismo el suministro, el depósito, la distribución o la recogida de fondos o bienes, por cualquier medio, de forma directa o indirecta, con la intención de utilizarlos o con el conocimiento de que serán utilizados, íntegramente o en parte",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A01-10",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "1",
+  "subsection": "3 (párr. 2)",
+  "topic_id": "ft_extraterritorial",
+  "topic_label": "Financiación del terrorismo en otro Estado",
+  "rule": "Existe financiación del terrorismo aun cuando el suministro o la recogida de fondos o bienes se hayan desarrollado en el territorio de otro Estado.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   8
+  ],
+  "source_text": "Se considerará que existe financiación del terrorismo aun cuando el suministro o la recogida de fondos o bienes se hayan desarrollado en el territorio de otro Estado.",
+  "importance": 1,
+  "question_suitability": "theory",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A01-11",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "1",
+  "subsection": "4",
+  "topic_id": "paises_terceros_equivalentes",
+  "topic_label": "Países terceros equivalentes: determinación",
+  "rule": "Son países terceros equivalentes los Estados, territorios o jurisdicciones con requisitos equivalentes a los de la legislación española que determine la Comisión de Prevención del Blanqueo de Capitales e Infracciones Monetarias, a propuesta de su Secretaría.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [
+   "Comisión de Prevención del Blanqueo de Capitales e Infracciones Monetarias",
+   "Secretaría de la Comisión"
+  ],
+  "related_concepts": [
+   "C01-A01-12",
+   "C02-A08-04",
+   "C02-A12-03"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   8
+  ],
+  "source_text": "Se considerarán países terceros equivalentes aquellos Estados, territorios o jurisdicciones que, por establecer requisitos equivalentes a los de la legislación española, se determinen por la Comisión de Prevención del Blanqueo de Capitales e Infracciones Monetarias, a propuesta de su Secretaría.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A01-12",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "1",
+  "subsection": "4 (párr. 2-3)",
+  "topic_id": "paises_terceros_equivalentes_lista",
+  "topic_label": "Países terceros equivalentes: irretroactividad y lista",
+  "rule": "La calificación como país tercero equivalente se entiende en todo caso sin efecto retroactivo; la Secretaría General del Tesoro y Financiación Internacional mantiene en su página web una lista actualizada.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [
+   "Secretaría General del Tesoro y Financiación Internacional"
+  ],
+  "related_concepts": [],
+  "confusable_with": [
+   {
+    "concept_id": "C01-A01-11",
+    "distinction": "Quien determina es la Comisión (a propuesta de su Secretaría); quien publica la lista web es la Secretaría General del Tesoro"
+   }
+  ],
+  "pdf_pages": [
+   8
+  ],
+  "source_text": "La calificación como país tercero equivalente de un Estado, territorio o jurisdicción se entenderá en todo caso sin efecto retroactivo.",
+  "importance": 2,
+  "question_suitability": "theory",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A01-13",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "1",
+  "subsection": "5",
+  "topic_id": "def_criptoactivo",
+  "topic_label": "Criptoactivo",
+  "rule": "Criptoactivo es la representación digital de un valor o derecho transferible y almacenable electrónicamente mediante tecnología de registro distribuido o similar (art. 3.1.5 Reglamento (UE) 2023/1114), salvo las categorías del art. 2.2, 2.3 y 2.4 de dicho Reglamento o cuando cumplan requisitos para ser fondos.",
+  "conditions": [],
+  "exceptions": [
+   "Categorías del artículo 2, apartados 2, 3 y 4 del Reglamento (UE) 2023/1114",
+   "Los que cumplan los requisitos para ser considerados fondos"
+  ],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   8
+  ],
+  "source_text": "Se entenderá por criptoactivo aquella representación digital de un valor o de un derecho que puede transferirse y almacenarse electrónicamente, mediante la tecnología de registro distribuido o una tecnología similar",
+  "importance": 2,
+  "question_suitability": "theory",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A01-14",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "1",
+  "subsection": "6",
+  "topic_id": "def_psca",
+  "topic_label": "Proveedor de servicios de criptoactivos",
+  "rule": "Proveedor de servicios de criptoactivos es la persona jurídica u otra empresa que presta profesionalmente servicios de criptoactivos a clientes y está autorizada (art. 3.1.15 Reglamento (UE) 2023/1114), cuando presta servicios del art. 3.1.16, salvo el asesoramiento sobre criptoactivos (art. 3.1.16.h).",
+  "conditions": [],
+  "exceptions": [
+   "Asesoramiento sobre criptoactivos (art. 3.1.16.h Reglamento (UE) 2023/1114)"
+  ],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C01-A02-27"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   8
+  ],
+  "source_text": "con la excepción de la prestación de asesoramiento sobre criptoactivos a que se refiere el artículo 3, apartado 1, punto 16, letra h), de dicho Reglamento (UE)",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A01-15",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "1",
+  "subsection": "7",
+  "topic_id": "def_direccion_autoalojada",
+  "topic_label": "Dirección autoalojada",
+  "rule": "Dirección autoalojada es la definida en el artículo 3, punto 20, del Reglamento (UE) 2023/1113 (información que acompaña a transferencias de fondos y de determinados criptoactivos).",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   8
+  ],
+  "source_text": "Se entenderá por dirección autoalojada aquella dirección definida en el artículo 3, punto 20, del Reglamento (UE) 2023/1113",
+  "importance": 1,
+  "question_suitability": "low",
+  "pending_amendment": false,
+  "notes": "Solo remisión; el PDF no reproduce el contenido de la definición."
+ },
+ {
+  "concept_id": "C01-A02-01",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.a",
+  "topic_id": "so_entidades_credito",
+  "topic_label": "Sujeto obligado: Entidades de crédito",
+  "rule": "Es sujeto obligado (art. 2.1.a): Las entidades de crédito.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C01-A02-32"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   8
+  ],
+  "source_text": "Las entidades de crédito.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Entidad financiera a efectos de la Ley (art. 2.4)."
+ },
+ {
+  "concept_id": "C01-A02-02",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.b",
+  "topic_id": "so_aseguradoras_vida",
+  "topic_label": "Sujeto obligado: Aseguradoras de vida y corredores",
+  "rule": "Es sujeto obligado (art. 2.1.b): Las entidades aseguradoras autorizadas para operar en el ramo de vida u otros seguros relacionados con inversiones y los corredores de seguros cuando actúen en relación con seguros de vida u otros servicios relacionados con inversiones, con las excepciones reglamentarias.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C01-A02-32"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   8,
+   9
+  ],
+  "source_text": "Las entidades aseguradoras autorizadas para operar en el ramo de vida u otros seguros relacionados con inversiones y los corredores de seguros cuando actúen en relación",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Solo ramo de vida u otros seguros relacionados con inversiones; no seguros de no vida. Entidad financiera a efectos de la Ley (art. 2.4)."
+ },
+ {
+  "concept_id": "C01-A02-03",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.c",
+  "topic_id": "so_esi",
+  "topic_label": "Sujeto obligado: Empresas de servicios de inversión",
+  "rule": "Es sujeto obligado (art. 2.1.c): Las empresas de servicios de inversión.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C01-A02-32"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   9
+  ],
+  "source_text": "Las empresas de servicios de inversión.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Entidad financiera a efectos de la Ley (art. 2.4)."
+ },
+ {
+  "concept_id": "C01-A02-04",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.d",
+  "topic_id": "so_sgiic",
+  "topic_label": "Sujeto obligado: Gestoras de IIC y sociedades de inversión",
+  "rule": "Es sujeto obligado (art. 2.1.d): Las sociedades gestoras de instituciones de inversión colectiva y las sociedades de inversión cuya gestión no esté encomendada a una sociedad gestora.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C01-A02-32"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   9
+  ],
+  "source_text": "Las sociedades gestoras de instituciones de inversión colectiva y las sociedades de inversión cuya gestión no esté encomendada a una sociedad gestora.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Entidad financiera a efectos de la Ley (art. 2.4)."
+ },
+ {
+  "concept_id": "C01-A02-05",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.e",
+  "topic_id": "so_gestoras_pensiones",
+  "topic_label": "Sujeto obligado: Gestoras de fondos de pensiones",
+  "rule": "Es sujeto obligado (art. 2.1.e): Las entidades gestoras de fondos de pensiones.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C01-A02-32"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   9
+  ],
+  "source_text": "Las entidades gestoras de fondos de pensiones.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Entidad financiera a efectos de la Ley (art. 2.4)."
+ },
+ {
+  "concept_id": "C01-A02-06",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.f",
+  "topic_id": "so_capital_riesgo",
+  "topic_label": "Sujeto obligado: Gestoras de capital-riesgo y SCR",
+  "rule": "Es sujeto obligado (art. 2.1.f): Las sociedades gestoras de entidades de capital-riesgo y las sociedades de capital-riesgo cuya gestión no esté encomendada a una sociedad gestora.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C01-A02-32"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   9
+  ],
+  "source_text": "Las sociedades gestoras de entidades de capital-riesgo y las sociedades de capital-riesgo cuya gestión no esté encomendada a una sociedad gestora.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Entidad financiera a efectos de la Ley (art. 2.4)."
+ },
+ {
+  "concept_id": "C01-A02-07",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.g",
+  "topic_id": "so_sgr",
+  "topic_label": "Sujeto obligado: Sociedades de garantía recíproca",
+  "rule": "Es sujeto obligado (art. 2.1.g): Las sociedades de garantía recíproca.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C01-A02-32"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   9
+  ],
+  "source_text": "Las sociedades de garantía recíproca.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Entidad financiera a efectos de la Ley (art. 2.4)."
+ },
+ {
+  "concept_id": "C01-A02-08",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.h",
+  "topic_id": "so_dinero_electronico_pago",
+  "topic_label": "Sujeto obligado: Entidades de dinero electrónico y de pago",
+  "rule": "Es sujeto obligado (art. 2.1.h): Las entidades de dinero electrónico, las entidades de pago y las personas físicas y jurídicas a las que se refieren los artículos 14 y 15 del Real Decreto Ley 19/2018, de 23 de noviembre",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C01-A02-32"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   9
+  ],
+  "source_text": "Las entidades de dinero electrónico, las entidades de pago y las personas físicas y jurídicas a las que se refieren los artículos 14 y 15 del Real Decreto Ley 19/2018, de 23 de noviembre",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Pueden excluirse total o parcialmente por reglamento si presentan bajo riesgo (art. 2.3). Entidad financiera a efectos de la Ley (art. 2.4)."
+ },
+ {
+  "concept_id": "C01-A02-09",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.i",
+  "topic_id": "so_cambio_moneda",
+  "topic_label": "Sujeto obligado: Cambio de moneda profesional",
+  "rule": "Es sujeto obligado (art. 2.1.i): Las personas que ejerzan profesionalmente actividades de cambio de moneda.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C01-A02-32"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   9
+  ],
+  "source_text": "Las personas que ejerzan profesionalmente actividades de cambio de moneda.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Entidad financiera a efectos de la Ley (art. 2.4)."
+ },
+ {
+  "concept_id": "C01-A02-10",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.j",
+  "topic_id": "so_servicios_postales",
+  "topic_label": "Sujeto obligado: Servicios postales (giro o transferencia)",
+  "rule": "Es sujeto obligado (art. 2.1.j): Los servicios postales respecto de las actividades de giro o transferencia.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   9
+  ],
+  "source_text": "Los servicios postales respecto de las actividades de giro o transferencia.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "No son entidad financiera a efectos del art. 2.4 (solo a)–i) y z))."
+ },
+ {
+  "concept_id": "C01-A02-11",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.k",
+  "topic_id": "so_intermediacion_prestamos",
+  "topic_label": "Sujeto obligado: Intermediación y concesión de préstamos sin autorización como EFC",
+  "rule": "Es sujeto obligado (art. 2.1.k): Las personas dedicadas profesionalmente a la intermediación en la concesión de préstamos o créditos, quienes sin autorización como establecimientos financieros de crédito desarrollen profesionalmente alguna actividad del artículo 6.1 de la Ley 5/2015, de 27 de abril, o actividades de concesión de préstamos de la Ley 5/2019, de 15 de marzo.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   9
+  ],
+  "source_text": "así como aquellas que, sin haber obtenido la autorización como establecimientos financieros de crédito, desarrollen profesionalmente alguna actividad prevista en el artículo 6.1 de la Ley 5/2015, de 27 de abril",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Incluye también la concesión de préstamos de la Ley 5/2019 (crédito inmobiliario)."
+ },
+ {
+  "concept_id": "C01-A02-12",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.l",
+  "topic_id": "so_inmobiliarios",
+  "topic_label": "Sujeto obligado: promotores y agentes inmobiliarios",
+  "rule": "Son sujetos obligados los promotores inmobiliarios y quienes ejerzan profesionalmente agencia, comisión o intermediación en compraventa de inmuebles o en arrendamientos que impliquen una transacción por una renta total anual igual o superior a 120.000 euros o una renta mensual igual o superior a 10.000 euros.",
+  "conditions": [
+   "En arrendamientos, solo si la renta alcanza alguno de los umbrales"
+  ],
+  "exceptions": [],
+  "thresholds": [
+   "Arrendamiento: renta total anual igual o superior a 120.000 euros",
+   "Arrendamiento: renta mensual igual o superior a 10.000 euros"
+  ],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   9
+  ],
+  "source_text": "arrendamientos de bienes inmuebles que impliquen una transacción por una renta total anual igual o superior a 120.000 euros o una renta mensual igual o superior a 10.000 euros.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Los umbrales se aplican a la intermediación en arrendamientos; la compraventa y la promoción no llevan umbral en el texto."
+ },
+ {
+  "concept_id": "C01-A02-13",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.m",
+  "topic_id": "so_auditores_asesores_fiscales",
+  "topic_label": "Sujeto obligado: Auditores, contables externos y asesores fiscales",
+  "rule": "Es sujeto obligado (art. 2.1.m): Los auditores de cuentas, contables externos, asesores fiscales y cualquier otra persona que se comprometa a prestar de manera directa o a través de otras personas relacionadas, ayuda material, asistencia o asesoramiento en cuestiones fiscales como actividad empresarial o profesional principal.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   9
+  ],
+  "source_text": "Los auditores de cuentas, contables externos, asesores fiscales y cualquier otra persona que se comprometa a prestar de manera directa o a través de otras personas relacionadas, ayuda material, asistencia o asesoramiento en cuestiones fiscales como actividad empresarial o profesional principal.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Para 'otras personas' de asesoramiento fiscal se exige que sea su actividad empresarial o profesional principal."
+ },
+ {
+  "concept_id": "C01-A02-14",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.n",
+  "topic_id": "so_notarios_registradores",
+  "topic_label": "Sujeto obligado: Notarios y registradores",
+  "rule": "Es sujeto obligado (art. 2.1.n): Los notarios y los registradores de la propiedad, mercantiles y de bienes muebles.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   9
+  ],
+  "source_text": "Los notarios y los registradores de la propiedad, mercantiles y de bienes muebles.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A02-15",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.ñ",
+  "topic_id": "so_abogados",
+  "topic_label": "Sujeto obligado: abogados, procuradores y profesionales independientes",
+  "rule": "Abogados, procuradores u otros profesionales independientes son sujetos obligados solo cuando participen en la concepción, realización o asesoramiento de operaciones por cuenta de clientes relativas a: compraventa de inmuebles o entidades comerciales; gestión de fondos, valores u otros activos; apertura o gestión de cuentas corrientes, de ahorro o de valores; organización de aportaciones para crear, hacer funcionar o gestionar empresas; creación, funcionamiento o gestión de fideicomisos (trusts), sociedades o estructuras análogas; o cuando actúen por cuenta de clientes en cualquier operación financiera o inmobiliaria.",
+  "conditions": [
+   "Solo en las operaciones enumeradas o cuando actúen por cuenta de clientes en operaciones financieras o inmobiliarias"
+  ],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [
+   {
+    "concept_id": "C01-A02-13",
+    "distinction": "Los asesores fiscales (2.1.m) son sujetos obligados por su actividad; los abogados (2.1.ñ) solo en determinadas operaciones"
+   }
+  ],
+  "pdf_pages": [
+   9
+  ],
+  "source_text": "Los abogados, procuradores u otros profesionales independientes cuando participen en la concepción, realización o asesoramiento de operaciones por cuenta de clientes relativas a la compraventa de bienes inmuebles o entidades comerciales",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A02-16",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.o",
+  "topic_id": "so_tcsp",
+  "topic_label": "Sujeto obligado: proveedores de servicios a sociedades y fideicomisos",
+  "rule": "Son sujetos obligados quienes profesionalmente y por cuenta de terceros: constituyan sociedades u otras personas jurídicas; ejerzan funciones de dirección, secretario no consejero o asesoría externa, o dispongan que otro las ejerza; faciliten domicilio social o dirección comercial, postal, administrativa y servicios afines; ejerzan de fiduciario en un trust o instrumento similar o dispongan que otro lo haga; o ejerzan funciones de accionista por cuenta de otra persona o dispongan que otro lo haga, salvo respecto de sociedades cotizadas en un mercado regulado de la UE sujetas a requisitos de información acordes con el Derecho de la Unión o normas internacionales equivalentes.",
+  "conditions": [],
+  "exceptions": [
+   "Funciones de accionista respecto de sociedades cotizadas en mercado regulado de la UE con requisitos de transparencia adecuados"
+  ],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   9
+  ],
+  "source_text": "o ejercer funciones de accionista por cuenta de otra persona, exceptuando las sociedades que coticen en un mercado regulado de la Unión Europea y que estén sujetas a requisitos de información acordes con el Derecho de la Unión",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A02-17",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.p",
+  "topic_id": "so_casinos",
+  "topic_label": "Sujeto obligado: Casinos de juego",
+  "rule": "Es sujeto obligado (art. 2.1.p): Los casinos de juego.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   9
+  ],
+  "source_text": "Los casinos de juego.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A02-18",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.q",
+  "topic_id": "so_joyas_metales",
+  "topic_label": "Sujeto obligado: Comercio de joyas, piedras y metales preciosos",
+  "rule": "Es sujeto obligado (art. 2.1.q): Las personas que comercien profesionalmente con joyas, piedras o metales preciosos.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   9
+  ],
+  "source_text": "Las personas que comercien profesionalmente con joyas, piedras o metales preciosos.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A02-19",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.r",
+  "topic_id": "so_arte_antiguedades",
+  "topic_label": "Sujeto obligado: comercio de arte y antigüedades",
+  "rule": "Son sujetos obligados quienes comercien profesionalmente con objetos de arte o antigüedades o actúen como intermediarios en ese comercio, y quienes almacenen o comercien con ellos o intermedien cuando lo hagan en puertos francos.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   9,
+   10
+  ],
+  "source_text": "Las personas que comercien profesionalmente con objetos de arte o antigüedades o actúen como intermediarios en el comercio de objetos de arte o antigüedades",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "El texto no establece umbral cuantitativo para esta letra."
+ },
+ {
+  "concept_id": "C01-A02-20",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.s",
+  "topic_id": "so_oferta_restitucion_precio",
+  "topic_label": "Sujeto obligado: Contratación de bienes con oferta de restitución del precio",
+  "rule": "Es sujeto obligado (art. 2.1.s): Las personas que ejerzan profesionalmente las actividades a que se refiere el artículo 1 de la Ley 43/2007, de 13 de diciembre",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   10
+  ],
+  "source_text": "Las personas que ejerzan profesionalmente las actividades a que se refiere el artículo 1 de la Ley 43/2007, de 13 de diciembre",
+  "importance": 1,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A02-21",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.t",
+  "topic_id": "so_transporte_fondos",
+  "topic_label": "Sujeto obligado: Depósito, custodia o transporte de fondos",
+  "rule": "Es sujeto obligado (art. 2.1.t): Las personas que ejerzan actividades de depósito, custodia o transporte profesional de fondos o medios de pago.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   10
+  ],
+  "source_text": "Las personas que ejerzan actividades de depósito, custodia o transporte profesional de fondos o medios de pago.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A02-22",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.u",
+  "topic_id": "so_juego",
+  "topic_label": "Sujeto obligado: loterías y juegos de azar",
+  "rule": "Son sujetos obligados los responsables de gestión, explotación y comercialización de loterías u otros juegos de azar presenciales o electrónicos, informáticos, telemáticos e interactivos; en loterías, apuestas mutuas deportivo-benéficas, concursos, bingos y máquinas recreativas tipo “B”, únicamente respecto de las operaciones de pago de premios.",
+  "conditions": [
+   "Loterías, apuestas mutuas deportivo-benéficas, concursos, bingos y máquinas tipo B: solo pago de premios"
+  ],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A07-15",
+   "C02-A07-16",
+   "C01-A02-30"
+  ],
+  "confusable_with": [
+   {
+    "concept_id": "C01-A02-17",
+    "distinction": "Los casinos (2.1.p) son sujetos obligados por toda su actividad, no solo por el pago de premios"
+   }
+  ],
+  "pdf_pages": [
+   10
+  ],
+  "source_text": "En el caso de loterías, apuestas mutuas deportivo-benéficas, concursos, bingos y máquinas recreativas tipo “B” únicamente respecto de las operaciones de pago de premios.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A02-23",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.v",
+  "topic_id": "so_personas_fisicas_movimientos",
+  "topic_label": "Sujeto obligado: Personas físicas que muevan medios de pago",
+  "rule": "Es sujeto obligado (art. 2.1.v): Las personas físicas que realicen movimientos de medios de pago, en los términos establecidos en el artículo 34.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   10
+  ],
+  "source_text": "Las personas físicas que realicen movimientos de medios de pago, en los términos establecidos en el artículo 34.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Remisión al art. 34."
+ },
+ {
+  "concept_id": "C01-A02-24",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.w",
+  "topic_id": "so_comercio_bienes",
+  "topic_label": "Sujeto obligado: Comerciantes profesionales de bienes",
+  "rule": "Es sujeto obligado (art. 2.1.w): Las personas que comercien profesionalmente con bienes, en los términos establecidos en el artículo 38.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   10
+  ],
+  "source_text": "Las personas que comercien profesionalmente con bienes, en los términos establecidos en el artículo 38.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Remisión al art. 38."
+ },
+ {
+  "concept_id": "C01-A02-25",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.x",
+  "topic_id": "so_fundaciones_asociaciones",
+  "topic_label": "Sujeto obligado: Fundaciones y asociaciones",
+  "rule": "Es sujeto obligado (art. 2.1.x): Las fundaciones y asociaciones, en los términos establecidos en el artículo 39.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   10
+  ],
+  "source_text": "Las fundaciones y asociaciones, en los términos establecidos en el artículo 39.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Remisión al art. 39."
+ },
+ {
+  "concept_id": "C01-A02-26",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.y",
+  "topic_id": "so_gestores_sistemas_pago",
+  "topic_label": "Sujeto obligado: Gestores de sistemas de pago, compensación y tarjetas",
+  "rule": "Es sujeto obligado (art. 2.1.y): Los gestores de sistemas de pago y de compensación y liquidación de valores y productos financieros derivados, así como los gestores de tarjetas de crédito o debito emitidas por otras entidades, en los términos establecidos en el artículo 40.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   10
+  ],
+  "source_text": "Los gestores de sistemas de pago y de compensación y liquidación de valores y productos financieros derivados, así como los gestores de tarjetas de crédito o debito emitidas por otras entidades, en los términos establecidos en el artículo 40.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Remisión al art. 40."
+ },
+ {
+  "concept_id": "C01-A02-27",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1.z",
+  "topic_id": "so_psca",
+  "topic_label": "Sujeto obligado: Proveedores de servicios de criptoactivos",
+  "rule": "Es sujeto obligado (art. 2.1.z): Los proveedores de servicios de criptoactivos.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C01-A02-32"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   10
+  ],
+  "source_text": "Los proveedores de servicios de criptoactivos.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Son entidad financiera (art. 2.4). Entidad financiera a efectos de la Ley (art. 2.4)."
+ },
+ {
+  "concept_id": "C01-A02-28",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "1 (párr. final)",
+  "topic_id": "so_no_residentes",
+  "topic_label": "No residentes que operan en España",
+  "rule": "Están sujetos a la Ley las personas o entidades no residentes que, a través de sucursales o agentes o mediante prestación de servicios sin establecimiento permanente, desarrollen en España actividades de igual naturaleza a las de los sujetos obligados.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   10
+  ],
+  "source_text": "Se entenderán sujetas a la presente Ley las personas o entidades no residentes que, a través de sucursales o agentes o mediante prestación de servicios sin establecimiento permanente, desarrollen en España actividades de igual naturaleza",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A02-29",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "2",
+  "topic_id": "so_empleados_pj",
+  "topic_label": "Personas físicas empleadas por una persona jurídica",
+  "rule": "Son sujetos obligados las personas físicas o jurídicas que desarrollan las actividades del apartado 1; cuando las personas físicas actúen como empleados de una persona jurídica o le presten servicios permanentes o esporádicos, las obligaciones recaen sobre la persona jurídica respecto de los servicios prestados.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   10
+  ],
+  "source_text": "cuando las personas físicas actúen en calidad de empleados de una persona jurídica, o le presten servicios permanentes o esporádicos, las obligaciones impuestas por esta Ley recaerán sobre dicha persona jurídica respecto de los servicios prestados.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A02-30",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "3",
+  "topic_id": "so_exclusiones",
+  "topic_label": "Exclusiones reglamentarias de sujetos obligados",
+  "rule": "Por reglamento podrán excluirse quienes realicen actividades financieras con carácter ocasional o de manera muy limitada cuando exista escaso riesgo; también podrán excluirse, total o parcialmente, juegos de azar y sujetos obligados de la letra h) que presenten un bajo riesgo de blanqueo y de financiación del terrorismo.",
+  "conditions": [
+   "Actividad financiera ocasional o muy limitada con escaso riesgo",
+   "Juegos de azar y sujetos de la letra h) con bajo riesgo (exclusión total o parcial)"
+  ],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C01-A02-08",
+   "C01-A02-22"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   10
+  ],
+  "source_text": "Reglamentariamente podrán excluirse aquellas personas que realicen actividades financieras con carácter ocasional o de manera muy limitada cuando exista escaso riesgo de blanqueo de capitales o de financiación del terrorismo.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "La exclusión exige norma reglamentaria; la Ley no la opera directamente."
+ },
+ {
+  "concept_id": "C01-A02-31",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "2 (párr. 2)",
+  "topic_id": "so_agentes",
+  "topic_label": "Operaciones a través de agentes o intermediarios",
+  "rule": "Los sujetos obligados quedan sometidos a las obligaciones de la Ley respecto de las operaciones realizadas a través de sus agentes u otras personas que actúen como mediadores o intermediarios.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A08-07"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   10
+  ],
+  "source_text": "Los sujetos obligados quedarán, asimismo, sometidos a las obligaciones establecidas en la presente Ley respecto de las operaciones realizadas a través de agentes u otras personas que actúen como mediadores o intermediarios de aquéllos.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A02-32",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "4",
+  "topic_id": "entidades_financieras",
+  "topic_label": "Concepto de entidad financiera",
+  "rule": "A efectos de la Ley son entidades financieras los sujetos obligados de las letras a) a i) y de la letra z) del artículo 2.1.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A13-03",
+   "C02-A07-17"
+  ],
+  "confusable_with": [
+   {
+    "concept_id": "C01-A02-10",
+    "distinction": "Los servicios postales (j) y los intermediarios de préstamos (k) no son entidades financieras a estos efectos"
+   }
+  ],
+  "pdf_pages": [
+   10
+  ],
+  "source_text": "se considerarán entidades financieras los sujetos obligados mencionados en las letras a) a i) y en la letra z) del apartado 1 de este artículo.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C01-A02-33",
+  "chapter_id": "CH1",
+  "section_id": null,
+  "article": "2",
+  "subsection": "5",
+  "topic_id": "registro_derechos_emision",
+  "topic_label": "Administrador nacional del registro de derechos de emisión",
+  "rule": "Al administrador nacional del registro de derechos de emisión (Ley 1/2005) se le aplican, con las excepciones reglamentarias, las obligaciones de información y de control interno de los capítulos III y IV.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   10
+  ],
+  "source_text": "Serán aplicables al administrador nacional del registro de derechos de emisión previsto en la Ley 1/2005, de 9 de marzo",
+  "importance": 1,
+  "question_suitability": "theory",
+  "pending_amendment": false,
+  "notes": "Solo capítulos III y IV (información y control interno), no el capítulo II de diligencia debida."
+ },
+ {
+  "concept_id": "C02-A03-01",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "3",
+  "subsection": "1",
+  "topic_id": "identificacion_formal",
+  "topic_label": "Obligación de identificación formal",
+  "rule": "Los sujetos obligados identificarán a cuantas personas físicas o jurídicas pretendan establecer relaciones de negocio o intervenir en cualesquiera operaciones.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A07-01"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   10
+  ],
+  "source_text": "Los sujetos obligados identificarán a cuantas personas físicas o jurídicas pretendan establecer relaciones de negocio o intervenir en cualesquiera operaciones.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "La identificación formal (art. 3) no está entre las medidas cuyo grado puede modularse por riesgo (art. 7.1 se refiere a arts. 4, 5 y 6)."
+ },
+ {
+  "concept_id": "C02-A03-02",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "3",
+  "subsection": "1 (párr. 2)",
+  "topic_id": "prohibicion_anonimas",
+  "topic_label": "Prohibición de relaciones no identificadas y cuentas anónimas",
+  "rule": "En ningún caso se mantendrán relaciones o se realizarán operaciones con personas no debidamente identificadas; queda prohibida la apertura, contratación o mantenimiento de cuentas, libretas de ahorro, cajas de seguridad, activos o instrumentos numerados, cifrados, anónimos o con nombres ficticios.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   11
+  ],
+  "source_text": "Queda prohibida, en particular, la apertura, contratación o mantenimiento de cuentas, libretas de ahorro, cajas de seguridad, activos o instrumentos numerados, cifrados, anónimos o con nombres ficticios.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A03-03",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "3",
+  "subsection": "2",
+  "topic_id": "comprobacion_identidad",
+  "topic_label": "Comprobación previa mediante documentos fehacientes",
+  "rule": "Con carácter previo a la relación de negocios o a cualquier operación, los sujetos obligados comprobarán la identidad de los intervinientes mediante documentos fehacientes; los documentos fehacientes se determinan reglamentariamente.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [
+   "Con carácter previo a la relación de negocios o a la operación"
+  ],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   11
+  ],
+  "source_text": "Con carácter previo al establecimiento de la relación de negocios o a la ejecución de cualesquiera operaciones, los sujetos obligados comprobarán la identidad de los intervinientes mediante documentos fehacientes.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A03-04",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "3",
+  "subsection": "2",
+  "topic_id": "comprobacion_diferida_art12",
+  "topic_label": "Imposibilidad inicial de comprobar: remisión al art. 12",
+  "rule": "Si no puede comprobarse la identidad mediante documentos fehacientes en un primer momento, podrá aplicarse el artículo 12 (operaciones no presenciales), salvo que existan elementos de riesgo en la operación.",
+  "conditions": [],
+  "exceptions": [
+   "No cabe si existen elementos de riesgo en la operación"
+  ],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A12-01"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   11
+  ],
+  "source_text": "En el supuesto de no poder comprobar la identidad de los intervinientes mediante documentos fehacientes en un primer momento, se podrá contemplar lo establecido en el artículo 12, salvo que existan elementos de riesgo en la operación.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A03-05",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "3",
+  "subsection": "3",
+  "topic_id": "seguro_vida_tomador",
+  "topic_label": "Seguro de vida: identidad del tomador",
+  "rule": "En seguro de vida, la identidad del tomador se comprueba con carácter previo a la celebración del contrato.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [
+   "Antes de la celebración del contrato"
+  ],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [
+   {
+    "concept_id": "C02-A03-06",
+    "distinction": "Tomador: antes del contrato; beneficiario: antes del pago o del ejercicio de rescate, anticipo o pignoración"
+   }
+  ],
+  "pdf_pages": [
+   11
+  ],
+  "source_text": "En el ámbito del seguro de vida, la comprobación de la identidad del tomador deberá realizarse con carácter previo a la celebración del contrato.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A03-06",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "3",
+  "subsection": "3",
+  "topic_id": "seguro_vida_beneficiario",
+  "topic_label": "Seguro de vida: identidad del beneficiario",
+  "rule": "La identidad del beneficiario del seguro de vida se comprueba en todo caso antes del pago de la prestación o del ejercicio de los derechos de rescate, anticipo o pignoración conferidos por la póliza.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [
+   "Antes del pago de la prestación o del ejercicio de rescate, anticipo o pignoración"
+  ],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A14-21"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   11
+  ],
+  "source_text": "La comprobación de la identidad del beneficiario del seguro de vida deberá realizarse en todo caso con carácter previo al pago de la prestación derivada del contrato o al ejercicio de los derechos de rescate, anticipo o pignoración conferidos por la póliza.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04-01",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4",
+  "subsection": "1",
+  "topic_id": "tr_identificacion",
+  "topic_label": "Identificación y comprobación del titular real",
+  "rule": "Los sujetos obligados identificarán al titular real y adoptarán medidas adecuadas para comprobar su identidad con carácter previo al establecimiento de relaciones de negocio o a la ejecución de cualesquiera operaciones.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [
+   "Con carácter previo a la relación de negocios o a la operación"
+  ],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [
+   {
+    "concept_id": "C02-A03-03",
+    "distinction": "Para el cliente se exige comprobación mediante documentos fehacientes; para el titular real, 'medidas adecuadas'"
+   }
+  ],
+  "pdf_pages": [
+   11
+  ],
+  "source_text": "Los sujetos obligados identificarán al titular real y adoptarán medidas adecuadas a fin de comprobar su identidad con carácter previo al establecimiento de relaciones de negocio o a la ejecución de cualesquiera operaciones.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04-02",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4",
+  "subsection": "2.a",
+  "topic_id": "tr_por_cuenta",
+  "topic_label": "Titular real: persona por cuya cuenta se actúa",
+  "rule": "Es titular real la persona o personas físicas por cuya cuenta se pretenda establecer una relación de negocios o intervenir en cualesquiera operaciones.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A04-12"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   11
+  ],
+  "source_text": "La persona o personas físicas por cuya cuenta se pretenda establecer una relación de negocios o intervenir en cualesquiera operaciones.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04-03",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4",
+  "subsection": "2.b",
+  "topic_id": "tr_umbral_25",
+  "topic_label": "Titular real: participación superior al 25 por ciento",
+  "rule": "Es titular real la persona física que en último término posea o controle, directa o indirectamente, un porcentaje superior al 25 por ciento del capital o de los derechos de voto de una persona jurídica.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [
+   "Porcentaje superior al 25 por ciento del capital o de los derechos de voto"
+  ],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [
+   {
+    "concept_id": "C02-A04-06",
+    "distinction": "Exactamente el 25 por ciento no basta: debe ser superior al 25 por ciento; si nadie lo supera ni controla por otros medios, se considera titular real al administrador"
+   }
+  ],
+  "pdf_pages": [
+   11
+  ],
+  "source_text": "posean o controlen, directa o indirectamente, un porcentaje superior al 25 por ciento del capital o de los derechos de voto de una persona jurídica",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Umbral estricto: 'superior al 25 por ciento' (no 'igual o superior')."
+ },
+ {
+  "concept_id": "C02-A04-04",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4",
+  "subsection": "2.b",
+  "topic_id": "tr_control_otros_medios",
+  "topic_label": "Titular real: control por otros medios",
+  "rule": "También es titular real quien por otros medios ejerza el control, directo o indirecto, de una persona jurídica; para determinar el control se aplican, entre otros, los criterios del artículo 42 del Código de Comercio, y son indicadores de control por otros medios, entre otros, los del artículo 22 (1) a (5) de la Directiva 2013/34/UE.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A04-03"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   11
+  ],
+  "source_text": "A efectos de la determinación del control serán de aplicación, entre otros, los criterios establecidos en el artículo 42 del Código de Comercio.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04-05",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4",
+  "subsection": "2.b",
+  "topic_id": "tr_excepcion_cotizadas",
+  "topic_label": "Titular real: excepción de sociedades cotizadas",
+  "rule": "Se exceptúan de la regla del titular real por participación o control las sociedades que coticen en un mercado regulado y estén sujetas a requisitos de información acordes con el Derecho de la Unión o a normas internacionales equivalentes que garanticen la transparencia sobre la propiedad.",
+  "conditions": [],
+  "exceptions": [
+   "Cotizadas en mercado regulado con requisitos de transparencia equivalentes"
+  ],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [
+   {
+    "concept_id": "C01-A02-16",
+    "distinction": "En art. 4.2.b se habla de 'mercado regulado' sin más; en art. 2.1.o se exige 'mercado regulado de la Unión Europea'"
+   }
+  ],
+  "pdf_pages": [
+   11
+  ],
+  "source_text": "Se exceptúan las sociedades que coticen en un mercado regulado y que estén sujetas a requisitos de información acordes con el Derecho de la Unión o a normas internacionales equivalentes que garanticen la adecuada transparencia de la información sobre la propiedad.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04-06",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4",
+  "subsection": "2.b bis",
+  "topic_id": "tr_administrador",
+  "topic_label": "Titular real por defecto: el administrador",
+  "rule": "Cuando ninguna persona física posea o controle más del 25 por ciento del capital o de los derechos de voto, ni ejerza el control por otros medios, se considera que ejerce el control el administrador o administradores.",
+  "conditions": [
+   "Inexistencia de persona física con más del 25 por ciento o con control por otros medios"
+  ],
+  "exceptions": [],
+  "thresholds": [
+   "Porcentaje superior al 25 por ciento (referencia negativa)"
+  ],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A04-03",
+   "C02-A04-07"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   11
+  ],
+  "source_text": "se considerará que ejerce dicho control el administrador o administradores.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04-07",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4",
+  "subsection": "2.b bis",
+  "topic_id": "tr_administrador_pj",
+  "topic_label": "Administrador persona jurídica",
+  "rule": "Si el administrador designado es una persona jurídica, se entiende que el control lo ejerce la persona física nombrada por el administrador persona jurídica.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A04-06"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   11
+  ],
+  "source_text": "Cuando el administrador designado fuera una persona jurídica, se entenderá que el control es ejercido por la persona física nombrada por el administrador persona jurídica.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04-08",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4",
+  "subsection": "2.b bis",
+  "topic_id": "tr_administrador_verificacion",
+  "topic_label": "Verificación y registro de dificultades",
+  "rule": "En el supuesto del administrador como titular real, los sujetos obligados verificarán su identidad y consignarán las medidas tomadas y las dificultades encontradas durante la verificación.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A04-06"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   11
+  ],
+  "source_text": "Los sujetos obligados verificarán su identidad y consignarán las medidas tomadas y las dificultades encontradas durante el proceso de verificación.",
+  "importance": 2,
+  "question_suitability": "practice",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04-09",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4",
+  "subsection": "2.c",
+  "topic_id": "tr_trust",
+  "topic_label": "Titulares reales de fideicomisos (trust)",
+  "rule": "En los fideicomisos, como el trust anglosajón, son titulares reales todas estas personas: 1.º fideicomitente(s); 2.º fiduciario(s); 3.º protector(es), si los hubiera; 4.º los beneficiarios o, si aún están por designar, la categoría de personas en cuyo beneficio se ha creado o actúa la estructura; 5.º cualquier otra persona física que ejerza en último término el control del fideicomiso por propiedad directa o indirecta o por otros medios.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [
+   {
+    "concept_id": "C02-A04-03",
+    "distinction": "En el trust no hay umbral del 25 por ciento: todas las categorías son titulares reales"
+   }
+  ],
+  "pdf_pages": [
+   11,
+   12
+  ],
+  "source_text": "En el caso de los fideicomisos, como el trust anglosajón, tendrán la consideración de titulares reales todas las personas siguientes:",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Son titulares reales 'todas' estas personas a la vez, sin umbral porcentual."
+ },
+ {
+  "concept_id": "C02-A04-10",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4",
+  "subsection": "2.c.4º",
+  "topic_id": "tr_trust_beneficiarios",
+  "topic_label": "Trust: beneficiarios por designar",
+  "rule": "Cuando los beneficiarios del fideicomiso aún estén por designar, es titular real la categoría de personas en beneficio de la cual se ha creado o actúa la estructura jurídica.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A04-09"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   11
+  ],
+  "source_text": "los beneficiarios o, cuando aún estén por designar, la categoría de personas en beneficio de la cual se ha creado o actúa la estructura jurídica",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04-11",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4",
+  "subsection": "2.d",
+  "topic_id": "tr_instrumentos_analogos",
+  "topic_label": "Instrumentos análogos al trust (fiducia, treuhand)",
+  "rule": "En instrumentos jurídicos análogos al trust, como las fiducias o el treuhand alemán, se identificará y comprobará la identidad de quienes ocupen posiciones equivalentes o similares a las de los números 1.º a 5.º.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A04-09"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   12
+  ],
+  "source_text": "En el supuesto de instrumentos jurídicos análogos al trust, como las fiducias o el treuhand de la legislación alemana",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04-12",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4",
+  "subsection": "3",
+  "topic_id": "tr_cuenta_propia_terceros",
+  "topic_label": "Actuación por cuenta propia o de terceros",
+  "rule": "Los sujetos obligados recabarán información para determinar si los clientes actúan por cuenta propia o de terceros; si hay indicios o certeza de que no actúan por cuenta propia, recabarán la información precisa para conocer la identidad de las personas por cuenta de las cuales actúan.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A04-02"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   12
+  ],
+  "source_text": "Cuando existan indicios o certeza de que los clientes no actúan por cuenta propia, los sujetos obligados recabarán la información precisa a fin de conocer la identidad de las personas por cuenta de las cuales actúan aquéllos.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04-13",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4",
+  "subsection": "4",
+  "topic_id": "estructura_propiedad",
+  "topic_label": "Determinación de la estructura de propiedad y control",
+  "rule": "Los sujetos obligados adoptarán medidas adecuadas para determinar la estructura de propiedad y de control de personas jurídicas, estructuras sin personalidad, fideicomisos y cualquier estructura análoga.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   12
+  ],
+  "source_text": "Los sujetos obligados adoptarán medidas adecuadas al efecto de determinar la estructura de propiedad y de control de las personas jurídicas, estructuras jurídicas sin personalidad, fideicomisos y cualquier otra estructura análoga.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04-14",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4",
+  "subsection": "4 (párr. 2)",
+  "topic_id": "estructura_no_determinada",
+  "topic_label": "Prohibición si no se determina la estructura",
+  "rule": "No se establecerán ni mantendrán relaciones de negocio con personas jurídicas o estructuras sin personalidad cuya estructura de propiedad y de control no haya podido determinarse.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A07-07"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   12
+  ],
+  "source_text": "Los sujetos obligados no establecerán o mantendrán relaciones de negocio con personas jurídicas, o estructuras jurídicas sin personalidad, cuya estructura de propiedad y de control no haya podido determinarse.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04-15",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4",
+  "subsection": "4 (párr. 2)",
+  "topic_id": "titulos_portador",
+  "topic_label": "Sociedades con acciones al portador",
+  "rule": "Para sociedades con acciones representadas mediante títulos al portador se aplica la prohibición salvo que el sujeto obligado determine por otros medios la estructura de propiedad y control; la prohibición no se aplica a la conversión de títulos al portador en nominativos o en anotaciones en cuenta.",
+  "conditions": [],
+  "exceptions": [
+   "Determinación por otros medios de la estructura",
+   "Conversión a títulos nominativos o anotaciones en cuenta"
+  ],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   12
+  ],
+  "source_text": "Esta prohibición no será aplicable a la conversión de los títulos al portador en títulos nominativos o en anotaciones en cuenta.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04BIS-01",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4 bis",
+  "subsection": "1",
+  "topic_id": "trpj_obligados",
+  "topic_label": "Obligación de las personas jurídicas de conocer a sus titulares reales",
+  "rule": "Sociedades mercantiles, fundaciones, asociaciones y demás personas jurídicas sujetas a declarar su titularidad real, constituidas conforme a la legislación española o con domicilio social o sucursal en España, deben obtener, conservar y actualizar la información de sus titulares reales conforme al artículo 4.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [
+   {
+    "concept_id": "C02-A04TER-01",
+    "distinction": "4 bis obliga a la propia persona jurídica; 4 ter obliga a los fiduciarios de trusts"
+   }
+  ],
+  "pdf_pages": [
+   12
+  ],
+  "source_text": "las sociedades mercantiles, fundaciones, asociaciones y cuantas personas jurídicas estén sujetas a la obligación de declarar su titularidad real, constituidas conforme a la legislación española o con domicilio social o sucursal en España, están obligadas a obtener, conservar y actualizar la información",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04BIS-02",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4 bis",
+  "subsection": "1",
+  "topic_id": "trpj_conservacion_10",
+  "topic_label": "Conservación 10 años de la información de titulares reales (personas jurídicas)",
+  "rule": "La información de los titulares reales se conserva por un plazo de 10 años a contar desde el cese de su condición de titular real, en los términos reglamentarios.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [
+   "10 años desde el cese de la condición de titular real"
+  ],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A04TER-02"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   12
+  ],
+  "source_text": "La información de los titulares reales se conservará por un plazo de 10 años a contar desde el cese de su condición de titular real en los términos establecidos reglamentariamente.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04BIS-03",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4 bis",
+  "subsection": "2",
+  "topic_id": "trpj_disposicion",
+  "topic_label": "Puesta a disposición de los sujetos obligados",
+  "rule": "Al establecer relaciones de negocio o realizar operaciones ocasionales, estas personas jurídicas tendrán a disposición de los sujetos obligados la información de titularidad real.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [
+   {
+    "concept_id": "C02-A04TER-03",
+    "distinction": "En 4 ter los fiduciarios deben además informar de la condición en que actúan"
+   }
+  ],
+  "pdf_pages": [
+   12
+  ],
+  "source_text": "Cuando establezcan relaciones de negocio o realicen operaciones ocasionales, las entidades previstas en el apartado 1 tendrán a disposición de los sujetos obligados la información a la que se refiere este artículo",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04BIS-04",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4 bis",
+  "subsection": "3",
+  "topic_id": "trpj_custodios",
+  "topic_label": "Quién mantiene la información de titularidad real",
+  "rule": "Mantienen la información actualizada: a) el administrador único o los administradores mancomunados o solidarios; b) el Consejo de Administración y, en particular, su secretario, sea o no consejero; c) el patronato y el secretario; d) el órgano de representación de la asociación y el secretario.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   12
+  ],
+  "source_text": "El Consejo de Administración, así como, en particular, el secretario del Consejo de Administración, sea o no consejero.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04BIS-05",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4 bis",
+  "subsection": "4",
+  "topic_id": "trpj_deber_titular",
+  "topic_label": "Deber del titular real de comunicar su condición",
+  "rule": "Las personas físicas titulares reales conforme al artículo 4 deben suministrar de forma inmediata, desde que tengan conocimiento, a las personas del apartado 3 su condición de titulares reales y sus datos de identificación.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [
+   "De forma inmediata desde que tengan conocimiento"
+  ],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   12
+  ],
+  "source_text": "tendrán la obligación de suministrar de forma inmediata, desde el momento en que tengan conocimiento de ese hecho, a las personas relacionadas en el apartado 3, su condición de titulares reales",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04BIS-06",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4 bis",
+  "subsection": "4.a-i",
+  "topic_id": "trpj_datos",
+  "topic_label": "Datos de identificación del titular real (persona jurídica)",
+  "rule": "Datos a suministrar: a) nombre y apellidos; b) fecha de nacimiento; c) tipo y número de documento identificativo (para nacionales españoles o residentes en España, siempre el expedido en España); d) país de expedición si no es DNI o tarjeta de residente; e) país de residencia; f) nacionalidad; g) criterio que le cualifica como titular real; h) en titularidad por propiedad de acciones o derechos de voto, porcentaje de participación, incluyendo en la indirecta las personas jurídicas interpuestas y su participación; i) otros determinados reglamentariamente.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [
+   {
+    "concept_id": "C02-A04TER-05",
+    "distinction": "La lista del 4 bis incluye el porcentaje de participación (letra h); la del 4 ter no"
+   }
+  ],
+  "pdf_pages": [
+   12,
+   13
+  ],
+  "source_text": "en el caso de nacionales españoles o residentes en España se incluirá siempre el documento expedido en España",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04BIS-07",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4 bis",
+  "subsection": "4.h",
+  "topic_id": "trpj_porcentaje",
+  "topic_label": "Dato del porcentaje y personas interpuestas",
+  "rule": "En titularidad real por propiedad directa o indirecta de acciones o derechos de voto, debe comunicarse el porcentaje de participación y, si es indirecta, la información sobre las personas jurídicas interpuestas y la participación en cada una.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A04BIS-06"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   13
+  ],
+  "source_text": "En caso de titularidades reales por propiedad directa o indirecta de acciones o derechos de voto, porcentaje de participación, con inclusión, en el caso de propiedad indirecta, de la información sobre las personas jurídicas interpuestas y su participación en cada una de ellas.",
+  "importance": 1,
+  "question_suitability": "theory",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04TER-01",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4 ter",
+  "subsection": "1",
+  "topic_id": "trtrust_obligados",
+  "topic_label": "Fiduciarios obligados a conocer a los titulares reales",
+  "rule": "Las personas físicas o jurídicas residentes o con establecimiento en España que actúen como fiduciarios gestionando o administrando trusts u otros instrumentos análogos con actividades en España deben obtener, conservar y actualizar la información de los titulares reales conforme al artículo 4.2.c) y d).",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A04-09"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   13
+  ],
+  "source_text": "Las personas físicas o jurídicas residentes o con establecimiento en España que actúen como fiduciarios, gestionando o administrando fideicomisos como el trust anglosajón y otros tipos de instrumentos jurídicos análogos con actividades en España",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04TER-02",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4 ter",
+  "subsection": "1",
+  "topic_id": "trtrust_conservacion_10",
+  "topic_label": "Conservación 10 años (fideicomisos)",
+  "rule": "La información de los titulares reales de fideicomisos se conserva por un plazo de 10 años a contar desde el cese de su condición de titular real.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [
+   "10 años desde el cese de la condición de titular real"
+  ],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A04BIS-02"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   13
+  ],
+  "source_text": "La información de los titulares reales se conservará por un plazo de 10 años a contar desde el cese de su condición de titular real.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04TER-03",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4 ter",
+  "subsection": "2",
+  "topic_id": "trtrust_informar_condicion",
+  "topic_label": "Fiduciario: informar de la condición en que actúa",
+  "rule": "Al establecer relaciones de negocio o realizar operaciones ocasionales, los fiduciarios o personas en posición equivalente deben informar de la condición en que actúan a los sujetos obligados, teniendo a su disposición la información de titularidad real.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A04BIS-03"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   13
+  ],
+  "source_text": "los fiduciarios o personas que ocupen posición equivalente deberán informar de la condición en la que actúan a los sujetos obligados",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04TER-04",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4 ter",
+  "subsection": "3",
+  "topic_id": "trtrust_deber_titular",
+  "topic_label": "Deber del titular real de un trust de comunicar su condición",
+  "rule": "Las personas físicas titulares reales conforme al artículo 4.2.c) y d) deben suministrar de forma inmediata, desde que tengan conocimiento, a los fiduciarios o personas en posición equivalente su condición y datos de identificación.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [
+   "De forma inmediata desde que tengan conocimiento"
+  ],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   13
+  ],
+  "source_text": "tendrán la obligación de suministrar de forma inmediata, desde el momento en que tengan conocimiento de ese hecho, a los fiduciarios o personas que ocupen posición equivalente",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A04TER-05",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "4 ter",
+  "subsection": "3.a-h",
+  "topic_id": "trtrust_datos",
+  "topic_label": "Datos de identificación del titular real (fideicomiso)",
+  "rule": "Datos: a) nombre y apellidos; b) fecha de nacimiento; c) tipo y número de documento (para nacionales o residentes en España, siempre el expedido en España); d) país de expedición si no es DNI o tarjeta de residente; e) país de residencia; f) nacionalidad; g) criterio que le cualifica como titular real; h) otros determinados reglamentariamente.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A04BIS-06"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   13
+  ],
+  "source_text": "Criterio que cualifica a esa persona como titular real.",
+  "importance": 1,
+  "question_suitability": "theory",
+  "pending_amendment": false,
+  "notes": "A diferencia del art. 4 bis.4, no incluye el porcentaje de participación."
+ },
+ {
+  "concept_id": "C02-A05-01",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "5",
+  "subsection": "párr. 1",
+  "topic_id": "proposito_indole",
+  "topic_label": "Propósito e índole de la relación de negocios",
+  "rule": "Los sujetos obligados obtendrán información sobre el propósito e índole prevista de la relación de negocios.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   13
+  ],
+  "source_text": "Los sujetos obligados obtendrán información sobre el propósito e índole prevista de la relación de negocios.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A05-02",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "5",
+  "subsection": "párr. 1",
+  "topic_id": "actividad_cliente",
+  "topic_label": "Conocimiento de la actividad profesional o empresarial",
+  "rule": "Recabarán información de sus clientes para conocer la naturaleza de su actividad profesional o empresarial y adoptarán medidas para comprobar razonablemente su veracidad.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   13
+  ],
+  "source_text": "recabarán de sus clientes información a fin de conocer la naturaleza de su actividad profesional o empresarial y adoptarán medidas dirigidas a comprobar razonablemente la veracidad de dicha información.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A05-03",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "5",
+  "subsection": "párr. 2",
+  "topic_id": "verificacion_actividad",
+  "topic_label": "Procedimientos de verificación de la actividad declarada",
+  "rule": "Las medidas consisten en procedimientos de verificación de las actividades declaradas que tengan en cuenta el nivel de riesgo y se basen en documentos del cliente relacionados con la actividad o en información sobre ella ajena al propio cliente.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   13
+  ],
+  "source_text": "se basarán en la obtención de los clientes de documentos que guarden relación con la actividad declarada o en la obtención de información sobre ella ajena al propio cliente.",
+  "importance": 2,
+  "question_suitability": "practice",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A06-01",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "6",
+  "subsection": "único",
+  "topic_id": "seguimiento_continuo",
+  "topic_label": "Seguimiento continuo de la relación",
+  "rule": "Los sujetos obligados aplicarán seguimiento continuo a la relación de negocios, incluido el escrutinio de las operaciones para garantizar que coinciden con el conocimiento del cliente y de su perfil empresarial y de riesgo, incluido el origen de los fondos.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A08-01",
+   "C02-A10-03"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   13
+  ],
+  "source_text": "incluido el escrutinio de las operaciones efectuadas a lo largo de dicha relación a fin de garantizar que coincidan con el conocimiento que tenga el sujeto obligado del cliente y de su perfil empresarial y de riesgo, incluido el origen de los fondos",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A06-02",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "6",
+  "subsection": "único",
+  "topic_id": "actualizacion_datos",
+  "topic_label": "Actualización de documentos, datos e información",
+  "rule": "El seguimiento continuo incluye garantizar que los documentos, datos e información de que se disponga estén actualizados.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   13
+  ],
+  "source_text": "garantizar que los documentos, datos e información de que se disponga estén actualizados.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A07-01",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "7",
+  "subsection": "1",
+  "topic_id": "enfoque_riesgo",
+  "topic_label": "Graduación de las medidas en función del riesgo",
+  "rule": "Se aplicarán todas las medidas de diligencia debida, pero el grado de aplicación de las de los artículos 4, 5 y 6 podrá determinarse en función del riesgo y del tipo de cliente, relación, producto u operación, recogiéndolo en la política expresa de admisión de clientes del artículo 26.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [
+   {
+    "concept_id": "C02-A03-01",
+    "distinction": "La identificación formal (art. 3) no figura entre las medidas modulables"
+   }
+  ],
+  "pdf_pages": [
+   13,
+   14
+  ],
+  "source_text": "podrán determinar el grado de aplicación de las medidas establecidas en los artículos 4, 5 y 6 en función del riesgo",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A07-02",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "7",
+  "subsection": "1 (párr. 2)",
+  "topic_id": "analisis_riesgo_escrito",
+  "topic_label": "Demostrar la adecuación: análisis de riesgo por escrito",
+  "rule": "Los sujetos obligados deben poder demostrar a las autoridades competentes que las medidas tienen el alcance adecuado al riesgo mediante un previo análisis de riesgo que en todo caso debe constar por escrito.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [
+   "Autoridades competentes"
+  ],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   14
+  ],
+  "source_text": "mediante un previo análisis de riesgo que en todo caso deberá constar por escrito.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A07-03",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "7",
+  "subsection": "1 (párr. 3)",
+  "topic_id": "dd_indicios_sin_umbral",
+  "topic_label": "Diligencia debida obligatoria ante indicios o dudas",
+  "rule": "En todo caso se aplicará diligencia debida cuando concurran indicios de blanqueo o de financiación del terrorismo, con independencia de cualquier excepción, exención o umbral, o cuando haya dudas sobre la veracidad o adecuación de los datos obtenidos con anterioridad.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A07-17",
+   "C02-A07-15"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   14
+  ],
+  "source_text": "En todo caso los sujetos obligados aplicarán las medidas de diligencia debida cuando concurran indicios de blanqueo de capitales o de financiación del terrorismo, con independencia de cualquier excepción, exención o umbral",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A07-04",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "7",
+  "subsection": "2",
+  "topic_id": "clientes_existentes",
+  "topic_label": "Diligencia debida a clientes existentes",
+  "rule": "Sin perjuicio del art. 3.1 párr. 2, las medidas se aplican no solo a nuevos clientes sino también a los existentes, en función de un análisis del riesgo.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   14
+  ],
+  "source_text": "los sujetos obligados no solo aplicarán las medidas de diligencia debida previstas en este capítulo a todos los nuevos clientes sino, asimismo, a los clientes existentes, en función de un análisis del riesgo.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A07-05",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "7",
+  "subsection": "2 (párr. 2)",
+  "topic_id": "clientes_existentes_detonantes",
+  "topic_label": "Supuestos en que se revisa a clientes existentes",
+  "rule": "En todo caso se aplicará diligencia debida a clientes existentes cuando contraten nuevos productos, cambien sus circunstancias, se produzca una operación significativa por volumen o complejidad y, en todo caso, cuando el sujeto obligado deba contactar con el cliente en el curso del año natural para revisar la información sobre el titular real.",
+  "conditions": [
+   "Contratación de nuevos productos",
+   "Cambio de circunstancias del cliente",
+   "Operación significativa por volumen o complejidad",
+   "Obligación de contacto en el año natural para revisar información del titular real"
+  ],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   14
+  ],
+  "source_text": "cuando el sujeto obligado tenga obligación en el curso del año natural correspondiente de ponerse en contacto con el cliente para revisar la información pertinente relativa al titular o titulares reales.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A07-06",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "7",
+  "subsection": "2 (párr. 3)",
+  "topic_id": "responsabilidad_anterior",
+  "topic_label": "Responsabilidad por obligaciones anteriores",
+  "rule": "Lo dispuesto sobre clientes existentes se entiende sin perjuicio de la responsabilidad por incumplimientos de obligaciones vigentes antes de la entrada en vigor de la ley.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   14
+  ],
+  "source_text": "Lo dispuesto en este apartado se entenderá sin perjuicio de la responsabilidad exigible por el incumplimiento de obligaciones vigentes con anterioridad a la entrada en vigor de esta ley.",
+  "importance": 1,
+  "question_suitability": "theory",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A07-07",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "7",
+  "subsection": "3",
+  "topic_id": "imposibilidad_dd",
+  "topic_label": "Imposibilidad de aplicar diligencia debida",
+  "rule": "No se establecerán relaciones ni se ejecutarán operaciones si no pueden aplicarse las medidas de diligencia debida; si la imposibilidad se aprecia en el curso de la relación, se pondrá fin a ella y se realizará el examen especial del artículo 17.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A04-14"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   14
+  ],
+  "source_text": "Cuando se aprecie la imposibilidad en el curso de la relación de negocios, los sujetos obligados pondrán fin a la misma, procediendo a realizar el examen especial a que se refiere el artículo 17.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A07-08",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "7",
+  "subsection": "3 (párr. 2)",
+  "topic_id": "exoneracion_negativa",
+  "topic_label": "Ausencia de responsabilidad por negativa o terminación",
+  "rule": "La negativa a establecer relaciones o ejecutar operaciones, o la terminación de la relación por imposibilidad de aplicar diligencia debida, no conlleva responsabilidad para el sujeto obligado, salvo que medie enriquecimiento injusto.",
+  "conditions": [],
+  "exceptions": [
+   "Enriquecimiento injusto"
+  ],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   14
+  ],
+  "source_text": "no conllevará, salvo que medie enriquecimiento injusto, ningún tipo de responsabilidad para los sujetos obligados.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A07-09",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "7",
+  "subsection": "4",
+  "topic_id": "dd_fideicomisos",
+  "topic_label": "Diligencia debida a fideicomisos y masas patrimoniales",
+  "rule": "Las medidas del capítulo se aplican a fideicomisos como el trust, la fiducia, el treuhand u otros instrumentos análogos o masas patrimoniales que, sin personalidad jurídica, puedan actuar en el tráfico económico.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   14
+  ],
+  "source_text": "o masas patrimoniales que, careciendo de personalidad jurídica, puedan actuar en el tráfico económico.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A07-10",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "7",
+  "subsection": "5",
+  "topic_id": "casinos_acceso",
+  "topic_label": "Casinos: identificación de todas las personas que acceden",
+  "rule": "Los casinos identificarán y comprobarán mediante documentos fehacientes la identidad de cuantas personas pretendan acceder al establecimiento, y registrarán dicha identidad, sin perjuicio del artículo 25.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C01-A02-17"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   14
+  ],
+  "source_text": "Los casinos de juego identificarán y comprobarán mediante documentos fehacientes la identidad de cuantas personas pretendan acceder al establecimiento.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A07-11",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "7",
+  "subsection": "5 (párr. 2)",
+  "topic_id": "casinos_operaciones",
+  "topic_label": "Casinos: operaciones que exigen identificación",
+  "rule": "Los casinos identificarán a quienes pretendan: a) recibir cheques por cambio de fichas; b) transferencias de fondos realizadas por el casino a petición del cliente; c) expedición de certificaciones acreditativas de ganancias.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   14
+  ],
+  "source_text": "La expedición por los casinos de certificaciones acreditativas de ganancias obtenidas por los jugadores.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A07-12",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "7",
+  "subsection": "5 (párr. 3)",
+  "topic_id": "casinos_umbral_2000",
+  "topic_label": "Casinos: resto de medidas desde 2.000 euros",
+  "rule": "Cuando los casinos efectúen transacciones por un valor igual o superior a 2.000 euros, en una operación o en varias aparentemente relacionadas (cobro de ganancias, compra o venta de fichas), aplicarán el resto de medidas de diligencia debida de la Sección.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [
+   "Igual o superior a 2.000 euros, en una operación o en varias relacionadas"
+  ],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [
+   {
+    "concept_id": "C02-A07-10",
+    "distinction": "La identificación al acceso es para todos; el umbral de 2.000 euros activa el resto de medidas"
+   }
+  ],
+  "pdf_pages": [
+   14
+  ],
+  "source_text": "Cuando efectúen transacciones por un valor igual o superior a 2.000 euros en una operación o en varias operaciones entre las que parezca existir algún tipo de relación, ya sea en el momento del cobro de ganancias, de compra o venta de fichas de juego",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A07-13",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "7",
+  "subsection": "6",
+  "topic_id": "juego_online_identificacion",
+  "topic_label": "Juego online: identificación de participantes",
+  "rule": "Los operadores de juego por medios electrónicos, informáticos, telemáticos e interactivos identificarán y comprobarán la identidad de cuantas personas pretendan participar, en los términos reglamentarios.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   14
+  ],
+  "source_text": "Los operadores de juego a través de medios electrónicos, informáticos, telemáticos e interactivos identificarán y comprobarán la identidad de cuantas personas pretendan participar en estos juegos o apuestas",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A07-14",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "7",
+  "subsection": "6 (párr. 2)",
+  "topic_id": "juego_online_umbral",
+  "topic_label": "Juego online: resto de medidas desde 2.000 euros",
+  "rule": "Los operadores de juego online aplicarán el resto de medidas cuando efectúen transacciones por un valor igual o superior a 2.000 euros, en una o varias operaciones relacionadas (cobro de ganancias y/o realización de apuestas).",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [
+   "Igual o superior a 2.000 euros"
+  ],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A07-12"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   14,
+   15
+  ],
+  "source_text": "Cuando efectúen transacciones por un valor igual o superior a 2.000 euros en una operación o en varias operaciones entre las que parezca existir algún tipo de relación, ya sea en el momento del cobro de ganancias y/o de la realización de apuestas",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A07-15",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "7",
+  "subsection": "6 (párr. 3)",
+  "topic_id": "juego_presencial_umbral",
+  "topic_label": "Juego presencial: diligencia debida desde 2.000 euros",
+  "rule": "Los operadores de juego por medios presenciales aplicarán las medidas de diligencia debida cuando efectúen transacciones por un valor igual o superior a 2.000 euros, en una o varias operaciones relacionadas.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [
+   "Igual o superior a 2.000 euros"
+  ],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C01-A02-22"
+  ],
+  "confusable_with": [
+   {
+    "concept_id": "C02-A07-13",
+    "distinction": "En juego online se identifica a todos los participantes; en presencial la diligencia se activa con el umbral"
+   }
+  ],
+  "pdf_pages": [
+   15
+  ],
+  "source_text": "Los operadores de juego a través de medios presenciales aplicarán las medidas de diligencia debida cuando efectúen transacciones por un valor igual o superior a 2.000 euros",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A07-16",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "7",
+  "subsection": "7",
+  "topic_id": "umbral_ocasionales",
+  "topic_label": "No aplicación en operaciones ocasionales bajo umbral",
+  "rule": "Por reglamento podrá autorizarse no aplicar todas o algunas medidas de diligencia debida o de conservación de documentos en operaciones ocasionales que no excedan de un umbral cuantitativo, singular o acumulado por periodos temporales.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A07-03"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   15
+  ],
+  "source_text": "operaciones ocasionales que no excedan de un umbral cuantitativo, bien singular, bien acumulado por periodos temporales.",
+  "importance": 2,
+  "question_suitability": "theory",
+  "pending_amendment": false,
+  "notes": "La Ley no fija el umbral; remite al reglamento. Siempre cede ante indicios (art. 7.1 párr. 3)."
+ },
+ {
+  "concept_id": "C02-A07-17",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "7",
+  "subsection": "8",
+  "topic_id": "tarjetas_prepago",
+  "topic_label": "Adquirentes: tarjetas prepago anónimas extranjeras",
+  "rule": "Las entidades financieras que actúen como adquirentes solo aceptarán pagos con tarjetas prepago anónimas emitidas fuera de España si cumplen los umbrales y requisitos del artículo 12 de la Directiva (UE) 2015/849.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   15
+  ],
+  "source_text": "solo aceptarán pagos efectuados con tarjetas prepago anónimas emitidas en países fuera de España cuando esas tarjetas cumplan con los umbrales y requisitos establecidos en el artículo 12 de la Directiva (UE) 2015/849.",
+  "importance": 1,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Los umbrales concretos están en la Directiva, no en el PDF."
+ },
+ {
+  "concept_id": "C02-A08-01",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "8",
+  "subsection": "1",
+  "topic_id": "terceros_ambito",
+  "topic_label": "Recurso a terceros: ámbito y límite",
+  "rule": "Se puede recurrir a terceros sometidos a la Ley, y a sus organizaciones o federaciones, para aplicar las medidas de diligencia debida de la Sección, salvo el seguimiento continuo del artículo 6; esta limitación no se aplica en el caso de grupos.",
+  "conditions": [],
+  "exceptions": [
+   "No delegable: seguimiento continuo (art. 6), salvo en grupos"
+  ],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A06-01"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   15
+  ],
+  "source_text": "con excepción del seguimiento continuo de la relación de negocios regulada en el artículo 6. Esta limitación no será aplicable en el caso de grupos.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A08-02",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "8",
+  "subsection": "1 (párr. 2)",
+  "topic_id": "terceros_responsabilidad",
+  "topic_label": "Plena responsabilidad del sujeto obligado",
+  "rule": "Los sujetos obligados mantienen la plena responsabilidad respecto de la relación u operación aunque el incumplimiento sea imputable al tercero, sin perjuicio de la responsabilidad de éste.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   15
+  ],
+  "source_text": "los sujetos obligados mantendrán la plena responsabilidad respecto de la relación de negocios u operación, aun cuando el incumplimiento sea imputable al tercero",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A08-03",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "8",
+  "subsection": "2",
+  "topic_id": "terceros_ue_equivalentes",
+  "topic_label": "Terceros de otros Estados miembros o países equivalentes",
+  "rule": "Se puede recurrir a terceros sometidos a normativa preventiva de otros Estados miembros de la UE o de países terceros equivalentes (y a sus organizaciones), aunque exijan documentos distintos, siempre que su cumplimiento esté supervisado por autoridades competentes.",
+  "conditions": [
+   "Supervisión por autoridades competentes"
+  ],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C01-A01-11"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   15
+  ],
+  "source_text": "aun cuando los documentos o datos exigidos en aquéllos sean distintos de los previstos en la presente ley, y siempre que su cumplimiento sea objeto de supervisión por las autoridades competentes.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A08-04",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "8",
+  "subsection": "2 (párr. 2)",
+  "topic_id": "terceros_prohibicion_alto_riesgo",
+  "topic_label": "Prohibición de terceros en países con deficiencias estratégicas",
+  "rule": "Está prohibido recurrir a terceros domiciliados en países terceros con deficiencias estratégicas identificados por Decisión de la Comisión Europea (art. 9 Directiva (UE) 2015/849), salvo sucursales y filiales con participación mayoritaria de sujetos obligados de la UE que cumplan plenamente las políticas y procedimientos de grupo.",
+  "conditions": [],
+  "exceptions": [
+   "Sucursales y filiales con participación mayoritaria de sujetos obligados de la UE que cumplan plenamente las políticas de grupo"
+  ],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [
+   "Comisión Europea"
+  ],
+  "related_concepts": [
+   "C02-A11-01"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   15
+  ],
+  "source_text": "Queda prohibido el recurso a terceros domiciliados en países terceros con deficiencias estratégicas identificados mediante Decisión de la Comisión Europea",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A08-05",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "8",
+  "subsection": "3",
+  "topic_id": "terceros_acuerdo_escrito",
+  "topic_label": "Acuerdo escrito previo con el tercero",
+  "rule": "El recurso a terceros exige la previa conclusión de un acuerdo escrito que formalice las respectivas obligaciones.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   15
+  ],
+  "source_text": "El recurso a terceros para la aplicación de las medidas de diligencia debida exigirá la previa conclusión de un acuerdo escrito entre el sujeto obligado y el tercero",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A08-06",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "8",
+  "subsection": "3 (párr. 2)",
+  "topic_id": "terceros_informacion",
+  "topic_label": "Información y documentación que debe facilitar el tercero",
+  "rule": "Los terceros pondrán a inmediata disposición del sujeto obligado la información obtenida y le remitirán, a su instancia, copia de la documentación pertinente.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [
+   "Información: a inmediata disposición",
+   "Copia de documentación: a instancias del sujeto obligado"
+  ],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   15
+  ],
+  "source_text": "Los terceros pondrán a inmediata disposición del sujeto obligado la información obtenida en aplicación de las medidas de diligencia debida.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A08-07",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "8",
+  "subsection": "4",
+  "topic_id": "externalizacion_agencia",
+  "topic_label": "Externalización o agencia: no es recurso a terceros",
+  "rule": "El artículo 8 no se aplica a relaciones de externalización o agencia en que, por acuerdo contractual, el proveedor o agente deba considerarse parte del sujeto obligado.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C01-A02-31"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   15
+  ],
+  "source_text": "no será de aplicación a las relaciones de externalización o agencia cuando, en virtud de un acuerdo contractual, el proveedor de servicios de externalización o agente deba ser considerado como parte del sujeto obligado.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A08-08",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S1",
+  "article": "8",
+  "subsection": "4 (párr. 2)",
+  "topic_id": "filiales_sucursales",
+  "topic_label": "Aceptación de diligencia de filiales o sucursales",
+  "rule": "Los sujetos obligados, manteniendo la plena responsabilidad, podrán aceptar las medidas de diligencia debida practicadas por sus filiales o sucursales domiciliadas en España o en terceros países.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   15
+  ],
+  "source_text": "podrán aceptar las medidas de diligencia debida practicadas por sus filiales o sucursales domiciliadas en España o en terceros países.",
+  "importance": 1,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A09-01",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S2",
+  "article": "9",
+  "subsection": "único",
+  "topic_id": "dd_simplificada",
+  "topic_label": "Medidas simplificadas: supuestos de riesgo reducido",
+  "rule": "Los sujetos obligados podrán aplicar, en los supuestos y condiciones reglamentarios, medidas simplificadas a clientes, productos u operaciones de riesgo reducido de blanqueo o de financiación del terrorismo.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [
+   {
+    "concept_id": "C02-A11-02",
+    "distinction": "Las simplificadas son potestativas; las reforzadas son obligatorias ('aplicarán')"
+   }
+  ],
+  "pdf_pages": [
+   15,
+   16
+  ],
+  "source_text": "medidas simplificadas de diligencia debida respecto de",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Es una facultad ('podrán'); supuestos y condiciones se fijan reglamentariamente."
+ },
+ {
+  "concept_id": "C02-A10-01",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S2",
+  "article": "10",
+  "subsection": "a",
+  "topic_id": "simplificada_comprobacion_previa",
+  "topic_label": "Comprobación previa del riesgo reducido",
+  "rule": "Antes de aplicar medidas simplificadas a un cliente, producto u operación de los previstos reglamentariamente, se comprobará que comporta efectivamente un riesgo reducido.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   16
+  ],
+  "source_text": "los sujetos obligados comprobarán que comporta efectivamente un riesgo reducido de blanqueo de capitales o de financiación del terrorismo.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A10-02",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S2",
+  "article": "10",
+  "subsection": "b",
+  "topic_id": "simplificada_cese",
+  "topic_label": "Congruencia y cese de las medidas simplificadas",
+  "rule": "La aplicación de medidas simplificadas será congruente con el riesgo; se dejarán de aplicar tan pronto como se aprecie que el cliente, producto u operación no comporta riesgos reducidos.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   16
+  ],
+  "source_text": "Los sujetos obligados no aplicarán o cesarán de aplicar medidas simplificadas de diligencia debida tan pronto como aprecien que un cliente, producto u operación no comporta riesgos reducidos",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A10-03",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S2",
+  "article": "10",
+  "subsection": "c",
+  "topic_id": "simplificada_seguimiento",
+  "topic_label": "Seguimiento continuo suficiente pese a medidas simplificadas",
+  "rule": "Aun con medidas simplificadas se mantendrá en todo caso un seguimiento continuo suficiente para detectar operaciones susceptibles de examen especial (art. 17).",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A06-01"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   16
+  ],
+  "source_text": "Los sujetos obligados mantendrán en todo caso un seguimiento continuo suficiente para detectar operaciones susceptibles de examen especial",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A11-01",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "11",
+  "subsection": "1",
+  "topic_id": "reforzada_paises",
+  "topic_label": "Reforzadas: países con deficiencias estratégicas",
+  "rule": "Además de las medidas normales, se aplicarán medidas reforzadas en relación con países con deficiencias estratégicas en sus sistemas de lucha contra el blanqueo y la financiación del terrorismo que figuren en la decisión de la Comisión Europea (art. 9 Directiva (UE) 2015/849).",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [
+   "Comisión Europea"
+  ],
+  "related_concepts": [
+   "C02-A08-04"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   16
+  ],
+  "source_text": "medidas reforzadas en relación con los países que presenten deficiencias estratégicas en sus sistemas de lucha contra el blanqueo de capitales y la financiación del terrorismo",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A11-02",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "11",
+  "subsection": "2",
+  "topic_id": "reforzada_supuestos",
+  "topic_label": "Reforzadas: supuestos de la Sección y reglamentarios",
+  "rule": "También se aplicarán medidas reforzadas en los supuestos de la Sección 3.ª y en otros de alto riesgo que se determinen reglamentariamente.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   16
+  ],
+  "source_text": "Los sujetos obligados aplicarán también medidas reforzadas en los supuestos previstos en la presente Sección",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A11-03",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "11",
+  "subsection": "2 (párr. 2)",
+  "topic_id": "reforzada_riesgo_elevado",
+  "topic_label": "Reforzadas por análisis de riesgo",
+  "rule": "En función de un análisis de riesgo, se aplicarán medidas reforzadas en situaciones que por su naturaleza puedan presentar un riesgo más elevado.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   16
+  ],
+  "source_text": "aplicarán, en función de un análisis del riesgo, medidas reforzadas de diligencia debida en aquellas situaciones que por su propia naturaleza puedan presentar un riesgo más elevado",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A11-04",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "11",
+  "subsection": "2 (párr. 2)",
+  "topic_id": "banca_privada_envios",
+  "topic_label": "Banca privada, envíos de dinero y cambio de moneda",
+  "rule": "En todo caso tienen la consideración de riesgo más elevado la actividad de banca privada y las operaciones de envío de dinero y de cambio de moneda extranjera que superen los umbrales reglamentarios.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [
+   "Envío de dinero y cambio de moneda: que superen los umbrales establecidos reglamentariamente (cifra no fijada en la Ley)"
+  ],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   16
+  ],
+  "source_text": "En todo caso, tendrán esta consideración la actividad de banca privada y las operaciones de envío de dinero y de cambio de moneda extranjera que superen los umbrales establecidos reglamentariamente.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Banca privada siempre; envíos y cambio solo por encima de umbral reglamentario."
+ },
+ {
+  "concept_id": "C02-A11-05",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "11",
+  "subsection": "3",
+  "topic_id": "reforzada_concrecion",
+  "topic_label": "Concreción reglamentaria de medidas reforzadas",
+  "rule": "Reglamentariamente podrán concretarse las medidas reforzadas exigibles en áreas de negocio o actividades de riesgo más elevado.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   16
+  ],
+  "source_text": "Reglamentariamente podrán concretarse las medidas reforzadas de diligencia debida exigibles en las áreas de negocio o actividades que presenten un riesgo más elevado",
+  "importance": 1,
+  "question_suitability": "theory",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A12-01",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "12",
+  "subsection": "1",
+  "topic_id": "no_presencial_requisitos",
+  "topic_label": "Relaciones no presenciales: admisibilidad",
+  "rule": "Se pueden establecer relaciones o ejecutar operaciones por medios telefónicos, electrónicos o telemáticos con clientes no presentes físicamente siempre que concurra alguna de las circunstancias a), b) o c) del artículo 12.1.",
+  "conditions": [
+   "Basta con una de las circunstancias a), b) o c)"
+  ],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A03-04"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   16
+  ],
+  "source_text": "siempre que concurra alguna de las siguientes circunstancias:",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A12-02",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "12",
+  "subsection": "1.a",
+  "topic_id": "no_presencial_firma",
+  "topic_label": "No presencial: firma electrónica cualificada",
+  "rule": "Si la identidad se acredita mediante firma electrónica cualificada (Reglamento (UE) 910/2014) no es necesaria copia del documento, pero se conservarán los datos de identificación que justifiquen la validez del procedimiento; si la firma no es cualificada, sigue siendo preceptiva la obtención en un mes de una copia del documento de identificación.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [
+   "Firma no cualificada: copia del documento de identificación en un mes"
+  ],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [
+   {
+    "concept_id": "C02-A12-05",
+    "distinction": "Con firma cualificada no se exige copia del documento; en el resto de casos copia en un mes"
+   }
+  ],
+  "pdf_pages": [
+   16
+  ],
+  "source_text": "cuando la firma electrónica utilizada no reuniese los requisitos de la firma electrónica cualificada seguirá siendo preceptiva la obtención en un mes de una copia del documento de identificación.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A12-03",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "12",
+  "subsection": "1.b",
+  "topic_id": "no_presencial_primer_ingreso",
+  "topic_label": "No presencial: primer ingreso desde cuenta del cliente",
+  "rule": "Es admisible si el primer ingreso procede de una cuenta a nombre del mismo cliente abierta en una entidad domiciliada en España, en la Unión Europea o en países terceros equivalentes.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C01-A01-11"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   17
+  ],
+  "source_text": "El primer ingreso proceda de una cuenta a nombre del mismo cliente abierta en una entidad domiciliada en España, en la Unión Europea o en países terceros equivalentes.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A12-04",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "12",
+  "subsection": "1.c",
+  "topic_id": "no_presencial_reglamentarios",
+  "topic_label": "No presencial: requisitos reglamentarios",
+  "rule": "También es admisible cuando se verifiquen los requisitos que se determinen reglamentariamente.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   17
+  ],
+  "source_text": "Se verifiquen los requisitos que se determinen reglamentariamente.",
+  "importance": 1,
+  "question_suitability": "theory",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A12-05",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "12",
+  "subsection": "1 (párr. 2)",
+  "topic_id": "no_presencial_copia_mes",
+  "topic_label": "Copia de documentos en el plazo de un mes",
+  "rule": "En todo caso, en el plazo de un mes desde el establecimiento de la relación de negocio, se obtendrá de estos clientes copia de los documentos necesarios para practicar la diligencia debida.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [
+   "Un mes desde el establecimiento de la relación de negocio"
+  ],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   17
+  ],
+  "source_text": "En todo caso, en el plazo de un mes desde el establecimiento de la relación de negocio, los sujetos obligados deberán obtener de estos clientes una copia de los documentos necesarios para practicar la diligencia debida.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Posible tensión con 12.1.a (firma cualificada exime de copia del documento); ver informe."
+ },
+ {
+  "concept_id": "C02-A12-06",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "12",
+  "subsection": "1 (párr. 3)",
+  "topic_id": "no_presencial_discrepancias",
+  "topic_label": "Discrepancias: identificación presencial",
+  "rule": "Si se aprecian discrepancias entre los datos facilitados por el cliente y otra información accesible o en poder del sujeto obligado, es preceptiva la identificación presencial.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   17
+  ],
+  "source_text": "Cuando se aprecien discrepancias entre los datos facilitados por el cliente y otra información accesible o en poder del sujeto obligado, será preceptivo proceder a la identificación presencial.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A12-07",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "12",
+  "subsection": "1 (párr. 4)",
+  "topic_id": "no_presencial_riesgo_superior",
+  "topic_label": "Medidas adicionales ante riesgo superior al promedio",
+  "rule": "Se adoptarán medidas adicionales de diligencia debida cuando en el curso de la relación se aprecien riesgos superiores al riesgo promedio.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   17
+  ],
+  "source_text": "Los sujetos obligados adoptarán medidas adicionales de diligencia debida cuando en el curso de la relación de negocio aprecien riesgos superiores al riesgo promedio.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A12-08",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "12",
+  "subsection": "2",
+  "topic_id": "no_presencial_politicas",
+  "topic_label": "Políticas para riesgos no presenciales",
+  "rule": "Los sujetos obligados establecerán políticas y procedimientos para afrontar los riesgos específicos de las relaciones y operaciones no presenciales.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   17
+  ],
+  "source_text": "Los sujetos obligados establecerán políticas y procedimientos para afrontar los riesgos específicos asociados con las relaciones de negocio y operaciones no presenciales.",
+  "importance": 1,
+  "question_suitability": "theory",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A13-01",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "13",
+  "subsection": "1",
+  "topic_id": "corresponsalia_def",
+  "topic_label": "Definición de relación de corresponsalía",
+  "rule": "Relación de corresponsalía es la prestación de servicios bancarios de un banco corresponsal a otro banco cliente, incluidas cuentas corrientes u otras de pasivo y servicios conexos como gestión de efectivo, transferencias internacionales, compensación de cheques y cambio de divisas.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   17
+  ],
+  "source_text": "Se entiende por relación de corresponsalía la prestación de servicios bancarios de un banco en calidad de corresponsal a otro banco como cliente",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A13-02",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "13",
+  "subsection": "1 (párr. 2)",
+  "topic_id": "corresponsalia_extension",
+  "topic_label": "Extensión a entidades financieras, de pago y criptoactivos",
+  "rule": "El concepto incluye cualquier relación entre entidades de crédito, entre entidades financieras y entre ambas, incluidas las de pago, que presten servicios similares, incluidas las relaciones para operaciones con valores, transferencias de fondos u operaciones o transferencias de criptoactivos.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   17
+  ],
+  "source_text": "relaciones establecidas para operaciones con criptoactivos o transferencias de criptoactivos",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A13-03",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "13",
+  "subsection": "2",
+  "topic_id": "corresponsalia_terceros_paises",
+  "topic_label": "Medidas en corresponsalía transfronteriza con terceros países",
+  "rule": "Respecto de relaciones de corresponsalía transfronteriza con entidades clientes de terceros países, las entidades financieras aplicarán las medidas de las letras a) a f), modulando su grado e intensidad conforme al riesgo.",
+  "conditions": [
+   "Entidad cliente de un tercer país"
+  ],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C01-A02-32"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   17
+  ],
+  "source_text": "Con respecto a las relaciones de corresponsalía transfronteriza con entidades clientes de terceros países, las entidades financieras deberán aplicar las siguientes medidas:",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A13-04",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "13",
+  "subsection": "2.a",
+  "topic_id": "corresponsalia_info",
+  "topic_label": "Corresponsalía: información sobre la entidad cliente",
+  "rule": "Reunir información suficiente para comprender la naturaleza de las actividades de la entidad cliente y determinar, a partir de información pública, su reputación y la calidad de su supervisión.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   17
+  ],
+  "source_text": "Reunir sobre la entidad cliente información suficiente para comprender la naturaleza de sus actividades y determinar, a partir de información de dominio público, su reputación y la calidad de su supervisión.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A13-05",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "13",
+  "subsection": "2.b",
+  "topic_id": "corresponsalia_controles",
+  "topic_label": "Corresponsalía: evaluar controles AML/CFT",
+  "rule": "Evaluar los controles contra el blanqueo y la financiación del terrorismo de que disponga la entidad cliente.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   17
+  ],
+  "source_text": "Evaluar los controles contra el blanqueo de capitales y la financiación del terrorismo de que disponga la entidad cliente.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A13-06",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "13",
+  "subsection": "2.c",
+  "topic_id": "corresponsalia_autorizacion",
+  "topic_label": "Corresponsalía: autorización de la dirección",
+  "rule": "Obtener autorización de la dirección antes de establecer nuevas relaciones de corresponsalía; los procedimientos internos fijan el nivel directivo mínimo, adaptable al riesgo, que solo pueden ostentar personas con conocimiento suficiente de la exposición al riesgo y jerarquía suficiente.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [
+   {
+    "concept_id": "C02-A14-16",
+    "distinction": "En PRP se exige 'el inmediato nivel directivo, como mínimo'; en corresponsalía 'autorización de la dirección'"
+   }
+  ],
+  "pdf_pages": [
+   17
+  ],
+  "source_text": "Obtener autorización de la dirección antes de establecer nuevas relaciones de corresponsalía bancaria.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A13-07",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "13",
+  "subsection": "2.d",
+  "topic_id": "corresponsalia_responsabilidades",
+  "topic_label": "Corresponsalía: documentar responsabilidades",
+  "rule": "Documentar las responsabilidades respectivas de cada entidad.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   17
+  ],
+  "source_text": "Documentar las responsabilidades respectivas de cada entidad.",
+  "importance": 1,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A13-08",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "13",
+  "subsection": "2.e",
+  "topic_id": "corresponsalia_seguimiento",
+  "topic_label": "Corresponsalía: seguimiento reforzado y permanente",
+  "rule": "Realizar un seguimiento reforzado y permanente de las operaciones de la relación, considerando riesgos geográficos, del cliente o del tipo de servicio.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   17
+  ],
+  "source_text": "Realizar un seguimiento reforzado y permanente de las operaciones efectuadas en el marco de la relación de negocios",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A13-09",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "13",
+  "subsection": "2.f",
+  "topic_id": "corresponsalia_payable_through",
+  "topic_label": "Corresponsalía: cuentas de transferencias de pago en otras plazas",
+  "rule": "Respecto de cuentas de transferencias de pago en otras plazas, cerciorarse de que la entidad cliente ha comprobado la identidad y aplicado diligencia debida a los clientes con acceso directo a cuentas de la entidad corresponsal y de que puede facilitar sus datos a instancias de ésta.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A13-13"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   17
+  ],
+  "source_text": "Respecto a las cuentas de transferencias de pago en otras plazas, cerciorarse de que la entidad cliente ha comprobado la identidad",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A13-10",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "13",
+  "subsection": "2.bis",
+  "topic_id": "corresponsalia_cripto",
+  "topic_label": "Corresponsalía de criptoactivos con entidad no UE",
+  "rule": "En corresponsalía transfronteriza de servicios de criptoactivos con entidad cliente no establecida en la UE que preste servicios equivalentes, los proveedores de servicios de criptoactivos comprobarán que la entidad cliente está autorizada o registrada.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C01-A02-27"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   17,
+   18
+  ],
+  "source_text": "los proveedores de servicios de criptoactivos comprobarán que la entidad cliente está autorizada o registrada.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A13-11",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "13",
+  "subsection": "2.bis (párr. 2-3)",
+  "topic_id": "corresponsalia_cripto_actualizacion",
+  "topic_label": "Corresponsalía cripto: actualización y medidas",
+  "rule": "Los proveedores de servicios de criptoactivos actualizarán la información de diligencia debida de la corresponsalía de forma periódica o cuando surjan nuevos riesgos, y usarán la información para determinar, en función del riesgo, las medidas de mitigación.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   18
+  ],
+  "source_text": "actualizarán la información sobre diligencia debida para la relación de corresponsalía de forma periódica o cuando surjan nuevos riesgos en relación con la entidad cliente.",
+  "importance": 1,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A13-12",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "13",
+  "subsection": "3",
+  "topic_id": "bancos_pantalla",
+  "topic_label": "Prohibición de corresponsalía con bancos pantalla",
+  "rule": "Las entidades financieras no establecerán ni mantendrán corresponsalía con bancos pantalla ni con bancos de los que se sepa que permiten el uso de sus cuentas por bancos pantalla. Banco pantalla: entidad de crédito o similar constituida en un país sin presencia física que permita verdadera gestión y dirección y que no sea filial de un grupo financiero regulado.",
+  "conditions": [
+   "Sin presencia física con gestión y dirección reales",
+   "No filial de grupo financiero regulado"
+  ],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   18
+  ],
+  "source_text": "se entenderá por banco pantalla la entidad de crédito, o entidad que desarrolle una actividad similar, constituida en un país en el que no tenga una presencia física que permita ejercer una verdadera gestión y dirección y que no sea filial de un grupo financiero regulado.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A13-13",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "13",
+  "subsection": "4",
+  "topic_id": "corresponsalia_subcuentas",
+  "topic_label": "Prohibición de corresponsalía que permita operar a clientes de la representada",
+  "rule": "Entidades financieras y proveedores de servicios de criptoactivos no establecerán ni mantendrán corresponsalías que, directamente o a través de una subcuenta, permitan ejecutar operaciones a los clientes de la entidad representada.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   18
+  ],
+  "source_text": "no establecerán o mantendrán relaciones de corresponsalía que, directamente o través de una subcuenta, permitan ejecutar operaciones a los clientes de la entidad representada.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "Ver informe: posible tensión con 13.2.f, que contempla clientes con acceso directo a cuentas del corresponsal."
+ },
+ {
+  "concept_id": "C02-A13-14",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "13",
+  "subsection": "5",
+  "topic_id": "corresponsalia_terminacion",
+  "topic_label": "Terminación de corresponsalía por motivos AML",
+  "rule": "Cuando entidades financieras o proveedores de servicios de criptoactivos pongan fin a corresponsalías por razones de lucha contra el blanqueo y la financiación del terrorismo, documentarán y registrarán su decisión.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   18
+  ],
+  "source_text": "documentarán y registrarán su decisión.",
+  "importance": 1,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A14-01",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "14",
+  "subsection": "1",
+  "topic_id": "prp_reforzadas",
+  "topic_label": "PRP: aplicación de medidas reforzadas",
+  "rule": "Se aplicarán las medidas reforzadas del artículo 14 en las relaciones de negocio u operaciones de personas con responsabilidad pública.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   18
+  ],
+  "source_text": "Los sujetos obligados aplicarán las medidas reforzadas de diligencia debida previstas en este artículo en las relaciones de negocio u operaciones de personas con responsabilidad pública.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A14-02",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "14",
+  "subsection": "2",
+  "topic_id": "prp_definicion",
+  "topic_label": "PRP: concepto general",
+  "rule": "Son personas con responsabilidad pública quienes desempeñen o hayan desempeñado funciones públicas importantes.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A14-23"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   18
+  ],
+  "source_text": "Se considerarán personas con responsabilidad pública aquellas que desempeñen o hayan desempeñado funciones públicas importantes",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A14-03",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "14",
+  "subsection": "2",
+  "topic_id": "prp_gobierno",
+  "topic_label": "PRP: jefes de Estado, Gobierno y parlamentarios",
+  "rule": "Incluye jefes de Estado, jefes de Gobierno, ministros u otros miembros de Gobierno, secretarios de Estado o subsecretarios, y los parlamentarios.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   18
+  ],
+  "source_text": "tales como los jefes de Estado, jefes de Gobierno, ministros u otros miembros de Gobierno, secretarios de Estado o subsecretarios; los parlamentarios",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A14-04",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "14",
+  "subsection": "2",
+  "topic_id": "prp_judiciales",
+  "topic_label": "PRP: altas instancias judiciales y Ministerio Fiscal",
+  "rule": "Incluye magistrados de tribunales supremos, constitucionales u otras altas instancias judiciales cuyas decisiones no admitan normalmente recurso, salvo circunstancias excepcionales, incluidos los miembros equivalentes del Ministerio Fiscal.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   18
+  ],
+  "source_text": "los magistrados de tribunales supremos, tribunales constitucionales u otras altas instancias judiciales cuyas decisiones no admitan normalmente recurso, salvo en circunstancias excepcionales, con inclusión de los miembros equivalentes del Ministerio Fiscal",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A14-05",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "14",
+  "subsection": "2",
+  "topic_id": "prp_otros",
+  "topic_label": "PRP: tribunales de cuentas, bancos centrales, embajadores, militares, empresas públicas",
+  "rule": "Incluye miembros de tribunales de cuentas o de consejos de bancos centrales; embajadores y encargados de negocios; alto personal militar de las Fuerzas Armadas; y miembros de órganos de administración, gestión o supervisión de empresas de titularidad pública.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   18
+  ],
+  "source_text": "los miembros de tribunales de cuentas o de consejos de bancos centrales; los embajadores y encargados de negocios; el alto personal militar de las Fuerzas Armadas",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A14-06",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "14",
+  "subsection": "2",
+  "topic_id": "prp_org_internacionales_partidos",
+  "topic_label": "PRP: organizaciones internacionales y partidos",
+  "rule": "Incluye directores, directores adjuntos y miembros del consejo de administración, o función equivalente, de una organización internacional, y los cargos de alta dirección de partidos políticos con representación parlamentaria.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [
+   {
+    "concept_id": "C02-A14-08",
+    "distinction": "Apartado 2: partidos con representación parlamentaria; 3.b: con representación autonómica; 3.c: con representación en los municipios indicados"
+   }
+  ],
+  "pdf_pages": [
+   18
+  ],
+  "source_text": "y los cargos de alta dirección de partidos políticos con representación parlamentaria.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A14-07",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "14",
+  "subsection": "3.a",
+  "topic_id": "prp_altos_cargos_age",
+  "topic_label": "PRP: altos cargos de la AGE (Ley 3/2015)",
+  "rule": "También son PRP las personas, distintas de las del apartado 2, que sean alto cargo conforme al artículo 1 de la Ley 3/2015, de 30 de marzo.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   18
+  ],
+  "source_text": "que tengan la consideración de alto cargo de conformidad con lo previsto en el artículo 1 de la Ley 3/2015, de 30 de marzo",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A14-08",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "14",
+  "subsection": "3.b",
+  "topic_id": "prp_autonomicas",
+  "topic_label": "PRP: ámbito autonómico",
+  "rule": "Son PRP quienes desempeñen o hayan desempeñado funciones públicas importantes en el ámbito autonómico: Presidentes, Consejeros y demás miembros de Consejos de Gobierno, cargos equivalentes a la letra a), diputados autonómicos y altos cargos de partidos con representación autonómica.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   18
+  ],
+  "source_text": "en el ámbito autonómico español, como los Presidentes y los Consejeros y demás miembros de los Consejos de Gobierno",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A14-09",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "14",
+  "subsection": "3.c",
+  "topic_id": "prp_locales",
+  "topic_label": "PRP: ámbito local (más de 50.000 habitantes)",
+  "rule": "En el ámbito local son PRP los alcaldes, concejales y cargos equivalentes a la letra a) de municipios capitales de provincia o de Comunidad Autónoma y de Entidades Locales de más de 50.000 habitantes, y los altos cargos de partidos con representación en dichas circunscripciones.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [
+   "Entidades Locales de más de 50.000 habitantes"
+  ],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   18
+  ],
+  "source_text": "de los municipios capitales de provincia, o de Comunidad Autónoma y de las Entidades Locales de más de 50.000 habitantes",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "'Más de 50.000' = estrictamente superior; un municipio de exactamente 50.000 habitantes no capital no entra."
+ },
+ {
+  "concept_id": "C02-A14-10",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "14",
+  "subsection": "3.d",
+  "topic_id": "prp_sindicales_empresariales",
+  "topic_label": "PRP: organizaciones sindicales o empresariales",
+  "rule": "Son PRP los cargos de alta dirección en organizaciones sindicales o empresariales españolas.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   18
+  ],
+  "source_text": "Los cargos de alta dirección en organizaciones sindicales o empresariales españolas.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A14-11",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "14",
+  "subsection": "3.e",
+  "topic_id": "prp_org_int_espana",
+  "topic_label": "PRP: organizaciones internacionales acreditadas en España",
+  "rule": "Son PRP quienes desempeñen funciones públicas importantes en organizaciones internacionales acreditadas en España; estas organizaciones deben elaborar y mantener actualizada una lista de tales funciones.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   19
+  ],
+  "source_text": "Las personas que desempeñen funciones públicas importantes en las organizaciones internacionales acreditadas en España.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "La letra e) usa 'desempeñen' (no 'o hayan desempeñado'), a diferencia de la letra b)."
+ },
+ {
+  "concept_id": "C02-A14-12",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "14",
+  "subsection": "3 (párr. final)",
+  "topic_id": "prp_lista_comision",
+  "topic_label": "Lista de funciones PRP españolas",
+  "rule": "La Comisión de Prevención del Blanqueo de Capitales e Infracciones Monetarias elaborará y publicará una lista de los tipos de funciones y puestos que determinan la condición de PRP española.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [
+   "Comisión de Prevención del Blanqueo de Capitales e Infracciones Monetarias"
+  ],
+  "related_concepts": [],
+  "confusable_with": [
+   {
+    "concept_id": "C02-A14-11",
+    "distinction": "La lista de funciones de organizaciones internacionales la elaboran estas; la de PRP españolas, la Comisión"
+   }
+  ],
+  "pdf_pages": [
+   19
+  ],
+  "source_text": "La Comisión de Prevención del Blanqueo de Capitales e Infracciones Monetarias elaborará y publicará una lista en la que se detallará qué tipo de funciones y puestos determinan la consideración de persona con responsabilidad pública española.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A14-13",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "14",
+  "subsection": "4",
+  "topic_id": "prp_exclusion_intermedios",
+  "topic_label": "Exclusión de empleados públicos intermedios o inferiores",
+  "rule": "Ninguna categoría de PRP incluye a empleados públicos de niveles intermedios o inferiores.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   19
+  ],
+  "source_text": "Ninguna de las categorías previstas en los apartados anteriores incluirá empleados públicos de niveles intermedios o inferiores.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A14-14",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "14",
+  "subsection": "5",
+  "topic_id": "prp_medidas",
+  "topic_label": "PRP: medidas reforzadas obligatorias",
+  "rule": "Respecto de clientes o titulares reales PRP, además de las medidas normales, se deberá en todo caso: a) aplicar procedimientos de gestión del riesgo para determinar si son PRP; b) obtener autorización del inmediato nivel directivo, como mínimo; c) determinar el origen del patrimonio y de los fondos; d) realizar un seguimiento reforzado y permanente.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A14-15",
+   "C02-A14-16",
+   "C02-A14-17"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   19
+  ],
+  "source_text": "En relación con los clientes o titulares reales enumerados en este artículo, los sujetos obligados, además de las medidas normales de diligencia debida, deberán en todo caso:",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A14-15",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "14",
+  "subsection": "5.a",
+  "topic_id": "prp_deteccion",
+  "topic_label": "PRP: procedimientos de detección",
+  "rule": "Se aplicarán procedimientos adecuados de gestión del riesgo para determinar si el cliente o el titular real es PRP, incluidos en la política expresa de admisión de clientes del artículo 26.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   19
+  ],
+  "source_text": "Aplicar procedimientos adecuados de gestión del riesgo a fin de determinar si el cliente o el titular real es una persona con responsabilidad pública.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A14-16",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "14",
+  "subsection": "5.b",
+  "topic_id": "prp_autorizacion",
+  "topic_label": "PRP: autorización del inmediato nivel directivo",
+  "rule": "Se requiere autorización del inmediato nivel directivo, como mínimo, para establecer o mantener relaciones de negocios con PRP; el nivel mínimo, adaptable al riesgo, se fija en procedimientos internos y solo pueden ejercerlo personas con conocimiento suficiente de la exposición al riesgo y jerarquía suficiente.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [
+   {
+    "concept_id": "C02-A14-20",
+    "distinction": "En PRP: 'autorización' para establecer o mantener; en seguros de vida (14.7.a): 'informar' al inmediato nivel directivo antes del pago"
+   }
+  ],
+  "pdf_pages": [
+   19
+  ],
+  "source_text": "Obtener la autorización del inmediato nivel directivo, como mínimo, para establecer o mantener relaciones de negocios.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A14-17",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "14",
+  "subsection": "5.c-d",
+  "topic_id": "prp_origen_seguimiento",
+  "topic_label": "PRP: origen del patrimonio y seguimiento reforzado",
+  "rule": "Se adoptarán medidas adecuadas para determinar el origen del patrimonio y de los fondos y se realizará un seguimiento reforzado y permanente de la relación.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   19
+  ],
+  "source_text": "Adoptar medidas adecuadas a fin de determinar el origen del patrimonio y de los fondos.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A14-18",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "14",
+  "subsection": "6",
+  "topic_id": "prp_familiares",
+  "topic_label": "PRP: familiares",
+  "rule": "Las medidas del apartado 5 se aplican a familiares de PRP: cónyuge o persona ligada de forma estable por análoga relación de afectividad, padres e hijos, y cónyuges o parejas estables de los hijos.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   19
+  ],
+  "source_text": "tendrá la consideración de familiar el cónyuge o la persona ligada de forma estable por análoga relación de afectividad, así como los padres e hijos, y los cónyuges o personas ligadas a los hijos de forma estable por análoga relación de afectividad.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "No incluye hermanos, abuelos ni nietos."
+ },
+ {
+  "concept_id": "C02-A14-19",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "14",
+  "subsection": "6 (párr. 3)",
+  "topic_id": "prp_allegados",
+  "topic_label": "PRP: allegados",
+  "rule": "Es allegado toda persona física de la que sea notorio que ostente la titularidad o control de un instrumento o persona jurídicos conjuntamente con una PRP, que mantenga otras relaciones empresariales estrechas con ella, o que ostente la titularidad o control de un instrumento o persona jurídicos notoriamente constituido en su beneficio.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   19
+  ],
+  "source_text": "Se considerará allegado toda persona física de la que sea notorio que ostente la titularidad o el control de un instrumento o persona jurídicos conjuntamente con una persona con responsabilidad pública",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A14-20",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "14",
+  "subsection": "7",
+  "topic_id": "prp_seguro_vida",
+  "topic_label": "PRP beneficiario de seguro de vida",
+  "rule": "Se aplicarán medidas razonables para determinar si el beneficiario de una póliza de vida y, en su caso, su titular real, es PRP antes del pago de la prestación o del ejercicio de rescate, anticipo o pignoración; en tal caso se debe: a) informar al inmediato nivel directivo, como mínimo, antes del pago, rescate, anticipo o pignoración; b) realizar un escrutinio reforzado de toda la relación con el tomador; c) realizar el examen especial del art. 17 para valorar la comunicación por indicio del art. 18.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [
+   "Antes del pago de la prestación o del ejercicio de rescate, anticipo o pignoración"
+  ],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A03-06"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   19
+  ],
+  "source_text": "Informar al inmediato nivel directivo, como mínimo, antes de proceder al pago, rescate, anticipo o pignoración.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A14-21",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "14",
+  "subsection": "7.c",
+  "topic_id": "prp_seguro_examen",
+  "topic_label": "PRP seguro de vida: examen especial obligatorio",
+  "rule": "Cuando el beneficiario del seguro de vida (o su titular real) es PRP, debe realizarse el examen especial del artículo 17 para determinar si procede la comunicación por indicio del artículo 18.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [
+   "C02-A14-20"
+  ],
+  "confusable_with": [],
+  "pdf_pages": [
+   19
+  ],
+  "source_text": "Realizar el examen especial previsto en el artículo 17 a efectos de determinar si procede la comunicación por indicio de conformidad con el artículo 18.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A14-22",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "14",
+  "subsection": "8",
+  "topic_id": "prp_cargo_publico_examen",
+  "topic_label": "Examen especial: participación de cargos públicos",
+  "rule": "Cuando proceda el examen especial (art. 17), se adoptarán medidas adecuadas para apreciar la eventual participación de quien ostente o haya ostentado la condición de cargo público representativo o alto cargo de las Administraciones Públicas, o de sus familiares o allegados.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   19
+  ],
+  "source_text": "quien ostente o haya ostentado la condición de cargo público representativo o alto cargo de las Administraciones Públicas, o de sus familiares o allegados.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A14-23",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "14",
+  "subsection": "9",
+  "topic_id": "prp_dos_anos",
+  "topic_label": "PRP que han cesado: dos años",
+  "rule": "Sin perjuicio del art. 11, cuando las PRP hayan dejado de desempeñar sus funciones, se continuarán aplicando las medidas del artículo durante dos años; después se aplicarán medidas adecuadas según el riesgo hasta que el sujeto obligado determine que ya no representa un riesgo específico derivado de su antigua condición.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [
+   "Dos años desde el cese en las funciones",
+   "Después: hasta que se determine que no representa riesgo específico"
+  ],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   20
+  ],
+  "source_text": "los sujetos obligados continuarán aplicando las medidas previstas en este artículo por un periodo de dos años.",
+  "importance": 3,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": "El cómputo es desde que 'hayan dejado de desempeñar sus funciones'."
+ },
+ {
+  "concept_id": "C02-A15-01",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "15",
+  "subsection": "1",
+  "topic_id": "prp_ficheros",
+  "topic_label": "Ficheros de PRP por los sujetos obligados",
+  "rule": "Para cumplir el artículo 14, los sujetos obligados pueden crear ficheros con datos identificativos de PRP aun cuando no mantengan con ellas relación de negocios.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   20
+  ],
+  "source_text": "los sujetos obligados podrán proceder a la creación de ficheros donde se contengan los datos identificativos de las personas con responsabilidad pública, aun cuando no mantuvieran con las mismas una relación de negocios.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A15-02",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "15",
+  "subsection": "1 (párr. 2)",
+  "topic_id": "prp_sin_consentimiento",
+  "topic_label": "Recogida de datos de PRP sin consentimiento",
+  "rule": "Pueden recabar la información disponible sobre PRP sin su consentimiento, aun cuando no esté en fuentes accesibles al público.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   20
+  ],
+  "source_text": "sin contar con el consentimiento del interesado, aun cuando dicha información no se encuentre disponible en fuentes accesibles al público.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A15-03",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "15",
+  "subsection": "1 (párr. 3)",
+  "topic_id": "prp_finalidad",
+  "topic_label": "Uso limitado de los ficheros PRP",
+  "rule": "Los datos de los ficheros creados por los sujetos obligados solo pueden usarse para cumplir las medidas reforzadas de diligencia debida.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   20
+  ],
+  "source_text": "únicamente podrán ser utilizados para el cumplimiento de las medidas reforzadas de diligencia debida previstas en esta Ley.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A15-04",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "15",
+  "subsection": "2",
+  "topic_id": "prp_ficheros_terceros",
+  "topic_label": "Ficheros PRP creados por terceros",
+  "rule": "Terceros distintos de los sujetos obligados pueden crear ficheros de PRP con la exclusiva finalidad de colaborar con los sujetos obligados en las medidas reforzadas, sin poder usar los datos para otra finalidad.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   20
+  ],
+  "source_text": "Quienes procedan a la creación de estos ficheros no podrán emplear los datos para ninguna otra finalidad distinta de la señalada en el párrafo anterior.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A15-05",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "15",
+  "subsection": "3",
+  "topic_id": "prp_proteccion_datos",
+  "topic_label": "Régimen de protección de datos aplicable",
+  "rule": "El tratamiento y cesión de estos datos se rige por el Reglamento (UE) 2016/679 y la Ley Orgánica 3/2018, de 5 de diciembre.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   20
+  ],
+  "source_text": "quedarán sujetos a lo dispuesto en el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016",
+  "importance": 1,
+  "question_suitability": "theory",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A15-06",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "15",
+  "subsection": "3 (párr. 2)",
+  "topic_id": "prp_no_informar",
+  "topic_label": "No es preciso informar a los afectados",
+  "rule": "No es preciso informar a los afectados acerca de la inclusión de sus datos en los ficheros de PRP.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   20
+  ],
+  "source_text": "No obstante, no será preciso informar a los afectados acerca de la inclusión de sus datos en los ficheros a los que se refiere este artículo.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A15-07",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "15",
+  "subsection": "4",
+  "topic_id": "prp_actualizacion_seguridad",
+  "topic_label": "Actualización continua y seguridad de los ficheros",
+  "rule": "Sujetos obligados y terceros deben establecer procedimientos de actualización continua de los datos de PRP y aplicar medidas técnicas y organizativas para un nivel de seguridad adecuado al riesgo.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   20
+  ],
+  "source_text": "deberán establecer procedimientos que permitan la actualización continua de los datos contenidos en los ficheros relativos a las personas con responsabilidad pública.",
+  "importance": 1,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A16-01",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "16",
+  "subsection": "párr. 1",
+  "topic_id": "anonimato_tecnologia",
+  "topic_label": "Productos propicios al anonimato y nuevas tecnologías",
+  "rule": "Los sujetos obligados prestarán especial atención a los riesgos derivados de productos u operaciones propicias al anonimato o de nuevos desarrollos tecnológicos, y tomarán medidas para impedir su uso con fines de blanqueo o financiación del terrorismo.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   20
+  ],
+  "source_text": "Los sujetos obligados prestarán especial atención a todo riesgo de blanqueo de capitales o de financiación del terrorismo que pueda derivarse de productos u operaciones propicias al anonimato, o de nuevos desarrollos tecnológicos",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ },
+ {
+  "concept_id": "C02-A16-02",
+  "chapter_id": "CH2",
+  "section_id": "CH2-S3",
+  "article": "16",
+  "subsection": "párr. 2",
+  "topic_id": "anonimato_analisis",
+  "topic_label": "Análisis específico documentado",
+  "rule": "En tales casos se efectuará un análisis específico de los posibles riesgos, que deberá documentarse y estar a disposición de las autoridades competentes.",
+  "conditions": [],
+  "exceptions": [],
+  "thresholds": [],
+  "deadlines": [],
+  "authorities": [
+   "Autoridades competentes"
+  ],
+  "related_concepts": [],
+  "confusable_with": [],
+  "pdf_pages": [
+   20
+  ],
+  "source_text": "los sujetos obligados efectuarán un análisis específico de los posibles riesgos en relación con el blanqueo de capitales o la financiación del terrorismo, que deberá documentarse y estar a disposición de las autoridades competentes.",
+  "importance": 2,
+  "question_suitability": "both",
+  "pending_amendment": false,
+  "notes": ""
+ }
+]
