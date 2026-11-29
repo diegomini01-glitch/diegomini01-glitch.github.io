@@ -1,7 +1,7 @@
 import { h, append, clear, icon, clock, toast, confirmDialog, promptDialog, uuid, CHAPTER_LABEL, TYPE_LABEL, KIND_LABEL, DIFF_LABEL, MODE_LABEL, artLabel } from '../ui.js';
 import { api, ApiError } from '../api.js';
 import { navigate, onCleanup } from '../app.js';
-import { answerInput, annotatedOptions, describeEl } from '../questions.js';
+import { answerInput, annotatedOptions, describeEl, describeMarked } from '../questions.js';
 import { createViewer } from '../pdfviewer.js';
 
 export async function render(el, { params }) {
@@ -172,7 +172,7 @@ export async function render(el, { params }) {
       q.scenario ? h('div', { class: 'scenario' }, q.scenario) : null,
       h('p', { class: 'stem' }, q.stem),
       annotatedOptions(q, ans, fb) || h('div', null,
-        h('p', { class: 'ans-line' }, h('b', null, 'Tu respuesta: '), describeEl(q, ans)),
+        h('div', { class: 'ans-line' }, h('b', null, 'Tu respuesta: '), describeMarked(q, ans, fb.correct)),
         h('p', { class: 'ans-line' }, h('b', null, 'Respuesta correcta: '), describeEl(q, fb.correct))),
       h('div', { class: `fb ${ok ? 'ok' : 'bad'}`, role: 'status' },
         h('h3', null, icon(ok ? 'checkCircle' : 'xCircle'), ok ? 'Correcta' : fb.partial > 0 ? 'Incorrecta (parcialmente acertada)' : 'Incorrecta'),

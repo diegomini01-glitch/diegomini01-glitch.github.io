@@ -1,7 +1,7 @@
 import { h, append, clear, icon, pct, dur, date, bar, scoreTone, toast, promptDialog, CHAPTER_LABEL, TYPE_LABEL, KIND_LABEL, DIFF_LABEL, MODE_LABEL, artLabel } from '../ui.js';
 import { api } from '../api.js';
 import { lineChart, meters } from '../charts.js';
-import { annotatedOptions, describeEl } from '../questions.js';
+import { annotatedOptions, describeEl, describeMarked } from '../questions.js';
 import { startExam } from './chapters.js';
 
 export async function render(el, { params }) {
@@ -155,7 +155,7 @@ function item(q, attemptId) {
     pq.scenario ? h('div', { class: 'scenario' }, pq.scenario) : null,
     h('p', { class: 'stem' }, pq.stem),
     annotatedOptions(pq, q.answer, c) || h('div', null,
-      h('div', { class: 'ans-line' }, h('b', null, 'Tu respuesta: '), q.state === 'timed_out' ? 'Sin respuesta (tiempo agotado)' : describeEl(pq, q.answer),
+      h('div', { class: 'ans-line' }, h('b', null, 'Tu respuesta: '), q.state === 'timed_out' ? 'Sin respuesta (tiempo agotado)' : describeMarked(pq, q.answer, c.correct),
         q.partial > 0 && !q.is_correct ? h('span', { class: 'xs muted' }, ` · ${pct(q.partial * 100, 0)} de acierto parcial (no puntúa)`) : null),
       h('div', { class: 'ans-line' }, h('b', null, 'Respuesta correcta: '), describeEl(pq, c.correct))),
     q.state === 'timed_out' && ['single', 'multi', 'truefalse'].includes(pq.type) ? h('p', { class: 'small muted' }, 'No respondiste a tiempo.') : null,

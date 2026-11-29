@@ -113,3 +113,19 @@ export function annotatedOptions(q, answer, correction) {
       expl ? h('p', { class: 'small muted', style: { margin: '6px 0 0' } }, expl) : null));
   }));
 }
+
+// Student's matching/ordering answer with a per-line correct/incorrect mark (text + icon, never colour only)
+export function describeMarked(q, value, correct) {
+  if (!value || !['matching', 'ordering'].includes(q.type)) return describeEl(q, value);
+  const lines = describe(q, value);
+  let ok;
+  if (q.type === 'matching') {
+    const pairs = value.pairs || value, cp = correct.pairs || correct;
+    ok = (q.left || []).map((l) => pairs[l.id] !== undefined && pairs[l.id] === cp[l.id]);
+  } else {
+    const order = value.order || value, co = correct.order || correct;
+    ok = order.map((id, i) => id === co[i]);
+  }
+  return h('ul', { class: 'why marked' }, lines.map((t, i) => h('li', null,
+    h('span', { class: `badge ${ok[i] ? 'ok' : 'bad'}`, style: { marginRight: '8px' } }, icon(ok[i] ? 'check' : 'x'), ok[i] ? 'correcto' : 'incorrecto'), t)));
+}
