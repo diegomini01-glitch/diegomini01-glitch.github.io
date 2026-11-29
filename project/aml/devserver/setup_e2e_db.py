@@ -12,7 +12,7 @@ with psycopg.connect(DSN + f" dbname={name}", autocommit=True) as c:
     for m in sorted(glob.glob(os.path.join(SUPA, "migrations/0*.sql"))): c.execute(open(m).read())
     import synthetic_bank
     c.execute("insert into auth.users values ('00000000-0000-0000-0000-00000000a0a0','admin@test.local')")
-    c.execute("insert into aml.admins values ('00000000-0000-0000-0000-00000000a0a0')")
+    c.execute("insert into aml.allowed_users (email, role) values ('admin@test.local', 'admin')")
     with c.transaction():
         c.execute("set local role authenticated"); c.execute("select set_config('request.jwt.claim.sub','00000000-0000-0000-0000-00000000a0a0', true)")
         r = c.execute("select public.aml_admin_import(%s)", (Jsonb(synthetic_bank.payload()),)).fetchone()[0]

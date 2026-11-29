@@ -154,11 +154,13 @@ def main():
     ARGS = ap.parse_args()
     with db() as c:
         for spec in ARGS.user:
-            email, pw = spec.split(":", 1); email = email.lower(); PASSWORDS[email] = pw
+            email, pw = spec.lstrip("!").split(":", 1); email = email.lower(); PASSWORDS[email] = pw   # "!" prefix = not allowlisted
             if not c.execute("select 1 from auth.users where lower(email)=%s", (email,)).fetchone():
                 c.execute("insert into auth.users (id, email) values (%s, %s)", (str(uuid.uuid4()), email))
+            if not spec.startswith("!"):
+                c.execute("insert into aml.allowed_users (email) values (%s) on conflict do nothing", (email,))
         for email in ARGS.admin:
-            c.execute("insert into aml.admins select id from auth.users where lower(email)=%s on conflict do nothing", (email.lower(),))
+            c.execute("insert into aml.allowed_users (email, role) values (%s, 'admin') on conflict (email) do update set role = 'admin'", (email.lower(),))
     print(f"dev supabase on http://127.0.0.1:{ARGS.port}", flush=True)
     ThreadingHTTPServer(("127.0.0.1", ARGS.port), H).serve_forever()
 

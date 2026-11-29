@@ -3,7 +3,19 @@ import { api } from '../api.js';
 
 export async function render(el, { state }) {
   if (!state.isAdmin) { append(clear(el), h('p', null, 'Acceso restringido.')); return; }
-  const o = await api.admin.overview();
+  const [o, allowed] = await Promise.all([api.admin.overview(), api.admin.allowed()]);
+  const newEmail = h('input', { type: 'email', placeholder: 'correo@gmail.com', 'aria-label': 'Correo a autorizar' });
+  const newRole = h('select', { 'aria-label': 'Rol', style: { width: 'auto' } }, h('option', { value: 'student' }, 'Estudiante'), h('option', { value: 'admin' }, 'Administrador'));
+  const access = h('section', { class: 'card stack', style: { marginTop: '16px' } }, h('h2', null, 'Cuentas autorizadas'),
+    h('p', { class: 'small muted' }, 'Solo estas direcciones (Google o correo verificado) pueden usar la plataforma. Cualquier otra cuenta verá «Sin acceso».'),
+    h('div', { class: 'list' }, allowed.map((a) => h('div', { class: 'item' },
+      h('div', { class: 'body' }, h('div', { class: 'small' }, a.email), h('div', { class: 'sub' }, a.role === 'admin' ? 'Administrador' : 'Estudiante')),
+      h('button', { class: 'btn sm ghost', onclick: async () => {
+        if (!(await confirmDialog({ title: 'Retirar acceso', body: `${a.email} dejará de poder usar la plataforma. Sus datos se conservan.`, ok: 'Retirar', danger: true }))) return;
+        try { await api.admin.allow(a.email, a.role, false); render(el, { state }); } catch (e) { toast(e.message); } } }, 'Retirar')))),
+    h('div', { class: 'row' }, newEmail, newRole, h('button', { class: 'btn sm primary', onclick: async () => {
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(newEmail.value.trim())) return toast('Introduce un correo válido');
+      try { await api.admin.allow(newEmail.value.trim(), newRole.value, true); render(el, { state }); } catch (e) { toast(e.message); } } }, 'Autorizar')));
   const file = h('input', { type: 'file', accept: 'application/json', 'aria-label': 'Archivo de importación' });
   const importBtn = h('button', { class: 'btn primary sm', onclick: async () => {
       const f = file.files?.[0]; if (!f) return toast('Selecciona el archivo JSON generado con build_import.py');
@@ -37,7 +49,8 @@ export async function render(el, { state }) {
   append(clear(el), 
     h('div', { class: 'page-head' }, h('div', null, h('h1', null, 'Administración'), h('p', null, 'Banco de preguntas, validación, incidencias y configuración.')),
       h('button', { class: 'btn sm', onclick: download }, 'Exportar informe QA')),
-    h('section', { class: 'card' }, h('h2', null, 'Cobertura del banco'),
+    access,
+    h('section', { class: 'card', style: { marginTop: '16px' } }, h('h2', null, 'Cobertura del banco'),
       h('div', { class: 'scroll-x' }, h('table', { class: 'simple' },
         h('thead', null, h('tr', null, ['Módulo', 'Disponibles', 'Estados (versión actual)', 'Desactivadas', 'Dificultad', 'Teoría/Práctica', 'Conceptos cubiertos'].map((t) => h('th', null, t)))),
         h('tbody', null, o.coverage.map((c) => h('tr', null, h('td', null, CHAPTER_LABEL[c.chapter_id]), h('td', null, c.servable),

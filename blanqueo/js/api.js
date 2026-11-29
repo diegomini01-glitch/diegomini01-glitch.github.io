@@ -2,6 +2,7 @@ import { resolveConfig } from './config.js';
 
 const MESSAGES = {
   AML_AUTH: 'Tu sesión ha caducado. Vuelve a iniciar sesión.',
+  AML_NOT_ALLOWED: 'Esta cuenta no tiene acceso a la plataforma.',
   AML_LOCKED: 'Este examen todavía está bloqueado. Aprueba antes el capítulo anterior.',
   AML_NOT_FOUND: 'No se ha encontrado el elemento solicitado.',
   AML_CLOSED: 'Este intento ya está cerrado.',
@@ -27,7 +28,7 @@ export function sb() {
   const c = resolveConfig();
   if (!window.supabase?.createClient) throw new ApiError('LIB', 'No se pudo cargar la librería de conexión.');
   client = window.supabase.createClient(c.url, c.key, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'aml-auth' },
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce', storageKey: 'aml-auth' },
   });
   return client;
 }
@@ -84,6 +85,7 @@ export const api = {
   report: (id, qid, reason) => rpc('aml_report_question', { p_attempt: id, p_question_id: qid, p_reason: reason }),
   summary: () => rpc('aml_study_summary'),
   isAdmin: () => rpc('aml_is_admin'),
+  whoami: () => rpc('aml_whoami'),
   admin: {
     overview: () => rpc('aml_admin_overview'),
     import: (payload) => rpc('aml_admin_import', { p_payload: payload }, { retries: 0 }),
@@ -94,5 +96,7 @@ export const api = {
     setStudent: (email, factor, isTest) => rpc('aml_admin_set_student', { p_email: email, p_time_factor: factor, p_is_test: isTest }),
     credit: (attempt, qid, reason) => rpc('aml_admin_credit_question', { p_attempt: attempt, p_question_id: qid, p_reason: reason }),
     exportQa: () => rpc('aml_admin_export_qa'),
+    allowed: () => rpc('aml_admin_allowed'),
+    allow: (email, role, allow = true) => rpc('aml_admin_allow_email', { p_email: email, p_role: role, p_allow: allow }),
   },
 };

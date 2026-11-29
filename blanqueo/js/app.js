@@ -27,7 +27,7 @@ const ROUTES = [
   [/^#\/admin$/, () => import('./views/admin.js')],
 ];
 
-export const state = { session: null, user: null, isAdmin: false, cleanup: null };
+export const state = { session: null, user: null, isAdmin: false, allowed: true, cleanup: null };
 const root = document.getElementById('app');
 
 export function navigate(hash) { if (location.hash === hash) route(); else location.hash = hash; }
@@ -66,6 +66,7 @@ export async function route() {
   const full = location.hash || '#/';
   if (/^#(access_token|error|type)=/.test(full)) return;   // auth redirect fragments are handled by the client
   if (!state.session) return renderLogin();
+  if (!state.allowed) return renderNoAccess();
   const [hash, qs] = full.split('?');
   const query = new URLSearchParams(qs || '');
   const match = ROUTES.find(([re]) => re.test(hash));
@@ -79,6 +80,7 @@ export async function route() {
     await mod.render(holder, { params, hash, query, state });
   } catch (e) {
     if (e instanceof ApiError && e.code === 'AML_AUTH') { await sb().auth.signOut(); state.session = null; return renderLogin(); }
+    if (e instanceof ApiError && e.code === 'AML_NOT_ALLOWED') { state.allowed = false; return renderNoAccess(); }
     console.error(e);
     clear(holder).append(h('div', { class: 'callout bad', role: 'alert' }, h('p', null, e.message || 'Error al cargar la página.'),
       h('button', { class: 'btn sm', onclick: () => route() }, icon('refresh'), 'Reintentar')));
@@ -116,13 +118,39 @@ function renderLogin(mode = 'login') {
     msg, submit,
     mode === 'login' ? h('button', { type: 'button', class: 'btn ghost sm', onclick: () => renderLogin('forgot') }, 'He olvidado mi contraseña')
                      : h('button', { type: 'button', class: 'btn ghost sm', onclick: () => renderLogin('login') }, 'Volver'));
+  const google = mode === 'login' ? h('div', { class: 'stack', style: { marginBottom: '14px' } },
+    h('button', { type: 'button', class: 'btn primary block', onclick: async () => {
+        const { error } = await sb().auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+        if (error) { msg.style.color = 'var(--bad)'; msg.textContent = 'No se pudo iniciar sesión con Google.'; }
+      } }, googleIcon(), 'Continuar con Google'),
+    h('div', { class: 'row xs muted', style: { justifyContent: 'center' } }, 'o con correo y contraseña')) : null;
   clear(root).append(h('main', { class: 'auth', id: 'main' }, h('div', { class: 'card' },
     h('h1', null, mode === 'reset' ? 'Nueva contraseña' : 'Prevención del blanqueo'),
     h('p', { class: 'muted small', style: { marginBottom: '18px' } },
       mode === 'forgot' ? 'Te enviaremos un enlace para restablecer la contraseña.' : 'Plataforma de estudio de la Ley 10/2010. Accede con tu cuenta.'),
-    form,
+    google, form,
     h('p', { class: 'disclaimer', style: { marginTop: '18px' } }, 'Herramienta de estudio personal. No es una titulación ni una acreditación oficial.'))));
-  (mode === 'reset' ? pass : email).focus();
+  if (mode !== 'login') (mode === 'reset' ? pass : email).focus();
+}
+
+function googleIcon() {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('width', '18'); svg.setAttribute('height', '18');
+  [['#4285F4', 'M22.6 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h6a5.1 5.1 0 0 1-2.2 3.4v2.8h3.6c2.1-1.9 3.2-4.8 3.2-8.2z'],
+   ['#34A853', 'M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.9A11 11 0 0 0 12 23z'],
+   ['#FBBC05', 'M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7H2.1a11 11 0 0 0 0 10l3.7-2.9z'],
+   ['#EA4335', 'M12 5.4c1.6 0 3.1.6 4.2 1.6l3.2-3.2A11 11 0 0 0 2.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4z']].forEach(([f, d]) => {
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('fill', f); p.setAttribute('d', d); svg.append(p);
+  });
+  return svg;
+}
+
+function renderNoAccess() {
+  clear(root).append(h('main', { class: 'auth', id: 'main' }, h('div', { class: 'card' },
+    h('h1', null, 'Sin acceso'),
+    h('p', { class: 'muted' }, `La cuenta ${state.user?.email || ''} no está autorizada para usar esta plataforma.`),
+    h('p', { class: 'small muted' }, 'Si deberías tener acceso, inicia sesión con la cuenta autorizada o pide al administrador que la añada.'),
+    h('button', { class: 'btn primary block', onclick: async () => { await sb().auth.signOut(); state.allowed = true; renderLogin(); } }, 'Cerrar sesión y usar otra cuenta'))));
 }
 
 function renderNotConfigured() {
@@ -140,14 +168,17 @@ async function boot() {
     state.session = session; state.user = session?.user || null;
     if (event === 'PASSWORD_RECOVERY') return renderLogin('reset');
     if (event === 'SIGNED_IN' && !had) { loadRole().then(route); }
-    if (event === 'SIGNED_OUT') renderLogin();
+    if (event === 'SIGNED_OUT') { state.allowed = true; state.isAdmin = false; renderLogin(); }
   });
   const { data } = await client.auth.getSession();
   state.session = data.session; state.user = data.session?.user || null;
   if (state.session) await loadRole();
   route();
 }
-async function loadRole() { try { state.isAdmin = Boolean(await api.isAdmin()); } catch { state.isAdmin = false; } }
+async function loadRole() {
+  try { const w = await api.whoami(); state.allowed = Boolean(w?.allowed); state.isAdmin = state.allowed && w.role === 'admin'; }
+  catch { state.allowed = true; state.isAdmin = false; }   // network errors surface on the next call
+}
 
 window.addEventListener('hashchange', () => { if (state.session) route(); });
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

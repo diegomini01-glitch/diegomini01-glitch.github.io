@@ -447,3 +447,29 @@ def test_exclusive_questions_never_share_an_exam(db):
             assert st["total"] == 15
     finally:
         db.execute("update aml.question_versions set exclusive_with = '{}' where question_id = any(%s)", ([a for a, _ in pairs],))
+
+
+def test_allowlist_blocks_unknown_and_unverified_accounts(db):
+    import uuid as _u
+    stranger = str(_u.uuid4())
+    db.execute("insert into auth.users (id, email) values (%s, %s)", (stranger, f"{stranger}@gmail.com"))
+    for fn, args in (("aml_dashboard", ()), ("aml_start_exam", ("CH1", False)), ("aml_catalog", ())):
+        with pytest.raises(AmlError) as e:
+            call(db, stranger, fn, *args)
+        assert e.value.code == "AML_NOT_ALLOWED"
+    assert call(db, stranger, "aml_whoami")["allowed"] is False
+    assert call(db, stranger, "aml_is_admin") is False
+    unverified = str(_u.uuid4())
+    db.execute("insert into auth.users (id, email, email_confirmed_at) values (%s, %s, null)", (unverified, f"{unverified}@test.local"))
+    db.execute("insert into aml.allowed_users (email) values (%s)", (f"{unverified}@test.local",))
+    with pytest.raises(AmlError) as e:
+        call(db, unverified, "aml_dashboard")
+    assert e.value.code == "AML_NOT_ALLOWED"
+    s = Student(db)
+    assert call(db, s.uid, "aml_whoami")["allowed"] is True
+    with pytest.raises(AmlError) as e:
+        s("aml_admin_allow_email", "someone@gmail.com", "admin", True)    # students cannot grant access
+    assert e.value.code == "AML_FORBIDDEN"
+    assert call(db, db.admin_id, "aml_admin_allow_email", f"{stranger}@GMAIL.com", "student", True)["ok"]
+    assert call(db, stranger, "aml_whoami")["allowed"] is True             # case-insensitive
+    assert call(db, stranger, "aml_dashboard")["chapters"]

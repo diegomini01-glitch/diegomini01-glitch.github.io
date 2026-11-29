@@ -1,8 +1,8 @@
 // Public connection settings for the Supabase project. The anon key is designed to be public:
 // all data access is enforced server-side (RLS + SECURITY DEFINER functions that check auth.uid()).
 // Fill these two values after creating the Supabase project (see project/aml/DEPLOYMENT.md).
-export const SUPABASE_URL = '';
-export const SUPABASE_ANON_KEY = '';
+export const SUPABASE_URL = 'https://ijbhellgemmlrseyacgx.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_dgNManE-gXvAzTZRB5mFYQ_94pKgALF';   // publishable key (public by design)
 
 // Local development / automated tests only: http://localhost may override the values above.
 export function resolveConfig() {

@@ -26,7 +26,7 @@ def db():
         _apply(conn, m)
     import synthetic_bank
     admin = new_user(conn, "admin@test.local")
-    conn.execute("insert into aml.admins values (%s)", (admin,))
+    conn.execute("update aml.allowed_users set role = 'admin' where email = 'admin@test.local'")
     res = call(conn, admin, "aml_admin_import", Jsonb(synthetic_bank.payload()))
     assert res["conflicts"] == [], res
     conn.admin_id = admin
@@ -36,7 +36,9 @@ def db():
 
 def new_user(conn, email=None):
     uid = str(uuid.uuid4())
-    conn.execute("insert into auth.users (id, email) values (%s, %s)", (uid, email or f"{uid}@test.local"))
+    email = (email or f"{uid}@test.local").lower()
+    conn.execute("insert into auth.users (id, email) values (%s, %s)", (uid, email))
+    conn.execute("insert into aml.allowed_users (email) values (%s) on conflict do nothing", (email,))
     conn.execute("insert into aml.student_settings (user_id, is_test_user) values (%s, true) on conflict do nothing", (uid,))
     return uid
 

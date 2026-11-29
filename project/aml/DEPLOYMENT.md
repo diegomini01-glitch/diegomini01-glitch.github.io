@@ -28,13 +28,36 @@ request; open the dashboard and press *Restore* (data is kept). Regular studying
    (`SUPABASE_URL`, `SUPABASE_ANON_KEY`). The anon key is public by design; never put the `service_role` key anywhere in this repo.
 8. Merge the branch into the branch GitHub Pages publishes from. The rest of the site is untouched.
 
+## 1b. Google sign-in and access allowlist (deployed 2026-11-29)
+Project `aml-learning-platform` (ref `ijbhellgemmlrseyacgx`, eu-west-1). Migrations 001–011 are applied and
+`blanqueo/js/config.js` contains the project URL and the **publishable** key (public by design; the secret and
+service-role keys are never used by the site or stored in either repository).
+
+Access is controlled in the database, not by who can sign in: every `aml_*` function requires a **verified** e-mail present
+in `aml.allowed_users` (role `student` or `admin`). Anyone else who signs in with Google sees «Sin acceso» and can reach no data.
+Manage the list in Administración → Cuentas autorizadas, or in SQL:
+```sql
+insert into aml.allowed_users (email, role) values ('student@gmail.com', 'student'), ('admin@gmail.com', 'admin');
+```
+Google OAuth (free, no billing account needed):
+1. console.cloud.google.com → new project → *Google Auth Platform*: app name, support e-mail, audience **External**;
+   keep publishing status **Testing** and add the student's and the admin's Gmail as *test users* (only they can complete Google sign-in).
+2. *Clients → Create client → Web application*. Authorized JavaScript origin `https://www.diegomini.com`;
+   authorized redirect URI `https://ijbhellgemmlrseyacgx.supabase.co/auth/v1/callback`.
+3. Supabase → Authentication → Sign In / Providers → **Google**: enable, paste Client ID and Client secret (type them there;
+   never in chat or a repository).
+4. Supabase → Authentication → URL Configuration: Site URL `https://www.diegomini.com/blanqueo/`;
+   Redirect URLs `https://www.diegomini.com/blanqueo/` and `https://diegomini.com/blanqueo/`.
+
 ## 2. Load the question bank
 In this repository, with the private bank repository cloned into `project/aml/private/` (that folder is git-ignored here):
 ```bash
 python3 -I project/aml/tools/merge_bank.py
 python3 -I project/aml/tools/build_import.py --bank project/aml/private/bank --out bank-import.json
 ```
-Then log in with the admin account → **Administración → Importar preguntas validadas** → choose `bank-import.json`.
+Then either log in with the admin account → **Administración → Importar preguntas validadas** → choose `bank-import.json`,
+or, with a Supabase access token saved as a network secret for `api.supabase.com`:
+`python3 -I project/aml/tools/import_supabase.py ijbhellgemmlrseyacgx project/aml/private/bank-import.json`.
 Import is idempotent and chunked; existing question versions are never overwritten (a changed version is reported as a conflict).
 Only `APPROVED` versions are ever served.
 
