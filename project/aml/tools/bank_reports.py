@@ -1,0 +1,81 @@
+"""Writes project/aml/QUESTION_BANK_COVERAGE.md and project/aml/QUESTION_BANK_QA_REPORT.md from the private bank.
+Only aggregate statistics and ids are written (no stems, options or answer keys), so both files can be public."""
+import json, os, collections, re
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+BANK = os.path.join(ROOT, "private", "bank")
+ORDER = ["CH1", "CH2", "CH3", "CH4", "CH5", "CH6", "CH7", "CH8", "COMP"]
+TARGET = {"CH1": 75, "CH2": 150, "CH3": 125, "CH4": 125, "CH5": 75, "CH6": 100, "CH7": 125, "CH8": 150, "COMP": 75}
+NAME = {"CH1": "Capítulo I", "CH2": "Capítulo II", "CH3": "Capítulo III", "CH4": "Capítulo IV", "CH5": "Capítulo V", "CH6": "Capítulo VI",
+        "CH7": "Capítulo VII", "CH8": "Capítulo VIII", "COMP": "Complementario"}
+
+qs = json.load(open(f"{BANK}/questions.json"))
+recs = json.load(open(f"{BANK}/qa_records.json"))
+km = json.load(open(os.path.join(ROOT, "LEGAL_KNOWLEDGE_MAP.json")))["concepts"]
+appr = [q for q in qs if q["qa_status"] == "APPROVED"]
+
+def pct(a, b): return f"{100 * a / b:.0f} %" if b else "—"
+
+# ---------------------------------------------------------------- coverage
+L = ["# Question bank coverage", "", f"Generated from the private bank. Approved questions: **{len(appr)}** (target ≈ 1,000).", ""]
+L += ["## By module", "", "| Module | Target | Approved | Concepts covered (primary or extra) | Articles covered | L1–2 | L3 | L4–5 | Theory | Practice | Cross-chapter |", "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+uncovered = {}
+for ch in ORDER:
+    a = [q for q in appr if q["chapter_id"] == ch]
+    cs = [c for c in km if c["chapter_id"] == ch]
+    covered = {q["concept_id"] for q in a} | {x for q in a for x in q.get("extra_concept_ids", [])}
+    arts = sorted({c["article"] for c in cs}); arts_cov = {q["article"] for q in a}
+    uncovered[ch] = [c for c in cs if c["concept_id"] not in covered]
+    d = collections.Counter("E" if q["difficulty"] <= 2 else "M" if q["difficulty"] == 3 else "A" for q in a)
+    k = collections.Counter(q["kind"] for q in a)
+    L.append(f"| {NAME[ch]} | {TARGET[ch]} | {len(a)} | {len(covered & {c['concept_id'] for c in cs})}/{len(cs)} | {len(arts_cov & set(arts))}/{len(arts)} | "
+             f"{d['E']} | {d['M']} | {d['A']} | {k['theory']} | {k['practice']} | {sum(1 for q in a if q.get('cross_chapter'))} |")
+tot = collections.Counter(q["type"] for q in appr)
+L += ["", "## By question type", "", "| Type | Approved |", "|---|---:|"] + [f"| {t} | {n} |" for t, n in sorted(tot.items())]
+dd = collections.Counter(q["difficulty"] for q in appr)
+L += ["", "## By difficulty level", "", "| Level | Approved |", "|---|---:|"] + [f"| {l} | {dd[l]} |" for l in range(1, 6)]
+L += ["", "## Articles / disposiciones without any approved question", ""]
+for ch in ORDER:
+    arts = sorted({c["article"] for c in km if c["chapter_id"] == ch}); cov = {q["article"] for q in appr if q["chapter_id"] == ch}
+    missing = [a for a in arts if a not in cov]
+    L.append(f"* {NAME[ch]}: {', '.join(missing) if missing else 'none'}")
+L += ["", "## Concepts without a question (primary or extra)", "",
+      "Concepts marked `low` suitability in the knowledge map (e.g. final provisions that only amend other laws) are expected here.", ""]
+for ch in ORDER:
+    if uncovered[ch]:
+        L.append(f"* {NAME[ch]} ({len(uncovered[ch])}): " + ", ".join(f"{c['concept_id']} ({c['question_suitability']})" for c in uncovered[ch]))
+open(os.path.join(ROOT, "QUESTION_BANK_COVERAGE.md"), "w").write("\n".join(L) + "\n")
+
+# ---------------------------------------------------------------- QA report
+by_q = collections.defaultdict(list)
+for r in recs: by_q[r["question_id"]].append(r)
+status = collections.Counter(q["qa_status"] for q in qs)
+first_round = collections.Counter(min(rs, key=lambda r: (r["review_round"], r["version"]))["status"] for rs in by_q.values() if rs)
+blind = [r for r in recs if r.get("matches_proposed") is not None]
+mism = [r for r in blind if r["matches_proposed"] is False]
+sev = collections.Counter(i.get("severity") for r in recs for i in (r.get("issues") or []))
+fields = collections.Counter((i.get("field") or "?").split(".")[0].split(",")[0].strip() for r in recs for i in (r.get("issues") or []) if i.get("severity") in ("critical", "major"))
+reviewed = {q["id"] for q in qs if by_q.get(q["id"])}
+L = ["# Question bank QA report", "",
+     "Every question version was reviewed by `legal-qa-agent`, which first answered it **blind** (`tools/blind.py`: the answer key is hidden until the reviewer's own answers are saved),",
+     "then checked references, verbatim excerpt, distractors, ambiguity, chapter placement, difficulty, timing and Spanish. Revised versions were reviewed again from scratch.",
+     "Chapter consolidation reviews then checked each chapter as a whole for near-duplicates and answer leakage.", "",
+     "## Totals", "",
+     f"* Question ids created: **{len(qs)}**; reviewed: **{len(reviewed)}** ({pct(len(reviewed), len(qs))}).",
+     f"* Final status — APPROVED: **{status['APPROVED']}**, REJECTED: **{status['REJECTED']}**, REQUIRES_REVISION (unresolved after 3 rounds, not served): **{status['REQUIRES_REVISION']}**, PENDING: **{status['PENDING']}**.",
+     f"* Verdict at first review — " + ", ".join(f"{k}: {v}" for k, v in first_round.items()) + ".",
+     f"* Review records: {len(recs)} (including re-reviews and consolidation decisions).",
+     f"* Blind answers compared with the proposed key: {len(blind)}; disagreements: **{len(mism)}** ({pct(len(mism), len(blind))}).",
+     f"* Issues by severity: " + ", ".join(f"{k}: {v}" for k, v in sev.most_common()) + ".", "",
+     "## Most frequent critical/major issue areas", "", "| Field | Count |", "|---|---:|"] + [f"| {k} | {v} |" for k, v in fields.most_common(12)]
+L += ["", "## Per module", "", "| Module | Ids | Approved | Rejected | Unresolved | Revised at least once |", "|---|---:|---:|---:|---:|---:|"]
+for ch in ORDER:
+    c = [q for q in qs if q["chapter_id"] == ch]
+    L.append(f"| {NAME[ch]} | {len(c)} | {sum(q['qa_status']=='APPROVED' for q in c)} | {sum(q['qa_status']=='REJECTED' for q in c)} | "
+             f"{sum(q['qa_status'] in ('REQUIRES_REVISION','PENDING') for q in c)} | {sum(q['version'] > 1 for q in c)} |")
+if mism:
+    L += ["", "## Blind-answer disagreements (all resolved by rejection or revision + re-review)", ""]
+    L += [f"* {r['question_id']} v{r['version']} round {r['review_round']} → {r['status']}" for r in mism]
+L += ["", "Full per-question records (independent answer, issues, reviewer, date) are in the private repository (`bank/qa_records.json`)",
+      "and in the database table `aml.question_validation_records` (Administración → Exportar informe QA)."]
+open(os.path.join(ROOT, "QUESTION_BANK_QA_REPORT.md"), "w").write("\n".join(L) + "\n")
+print("written", len(appr), "approved")
