@@ -18,12 +18,16 @@ _Last updated: 2026-11-29 (session 1)._
 * **Tests** — 30 pytest integration tests pass; Playwright journey passes (desktop + iPhone 13, 0 console errors);
   generation stress test running at 1,000 exams per module.
 
+## Private bank
+* `diegomini01-glitch/aml-question-bank` (verified private) is checked out with its worktree at `project/aml/private/`;
+  `tools/backup_bank.sh` commits and pushes it every 10 minutes during generation.
+
 ## In progress
 * Question generation + independent QA for CH2–CH8 and COMP (workflow running), then chapter consolidation.
 
 ## Remaining (in order)
 1. Merge the final bank; generate `QUESTION_BANK_COVERAGE.md` and `QUESTION_BANK_QA_REPORT.md`.
-2. Push the private bank to `diegomini01-glitch/aml-question-bank` (**owner must create the empty private repo**).
+2. Final push of the private bank (backups already pushed every 10 min).
 3. Re-run pytest/stress/E2E with the real bank imported locally.
 4. exam-testing-agent: independent exams per chapter + final through the student API; adjudicate discrepancies.
 5. final-qa-agent: requirement-by-requirement audit → `FINAL_QA_REPORT.md`; fix Critical/High; regression.
