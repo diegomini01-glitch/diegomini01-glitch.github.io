@@ -164,3 +164,11 @@ export function errorBox(err, retry) {
 export function uuid() {
   return (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
 }
+
+// Greeting by the student's local time: 05:00–11:59 días, 12:00–19:59 tardes, 20:00–04:59 noches.
+export function greeting(d = new Date()) {
+  const m = d.getHours() * 60 + d.getMinutes();
+  if (m >= 5 * 60 && m < 12 * 60) return 'Buenos días';
+  if (m >= 12 * 60 && m < 20 * 60) return 'Buenas tardes';
+  return 'Buenas noches';
+}

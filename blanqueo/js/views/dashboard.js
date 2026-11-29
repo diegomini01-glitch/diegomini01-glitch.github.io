@@ -1,8 +1,8 @@
-import { h, s, append, clear, icon, pct, num, bar, date, dur, scoreTone, CHAPTER_LABEL, TYPE_LABEL, KIND_LABEL, artLabel, MODE_LABEL } from '../ui.js';
+import { h, s, append, clear, icon, greeting, pct, num, bar, date, dur, scoreTone, CHAPTER_LABEL, TYPE_LABEL, KIND_LABEL, artLabel, MODE_LABEL } from '../ui.js';
 import { api } from '../api.js';
 import { lineChart, meters, examPoints } from '../charts.js';
 import { chapterList, startExam } from './chapters.js';
-import { firstName } from '../app.js';
+import { firstName, onCleanup } from '../app.js';
 
 export async function render(el) {
   const d = await api.dashboard();
@@ -10,8 +10,13 @@ export async function render(el) {
   const modulesPct = (100 * o.modules_passed) / o.modules_total;
   const name = firstName();
   const next = d.chapters.find((c) => c.unlocked && !c.passed_at);
-  const hour = new Date().getHours();
-  const hello = hour < 13 ? 'Buenos días' : hour < 21 ? 'Buenas tardes' : 'Buenas noches';
+  // greeting follows the local clock while the page stays open (checked every 30 s and when the tab regains focus)
+  const text = () => `${greeting()}${name ? ', ' + name : ''}`;
+  const heading = h('h1', { id: 'h-hero' }, text());
+  const refresh = () => { const t = text(); if (heading.textContent !== t) heading.textContent = t; };
+  const timer = setInterval(refresh, 30000);
+  document.addEventListener('visibilitychange', refresh);
+  onCleanup(() => { clearInterval(timer); document.removeEventListener('visibilitychange', refresh); });
   const cta = d.open_attempt
     ? h('a', { class: 'btn primary', href: `#/examen/${d.open_attempt.id}` }, icon('play'), 'Continuar examen')
     : next ? h('button', { class: 'btn primary', onclick: () => startExam(next.id) }, icon('play'), `Empezar: ${CHAPTER_LABEL[next.id]}`)
@@ -22,7 +27,7 @@ export async function render(el) {
       h('div', { class: 'hero-grid' },
         h('div', null,
           h('div', { class: 'kicker' }, 'Celia sin Límites · Ley 10/2010'),
-          h('h1', { id: 'h-hero' }, `${hello}${name ? ', ' + name : ''}`),
+          heading,
           h('p', null, heroLine(o, next, d.open_attempt)),
           h('div', { class: 'row', style: { marginTop: '18px' } }, cta,
             h('a', { class: 'btn', href: '#/temario' }, icon('book'), 'Temario'))),

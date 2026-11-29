@@ -16,6 +16,7 @@ from psycopg.types.json import Jsonb
 
 ARGS = None
 PASSWORDS = {}           # email -> password
+NAMES = {}               # email -> full name (Google-style user_metadata for tests)
 TOKENS = {}              # access token -> uid
 REFRESH = {}             # refresh token -> uid
 FN_RE = re.compile(r"^aml_[a-z_]+$")
@@ -30,8 +31,9 @@ def db():
 
 
 def user_obj(uid, email):
+    meta = {"full_name": NAMES[email], "name": NAMES[email]} if email in NAMES else {}
     return {"id": uid, "aud": "authenticated", "role": "authenticated", "email": email, "app_metadata": {"provider": "email"},
-            "user_metadata": {}, "created_at": "2026-01-01T00:00:00Z", "updated_at": "2026-01-01T00:00:00Z"}
+            "user_metadata": meta, "created_at": "2026-01-01T00:00:00Z", "updated_at": "2026-01-01T00:00:00Z"}
 
 
 def session_for(uid, email):
@@ -154,7 +156,9 @@ def main():
     ARGS = ap.parse_args()
     with db() as c:
         for spec in ARGS.user:
-            email, pw = spec.lstrip("!").split(":", 1); email = email.lower(); PASSWORDS[email] = pw   # "!" prefix = not allowlisted
+            parts = spec.lstrip("!").split(":")   # email:password[:Full Name]; "!" prefix = not allowlisted
+            email, pw = parts[0].lower(), parts[1]; PASSWORDS[email] = pw
+            if len(parts) > 2: NAMES[email] = parts[2]
             if not c.execute("select 1 from auth.users where lower(email)=%s", (email,)).fetchone():
                 c.execute("insert into auth.users (id, email) values (%s, %s)", (str(uuid.uuid4()), email))
             if not spec.startswith("!"):
