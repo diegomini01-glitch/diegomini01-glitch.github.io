@@ -48,7 +48,7 @@ def run(args):
     c = psycopg.connect(f"host=localhost user=tester password=tester dbname={args.db}", autocommit=True)
     rnd = random.Random(20261129)
     report = {}
-    for chapter in ORDER + ["FINAL"]:
+    for chapter in (args.chapters.split(",") if args.chapters else ORDER + ["FINAL"]):
         n_q = c.execute("select exam_questions from aml.chapters where id=%s", (chapter,)).fetchone()[0]
         users = {p: make_user(c, chapter, p, rnd) for p in PROFILES if not (chapter == "FINAL" and p == "exhausted")}
         st = collections.Counter(); bands = collections.defaultdict(list); fallbacks = collections.Counter(); cats = collections.Counter()
@@ -98,4 +98,5 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--per-chapter", type=int, default=1000); ap.add_argument("--db", default="aml_stress")
     ap.add_argument("--out", default=os.path.join(HERE, "stress_report.json"))
+    ap.add_argument("--chapters", default=None, help="comma-separated subset, e.g. CH8,FINAL")
     run(ap.parse_args())

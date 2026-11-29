@@ -212,7 +212,7 @@ begin
             'supply', (select jsonb_build_object('E', count(*) filter (where band='E' and fresh), 'M', count(*) filter (where band='M' and fresh),
                         'A', count(*) filter (where band='A' and fresh), 'theory', count(*) filter (where kind='theory' and fresh),
                         'practice', count(*) filter (where kind='practice' and fresh), 'current', count(*) filter (where is_cur),
-                        'previous', count(*) filter (where not is_cur), 'current_topics', count(distinct topic_id) filter (where is_cur))
+                        'previous', count(*) filter (where not is_cur), 'current_topics', count(distinct topic_id) filter (where is_cur and fresh))
                        from (select *, (q_unseen or q_last_seen < v_now - v_recent) fresh from _aml_cand) fc),
             'phases', v_phase_log, 'fallbacks', to_jsonb(v_fallbacks), 'unlocked', to_jsonb(v_unlocked), 'passed', to_jsonb(v_passed)));
 end $$;
