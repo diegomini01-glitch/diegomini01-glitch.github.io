@@ -13,7 +13,7 @@ async function login(page, email, pw) {
   await page.reload();
   await page.fill('#email', email); await page.fill('#pass', pw);
   await page.click('button[type=submit]');
-  await page.waitForSelector('text=Mi preparación', { timeout: 15000 });
+  await page.waitForSelector('.hero', { timeout: 15000 });
 }
 
 async function answerCurrent(page) {
@@ -88,7 +88,7 @@ async function answerCurrent(page) {
     await page.goto(BASE + r); await page.waitForSelector('h1'); await page.waitForTimeout(500);
     assert(!(await page.$('.callout.bad')), `error box on ${r}`);
   }
-  await page.goto(BASE + '#/'); await page.waitForSelector('text=Mi preparación');
+  await page.goto(BASE + '#/'); await page.waitForSelector('.hero');
   await page.screenshot({ path: `${OUT}/13-dashboard-after.png`, fullPage: true });
 
   // mobile

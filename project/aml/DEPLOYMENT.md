@@ -49,6 +49,20 @@ Google OAuth (free, no billing account needed):
 4. Supabase → Authentication → URL Configuration: Site URL `https://www.diegomini.com/blanqueo/`;
    Redirect URLs `https://www.diegomini.com/blanqueo/` and `https://diegomini.com/blanqueo/`.
 
+### Google OAuth brand verification (free; optional, subject to Google's approval)
+Prepared in the site: public homepage with the app name and purpose (`/blanqueo/`, also readable without JavaScript),
+privacy policy `/blanqueo/privacidad/`, terms `/blanqueo/terminos/`, both linked from the login screen and the app footer,
+and a 120×120 logo at `blanqueo/assets/logo-120.png`. Owner steps, **after** the PR is merged so the pages are live:
+1. Google Search Console → add property `diegomini.com` → verify ownership (DNS TXT record at your domain registrar, or the
+   HTML-file method: send me the `google….html` file name/content and it will be added to the site root).
+2. Google Auth Platform → *Branding*: app name **Celia sin Límites**, support e-mail `celiasinlimites@gmail.com`, logo
+   `logo-120.png`, home page `https://www.diegomini.com/blanqueo/`, privacy policy `https://www.diegomini.com/blanqueo/privacidad/`,
+   terms `https://www.diegomini.com/blanqueo/terminos/`, authorized domain `diegomini.com`, developer contact e-mail.
+3. Submit for brand verification (*Verification Center*). Only the basic scopes `openid email profile` are used, so no
+   security assessment is required. Keeping publishing status *Testing* (only listed test users can sign in) is compatible.
+Note: the consent screen can show the app name after verification, but the Supabase callback domain remains
+`…supabase.co`; replacing it needs Supabase's paid custom-domain add-on, which is deliberately **not** used.
+
 ## 2. Load the question bank
 In this repository, with the private bank repository cloned into `project/aml/private/` (that folder is git-ignored here):
 ```bash

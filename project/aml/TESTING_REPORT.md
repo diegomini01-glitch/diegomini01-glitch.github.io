@@ -76,7 +76,18 @@ ordering (up/down buttons) and matching (selects), timer announcements via `aria
 Start final exam 150 ms; chapter exam ≈100 ms; review session ≈100 ms; reveal 3 ms; dashboard 17 ms
 (student with 600 answered questions).
 
-## 6. Not yet executed
+## 6. Live Supabase project (`aml-learning-platform`)
+| Test | How | Result |
+|---|---|---|
+| Owner administrator login with Google (OAuth, PKCE) | Performed by the owner on 2026-11-29 from `http://localhost:8000/blanqueo/` against the live project; screenshot supplied | **PASS** — dashboard loads (426 questions in bank), *Administración* menu visible, account e-mail shown |
+| Google redirect | Playwright: production build → «Continuar con Google» | **PASS** — lands on accounts.google.com with redirect URI `…supabase.co/auth/v1/callback` |
+| Student role restrictions | `supabase/checks/role_check.sql` on the live DB (throw-away users inside a transaction, rolled back; verified nothing persisted) | **PASS** — student: whoami=student, is_admin=false, dashboard OK, chapter I exam starts (15 q); admin overview → AML_FORBIDDEN; granting roles → AML_FORBIDDEN; locked chapter II → AML_LOCKED; direct read of answer tables → permission denied |
+| Non-allowlisted Google account | same script | **PASS** — whoami allowed=false; every data call → AML_NOT_ALLOWED |
+| Anonymous access | Data API with the publishable key, no session | **PASS** — `permission denied for function aml_dashboard`; schema `aml` not exposed |
+| Privileges | catalogue queries on the live DB | **PASS** — 21/21 tables with RLS; 0 tables readable by anon/authenticated; 28 public functions, 0 executable by anon; 0 internal functions executable by clients |
+| Student's own Google login | — | **UNVERIFIED** — to be done by the student (her account is allowlisted) |
+
+## 7. Not yet executed
 * All suites against the **real** validated bank (pending completion of question generation).
 * exam-testing-agent independent exam simulations (legal correctness through the student API, without answer keys).
 * Anything on the real Supabase project (needs the owner's account): UNVERIFIED until deployment.

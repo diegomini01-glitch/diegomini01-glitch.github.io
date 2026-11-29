@@ -41,7 +41,7 @@ function shell(content) {
   const openMenu = () => {
     const sheet = h('div', { class: 'menu-sheet', onclick: (e) => { if (e.target === sheet) sheet.remove(); } },
       h('nav', { class: 'panel nav', 'aria-label': 'Menú' },
-        h('div', { class: 'brand' }, h('b', null, 'Prevención del blanqueo'), h('span', null, 'Ley 10/2010 · Plataforma de estudio')),
+        brandRow(),
         navLinks(), state.isAdmin ? h('a', { href: '#/admin' }, icon('settings'), 'Administración') : null,
         h('button', { class: 'btn ghost', style: { justifyContent: 'flex-start', marginTop: '12px' }, onclick: logout }, icon('logout'), 'Cerrar sesión')));
     sheet.addEventListener('click', (e) => { if (e.target.closest('a')) sheet.remove(); });
@@ -49,12 +49,12 @@ function shell(content) {
   };
   return h('div', { class: 'shell' },
     h('aside', { class: 'side' },
-      h('div', { class: 'brand' }, h('b', null, 'Prevención del blanqueo'), h('span', null, 'Ley 10/2010 · Plataforma de estudio')),
+      brandRow(),
       h('nav', { class: 'nav', 'aria-label': 'Principal' }, navLinks(),
         state.isAdmin ? h('a', { href: '#/admin', 'aria-current': active('#/admin') }, icon('settings'), 'Administración') : null),
-      h('div', { class: 'foot' }, h('span', null, state.user?.email || ''),
+      h('div', { class: 'foot' }, legalLinks(), h('span', null, state.user?.email || ''),
         h('button', { class: 'btn sm', onclick: logout }, icon('logout'), 'Cerrar sesión'))),
-    h('header', { class: 'topbar' }, h('b', null, 'Prevención del blanqueo'),
+    h('header', { class: 'topbar' }, h('div', { class: 'row', style: { gap: '10px' } }, h('span', { class: 'mark', 'aria-hidden': 'true', style: { width: '32px', height: '32px', fontSize: '1rem' } }, 'C'), h('b', { style: { fontFamily: 'var(--display)', fontSize: '1.08rem' } }, 'Celia sin Límites')),
       h('button', { class: 'btn sm ghost', 'aria-label': 'Abrir menú', onclick: openMenu }, icon('menu'))),
     h('main', { class: 'main', id: 'main', tabindex: '-1' }, content),
     h('nav', { class: 'tabbar', 'aria-label': 'Accesos rápidos' },
@@ -129,12 +129,31 @@ function renderLogin(mode = 'login') {
         if (error) { msg.style.color = 'var(--bad)'; msg.textContent = 'No se pudo iniciar sesión con Google.'; }
       } }, googleIcon(), 'Continuar con Google'),
     PASSWORD_LOGIN ? h('div', { class: 'row xs muted', style: { justifyContent: 'center' } }, 'o con correo y contraseña (solo entorno local)') : null) : null;
-  clear(root).append(h('main', { class: 'auth', id: 'main' }, h('div', { class: 'card' },
-    h('h1', null, mode === 'reset' ? 'Nueva contraseña' : 'Prevención del blanqueo'),
-    h('p', { class: 'muted small', style: { marginBottom: '18px' } },
-      mode === 'forgot' ? 'Te enviaremos un enlace para restablecer la contraseña.' : 'Plataforma de estudio de la Ley 10/2010. Accede con tu cuenta.'),
-    google, PASSWORD_LOGIN ? form : msg,
-    h('p', { class: 'disclaimer', style: { marginTop: '18px' } }, 'Herramienta de estudio personal. No es una titulación ni una acreditación oficial.'))));
+  clear(root).append(h('main', { class: 'landing', id: 'main' },
+    h('section', { class: 'side-art', 'aria-labelledby': 'land-t' },
+      h('div', { class: 'row', style: { gap: '12px', position: 'relative', zIndex: 1 } }, h('span', { class: 'mark', 'aria-hidden': 'true' }, 'C'),
+        h('span', { style: { fontFamily: 'var(--display)', fontSize: '1.2rem', fontWeight: 600 } }, 'Celia sin Límites')),
+      h('div', { style: { position: 'relative', zIndex: 1 } },
+        h('h1', { id: 'land-t' }, 'Domina la Ley 10/2010, ', h('em', null, 'sin límites'), '.'),
+        h('p', null, 'Plataforma personal de estudio de la Ley 10/2010, de prevención del blanqueo de capitales y de la financiación del terrorismo: exámenes adaptativos por capítulos, repaso inteligente y el texto oficial del BOE siempre a mano.'),
+        h('div', { class: 'feat' },
+          h('div', null, h('b', null, 'Exámenes adaptativos'), 'Preguntas nuevas en cada intento y refuerzo de lo que fallas.'),
+          h('div', null, h('b', null, 'Repaso espaciado'), 'Cada concepto vuelve cuando más te ayuda a recordarlo.'),
+          h('div', null, h('b', null, 'Correcciones con la ley'), 'Cada respuesta explicada con su artículo y página del PDF.'),
+          h('div', null, h('b', null, 'Tu progreso, en cualquier dispositivo'), 'Guarda el examen y continúa desde el móvil o el ordenador.'))),
+      h('div', { class: 'legal-links', style: { position: 'relative', zIndex: 1, color: 'rgba(255,250,242,.7)' } },
+        h('a', { href: 'privacidad/', style: { color: 'rgba(255,250,242,.8)' } }, 'Política de privacidad'),
+        h('a', { href: 'terminos/', style: { color: 'rgba(255,250,242,.8)' } }, 'Términos del servicio'))),
+    h('section', { class: 'form-side' }, h('div', { class: 'card' },
+      h('div', { class: 'row', style: { gap: '10px', marginBottom: '14px' } }, h('span', { class: 'mark', 'aria-hidden': 'true' }, 'C'),
+        h('span', { style: { fontFamily: 'var(--display)', fontSize: '1.15rem', fontWeight: 600 } }, 'Celia sin Límites')),
+      h('h2', { style: { fontSize: '1.6rem' } }, mode === 'reset' ? 'Nueva contraseña' : 'Bienvenida'),
+      h('p', { class: 'muted small', style: { margin: '6px 0 20px' } },
+        mode === 'forgot' ? 'Te enviaremos un enlace para restablecer la contraseña.' : 'Accede con tu cuenta de Google autorizada.'),
+      google, PASSWORD_LOGIN ? form : msg,
+      h('p', { class: 'disclaimer', style: { marginTop: '18px' } }, 'Herramienta de estudio personal. No es una titulación, certificación ni acreditación oficial.'),
+      h('p', { class: 'xs muted', style: { marginTop: '10px' } }, 'Al continuar aceptas los ', h('a', { href: 'terminos/' }, 'Términos del servicio'),
+        ' y la ', h('a', { href: 'privacidad/' }, 'Política de privacidad'), '.')))));
   if (mode !== 'login') (mode === 'reset' ? pass : email).focus();
 }
 
@@ -148,6 +167,19 @@ function googleIcon() {
     const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('fill', f); p.setAttribute('d', d); svg.append(p);
   });
   return svg;
+}
+
+function brandRow() {
+  return h('div', { class: 'brand-row' }, h('span', { class: 'mark', 'aria-hidden': 'true' }, 'C'),
+    h('div', { class: 'brand' }, h('b', null, 'Celia sin Límites'), h('span', null, 'Ley 10/2010 · Prevención del blanqueo')));
+}
+function legalLinks() {
+  return h('div', { class: 'legal-links' }, h('a', { href: 'privacidad/' }, 'Privacidad'), h('a', { href: 'terminos/' }, 'Términos'));
+}
+export function firstName() {
+  const m = state.user?.user_metadata || {};
+  const n = m.given_name || (m.full_name || m.name || '').split(' ')[0] || '';
+  return n ? n.charAt(0).toUpperCase() + n.slice(1) : '';
 }
 
 function renderNoAccess() {
