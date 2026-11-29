@@ -88,7 +88,12 @@ export async function route() {
   window.scrollTo(0, 0);
 }
 
+// Production uses Google sign-in only (Supabase e-mail provider disabled). The e-mail/password form is kept for
+// localhost, where the automated tests sign in against the local test endpoint.
+const PASSWORD_LOGIN = ['localhost', '127.0.0.1'].includes(location.hostname);
+
 function renderLogin(mode = 'login') {
+  if (!PASSWORD_LOGIN && mode !== 'login') mode = 'login';
   const msg = h('p', { class: 'small', role: 'alert', style: { minHeight: '1.4em', color: 'var(--bad)' } });
   const email = h('input', { type: 'email', autocomplete: 'username', required: true, id: 'email' });
   const pass = h('input', { type: 'password', autocomplete: mode === 'reset' ? 'new-password' : 'current-password', required: true, id: 'pass', minlength: 8 });
@@ -123,12 +128,12 @@ function renderLogin(mode = 'login') {
         const { error } = await sb().auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
         if (error) { msg.style.color = 'var(--bad)'; msg.textContent = 'No se pudo iniciar sesión con Google.'; }
       } }, googleIcon(), 'Continuar con Google'),
-    h('div', { class: 'row xs muted', style: { justifyContent: 'center' } }, 'o con correo y contraseña')) : null;
+    PASSWORD_LOGIN ? h('div', { class: 'row xs muted', style: { justifyContent: 'center' } }, 'o con correo y contraseña (solo entorno local)') : null) : null;
   clear(root).append(h('main', { class: 'auth', id: 'main' }, h('div', { class: 'card' },
     h('h1', null, mode === 'reset' ? 'Nueva contraseña' : 'Prevención del blanqueo'),
     h('p', { class: 'muted small', style: { marginBottom: '18px' } },
       mode === 'forgot' ? 'Te enviaremos un enlace para restablecer la contraseña.' : 'Plataforma de estudio de la Ley 10/2010. Accede con tu cuenta.'),
-    google, form,
+    google, PASSWORD_LOGIN ? form : msg,
     h('p', { class: 'disclaimer', style: { marginTop: '18px' } }, 'Herramienta de estudio personal. No es una titulación ni una acreditación oficial.'))));
   if (mode !== 'login') (mode === 'reset' ? pass : email).focus();
 }
