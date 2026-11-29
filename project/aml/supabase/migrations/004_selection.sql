@@ -15,6 +15,7 @@ declare
   pick record; v_pos int := 0; v_fallbacks text[] := '{}'; v_phase_log jsonb := '[]'::jsonb;
   v_cap int := null; v_minmod int; v_last_ch text;
   v_related text[]; v_topic_bonus int := 25;
+  v_cats text[]; v_chcount jsonb := '{}'::jsonb; v_prevcount jsonb := '{}'::jsonb; v_curtopics text[] := '{}';
 begin
   select * into ch from aml.chapters where id = p_chapter;
   v_unlocked := aml._unlocked(p_user);
@@ -52,7 +53,7 @@ begin
          aml._mastery_value(m.ewma, cardinality(m.distinct_correct_questions), m.max_difficulty_correct, m.last_correct_at, m.sr_stage, m.exposures, v_now) c_mastery,
          (m.next_review_at is not null and m.next_review_at <= v_now) c_due,
          (s.concept_id = any(coalesce(v_related, '{}'))) related,
-         s.exclusive_with excl, ''::text cat, 0::numeric prio, (aml._h(p_seed, s.question_id) % 20)::int jitter, null::int chosen
+         s.exclusive_with excl, ''::text cat, 0::numeric prio, (aml._h(p_seed, s.question_id) % 40)::int jitter, null::int chosen
   from aml.servable_questions s
   join aml.chapters c on c.id = s.chapter_id
   left join aml.student_question_history h on h.user_id = p_user and h.question_id = s.question_id
@@ -135,31 +136,32 @@ begin
     want := case when (ph->>'fill')::boolean then n_cur - (select count(*) from _aml_cand where chosen is not null and is_cur)
                  else (ph->>'n')::int end;
     got := 0;
+    v_cats := array(select jsonb_array_elements_text(ph->'cats'));
     while got < want loop
       -- strong preference for new topics until the current-chapter coverage target is met
-      v_topic_bonus := case when (select count(distinct topic_id) from _aml_cand where chosen is not null and is_cur) < ceil(n_cur / 3.0) then 70 else 15 end;
+      v_topic_bonus := case when cardinality(v_curtopics) < ceil(n_cur / 3.0) then 70 else 15 end;
       select * into pick from _aml_cand c
-      where c.chosen is null and c.cat in (select jsonb_array_elements_text(ph->'cats'))
+      where c.chosen is null and c.cat = any(v_cats)
         and (ph->>'module' is null or c.chapter_id = ph->>'module')
         and (ph->>'cur' is null or c.is_cur = (ph->>'cur')::boolean)
         and (not coalesce((ph->>'unseen_only')::boolean, false) or c.q_unseen)
         and (not coalesce((ph->>'not_recent')::boolean, false) or c.q_unseen or c.q_last_seen < v_now - v_recent)
         and not (c.family_id = any(v_fams))
         and not (c.qid = any(v_excl)) and not (c.excl && v_ids)
-        and (v_cap is null or (select count(*) from _aml_cand x where x.chosen is not null and x.chapter_id = c.chapter_id) < v_cap)
+        and (v_cap is null or coalesce((v_chcount->>c.chapter_id)::int, 0) < v_cap)
       order by c.prio
         + case when not v_use_mix then 0
                when (c.band = 'E' and cE < tE) or (c.band = 'M' and cM < tM) or (c.band = 'A' and cA < tA) then 35 else -35 end
         + case when not v_use_mix then 0
                when (c.kind = 'theory' and cT < tT) or (c.kind = 'practice' and cP < tP) then 30 else -30 end
         + case when c.topic_id = any(v_topics) then 0 else v_topic_bonus end
-        - case when c.is_cur then 0 else 12 * (select count(*) from _aml_cand x where x.chosen is not null and not x.is_cur and x.chapter_id = c.chapter_id) end
+        - case when c.is_cur then 0 else 12 * coalesce((v_prevcount->>c.chapter_id)::int, 0) end
         + c.jitter desc, c.qid
       limit 1;
       if not found then
         -- last resort inside this phase: allow a second question from an already used family
         select * into pick from _aml_cand c
-        where c.chosen is null and c.cat in (select jsonb_array_elements_text(ph->'cats'))
+        where c.chosen is null and c.cat = any(v_cats)
           and (ph->>'module' is null or c.chapter_id = ph->>'module')
           and (ph->>'cur' is null or c.is_cur = (ph->>'cur')::boolean)
           and not (c.qid = any(v_excl)) and not (c.excl && v_ids)
@@ -171,6 +173,9 @@ begin
       v_pos := v_pos + 1; got := got + 1;
       v_topics := array_append(v_topics, pick.topic_id); v_fams := array_append(v_fams, pick.family_id);
       v_ids := array_append(v_ids, pick.qid); v_excl := v_excl || pick.excl;
+      v_chcount := jsonb_set(v_chcount, array[pick.chapter_id], to_jsonb(coalesce((v_chcount->>pick.chapter_id)::int, 0) + 1));
+      if not pick.is_cur then v_prevcount := jsonb_set(v_prevcount, array[pick.chapter_id], to_jsonb(coalesce((v_prevcount->>pick.chapter_id)::int, 0) + 1));
+      elsif not (pick.topic_id = any(v_curtopics)) then v_curtopics := array_append(v_curtopics, pick.topic_id); end if;
       if pick.band = 'E' then cE := cE + 1; elsif pick.band = 'M' then cM := cM + 1; else cA := cA + 1; end if;
       if pick.kind = 'theory' then cT := cT + 1; else cP := cP + 1; end if;
     end loop;
@@ -203,11 +208,12 @@ begin
     'meta', jsonb_build_object('n', p_n, 'n_current', n_cur, 'n_previous', n_prev, 'first_attempt', v_first,
             'targets', case when v_use_mix then jsonb_build_object('E',tE,'M',tM,'A',tA,'theory',tT,'practice',tP) end,
             'achieved', jsonb_build_object('E',cE,'M',cM,'A',cA,'theory',cT,'practice',cP),
-            'supply', (select jsonb_build_object('E', count(*) filter (where band='E'), 'M', count(*) filter (where band='M'),
-                        'A', count(*) filter (where band='A'), 'theory', count(*) filter (where kind='theory'),
-                        'practice', count(*) filter (where kind='practice'), 'current', count(*) filter (where is_cur),
+            -- supply = candidates usable without repeating a question seen within recent_days
+            'supply', (select jsonb_build_object('E', count(*) filter (where band='E' and fresh), 'M', count(*) filter (where band='M' and fresh),
+                        'A', count(*) filter (where band='A' and fresh), 'theory', count(*) filter (where kind='theory' and fresh),
+                        'practice', count(*) filter (where kind='practice' and fresh), 'current', count(*) filter (where is_cur),
                         'previous', count(*) filter (where not is_cur), 'current_topics', count(distinct topic_id) filter (where is_cur))
-                       from _aml_cand),
+                       from (select *, (q_unseen or q_last_seen < v_now - v_recent) fresh from _aml_cand) fc),
             'phases', v_phase_log, 'fallbacks', to_jsonb(v_fallbacks), 'unlocked', to_jsonb(v_unlocked), 'passed', to_jsonb(v_passed)));
 end $$;
 
@@ -280,7 +286,9 @@ begin
     foreach k in array array['E','M','A','theory','practice'] loop
       tgt := (meta->'targets'->>k)::int; ach := (meta->'achieved'->>k)::int; sup := (meta->'supply'->>k)::int;
       if abs(ach - tgt) > tol then
-        if sup >= tgt + tol and ach < tgt then errs := errs || format('%s: %s vs target %s (supply %s)', k, ach, tgt, sup);
+        -- an error only when the engine had a free choice: enough non-recent supply and no documented pool shortage
+        if sup >= tgt + tol and ach < tgt and not exists (select 1 from jsonb_array_elements_text(fb) f where f like 'shortage_%') then
+          errs := errs || format('%s: %s vs target %s (supply %s)', k, ach, tgt, sup);
         else warns := warns || format('%s: %s vs target %s, limited by validated supply (%s)', k, ach, tgt, sup); end if;
       end if;
     end loop;

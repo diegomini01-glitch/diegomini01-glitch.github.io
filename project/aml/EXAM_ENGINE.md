@@ -64,7 +64,7 @@ Final exam: `30·failed + 20·due + 0.3·(100−mastery) + 5·importance + 25·u
 Phases are filled in order (failed → reinforce → new → fallback_unseen → fallback_not_recent → fallback_any → previous;
 final exam: 9 coverage phases of 4 + fill). At each step the candidate with the highest
 `priority + band bonus (±35) + theory/practice bonus (±30) + new-topic bonus (70 until ⌈n_current/3⌉ topics are covered, then 15)
-− 12 × (questions already taken from the same previous chapter) + jitter(0–19, from the seed)` is taken.
+− 12 × (questions already taken from the same previous chapter) + jitter(0–39, from the seed)` is taken.
 
 Hard constraints at every step: no duplicate question, no second question of the same **family**,
 no pair listed in `exclusive_with` (answer leakage), final-exam per-module cap. If a fallback phase cannot fill
@@ -78,7 +78,7 @@ Checked before the attempt is created: exact length; unique ids; unique families
 no exclusive pairs; every question servable (APPROVED, current version, active), with article, pages and excerpt,
 valid timing (10–300 s) and a valid option/answer configuration; nothing from locked chapters; exact current/previous split;
 topic coverage; final-exam module coverage; difficulty and theory/practice within tolerance
-(`max(2, 15 % of N)`) — an error only if the eligible pool could have met the target, otherwise a documented warning.
+(`max(2, 15 % of N)`) — an error only if the eligible non-recent pool could have met the target and no pool shortage was recorded; otherwise a documented warning stored with the attempt.
 Up to 5 seeds are tried; if none validates, nothing is served, the reason is stored in `aml.engine_errors`
 and the student sees a clear message.
 
