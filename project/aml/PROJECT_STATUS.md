@@ -1,6 +1,6 @@
 # Project status — Celia sin Límites (AML study platform)
 
-_Last updated: 2026-11-30 00:50 UTC. This file is the single source of truth for resuming work in a new session._
+_Last updated: 2026-11-30 01:15 UTC. This file is the single source of truth for resuming work in a new session._
 
 ## Done and verified
 * **Architecture** — GitHub Pages (`/blanqueo/`) + free Supabase project `aml-learning-platform` (ref `ijbhellgemmlrseyacgx`, eu-west-1).
@@ -20,8 +20,8 @@ Progress is derived from committed files only:
 python3 -I project/aml/tools/bank_status.py          # per-batch state, batches still to do, chapters consolidated
 python3 -I project/aml/tools/merge_bank.py           # merged counts per chapter
 ```
-At 00:50 UTC: 39/40 batches done (CH8-B06 in progress), 980 questions, 961 approved and all 961 imported into Supabase;
-consolidated: CH1 CH3 CH4 CH5 CH6 CH7 COMP (CH2, CH8 pending).
+**COMPLETE (01:00 UTC):** 40/40 batches, all 9 chapters consolidated; 1,005 questions, **986 approved**, all imported and
+verified live (CH1 73, CH2 150, CH3 125, CH4 123, CH5 73, CH6 94, CH7 124, CH8 150, COMP 74). Reports regenerated.
 
 ## How to resume in a NEW session (nothing is lost; nothing is redone)
 1. Attach the private repo (`add_repo` diegomini01-glitch/aml-question-bank, push access), clone it to `/home/user/aml-question-bank`,
@@ -43,10 +43,10 @@ consolidated: CH1 CH3 CH4 CH5 CH6 CH7 COMP (CH2, CH8 pending).
 4. Then the remaining steps below, in order.
 
 ## Remaining (in order)
-1. Finish CH8-B06 and consolidate CH2 and CH8; final import; regenerate `QUESTION_BANK_COVERAGE.md`
-   and `QUESTION_BANK_QA_REPORT.md` (`tools/bank_reports.py`).
-2. Re-run tests against the real bank locally (stress run, E2E journey, a11y).
-3. `exam-testing-agent`: independent exams per chapter + final through the student API (`devserver/student_cli.py`, without
+1. ~~Bank, import, reports~~ DONE.
+2. Real-bank re-runs: E2E journey OK, greeting/focus/centring OK, axe 0 violations, pytest 31 passed (01:05 UTC);
+   stress run on the full bank in progress (`--db aml_full_stress`, report in `private/stress_report_real.json`).
+3. IN PROGRESS (workflow wf_ace566e1-c7f; logs in `private/sim/`; accounts `sim-<module>@test.local` on local DB `aml_full`). `exam-testing-agent`: independent exams per chapter + final through the student API (`devserver/student_cli.py`, without
    reading answer keys); adjudicate discrepancies with `legal-qa-agent`; fix and re-test.
 4. `final-qa-agent`: requirement-by-requirement audit → `FINAL_QA_REPORT.md` (traceability matrix); fix Critical/High; regression.
 5. Owner, after the audit: review and merge the PR; Google brand verification (DEPLOYMENT.md §1b); student's first login;
