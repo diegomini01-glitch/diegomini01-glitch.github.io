@@ -78,6 +78,7 @@ export async function route() {
   try {
     const mod = await match[1]();
     await mod.render(holder, { params, hash, query, state });
+    announcePage(holder, hash);
   } catch (e) {
     if (e instanceof ApiError && e.code === 'AML_AUTH') { await sb().auth.signOut(); state.session = null; return renderLogin(); }
     if (e instanceof ApiError && e.code === 'AML_NOT_ALLOWED') { state.allowed = false; return renderNoAccess(); }
@@ -86,6 +87,17 @@ export async function route() {
       h('button', { class: 'btn sm', onclick: () => route() }, icon('refresh'), 'Reintentar')));
   }
   window.scrollTo(0, 0);
+}
+
+// Announce the new page once it has rendered (replaces an app-wide aria-live region that re-read whole pages; audit L-3)
+function announcePage(holder, hash) {
+  const title = hash === '#/' ? 'Inicio' : holder.querySelector('h1')?.textContent?.trim();
+  if (!title) return;
+  document.title = `${title} · Celia sin Límites`;
+  let live = document.getElementById('route-status');
+  if (!live) { live = h('p', { id: 'route-status', class: 'sr-only', 'aria-live': 'polite', 'aria-atomic': 'true' }); document.body.append(live); }
+  live.textContent = '';
+  setTimeout(() => { live.textContent = `Página: ${title}`; }, 50);
 }
 
 // Production uses Google sign-in only (Supabase e-mail provider disabled). The e-mail/password form is kept for

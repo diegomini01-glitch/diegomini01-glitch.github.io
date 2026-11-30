@@ -90,16 +90,16 @@ export async function render(el, { state }) {
             const v = await promptDialog({ title: `Factor de tiempo para ${s.email}`, body: 'Entre 1.00 y 3.00. Se aplica a exámenes nuevos.', placeholder: String(s.time_factor) });
             if (v) { try { await api.admin.setStudent(s.email, Number(v.replace(',', '.')), s.is_test_user); render(el, { state }); } catch (e) { toast(e.message); } } } }, 'Cambiar'))))),
         h('h2', { style: { marginTop: '10px' } }, 'Umbrales de aprobado'),
-        h('table', { class: 'simple' }, h('tbody', null, o.chapters_config.map((c) => h('tr', null, h('td', null, CHAPTER_LABEL[c.id]),
+        h('div', { class: 'scroll-x' }, h('table', { class: 'simple' }, h('tbody', null, o.chapters_config.map((c) => h('tr', null, h('td', null, CHAPTER_LABEL[c.id]),
           h('td', null, `${c.pass_total_pct}% global / ${c.pass_chapter_pct}% capítulo`),
           h('td', null, h('button', { class: 'btn sm ghost', onclick: async () => {
             const v = await promptDialog({ title: `Umbral de ${CHAPTER_LABEL[c.id]}`, body: 'Formato: global/capítulo, por ejemplo 80/80. Se aplica a intentos nuevos.', placeholder: `${c.pass_total_pct}/${c.pass_chapter_pct}` });
             const m = /^(\d{1,3})\s*\/\s*(\d{1,3})$/.exec(v || '');
-            if (m) { await api.admin.setThresholds(c.id, Number(m[1]), Number(m[2])); render(el, { state }); } } }, 'Editar')))))))),
+            if (m) { await api.admin.setThresholds(c.id, Number(m[1]), Number(m[2])); render(el, { state }); } } }, 'Editar'))))))))),
     h('div', { class: 'grid g2', style: { marginTop: '16px' } },
       h('section', { class: 'card' }, h('h2', null, 'Preguntas con peor rendimiento'),
-        o.question_stats.length ? h('table', { class: 'simple' }, h('tbody', null, o.question_stats.map((q) => h('tr', null, h('td', null, q.question_id),
-          h('td', null, `${q.accuracy}% acierto`), h('td', null, `${q.answers} respuestas`), h('td', null, `${q.timeouts} sin tiempo`)))))
+        o.question_stats.length ? h('div', { class: 'scroll-x' }, h('table', { class: 'simple' }, h('tbody', null, o.question_stats.map((q) => h('tr', null, h('td', null, q.question_id),
+          h('td', null, `${q.accuracy}% acierto`), h('td', null, `${q.answers} respuestas`), h('td', null, `${q.timeouts} sin tiempo`))))))
           : h('p', { class: 'empty' }, 'Aún no hay datos suficientes (se excluyen las cuentas de prueba).')),
       h('section', { class: 'card' }, h('h2', null, 'Errores técnicos del motor de exámenes'),
         o.errors.length ? h('div', { class: 'list' }, o.errors.map((e) => h('details', { class: 'item' },

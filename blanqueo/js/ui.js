@@ -12,6 +12,10 @@ export function h(tag, attrs, ...children) {
       else if (v === true) el.setAttribute(k, '');
       else el.setAttribute(k, String(v));
     }
+    // horizontally scrollable tables must be reachable by keyboard (WCAG 2.1.1; axe scrollable-region-focusable)
+    if (/(^|\s)scroll-x(\s|$)/.test(el.className) && !el.hasAttribute('tabindex')) {
+      el.tabIndex = 0; el.setAttribute('role', 'region'); el.setAttribute('aria-label', 'Tabla (desplazable horizontalmente)');
+    }
   }
   append(el, ...children);
   return el;

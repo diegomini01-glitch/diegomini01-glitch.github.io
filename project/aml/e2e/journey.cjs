@@ -5,6 +5,7 @@ const fs = require('fs');
 const OUT = process.env.OUT || '/tmp/claude-0/-home-user-diegomini01-glitch-github-io/18f7b0b4-d195-5e5b-ad1d-8a8b991fc2ee/scratchpad/shots';
 const BASE = process.env.BASE || 'http://127.0.0.1:8000/blanqueo/';
 const CFG = JSON.stringify({ url: 'http://127.0.0.1:54321', key: 'dev-anon-key' });
+const RUN = Date.now().toString(36);   // tags this run's report so re-runs on a shared database never pick an old one
 const STUDENT = process.env.STUDENT || 'otra@test.local:clave-prueba-2';
 
 async function login(page, email, pw) {
@@ -71,7 +72,7 @@ async function answerCurrent(page) {
   const reported = wrong > 0;
   if (reported) {
     await page.locator('.review-q button:has-text("Informar de un problema")').first().click();
-    await page.fill('dialog textarea', 'Parece que hay dos opciones correctas (prueba e2e)');
+    await page.fill('dialog textarea', `Parece que hay dos opciones correctas (prueba e2e ${RUN})`);
     await page.click('dialog button:has-text("Enviar")');
     await page.waitForSelector('.review-q button:has-text("Informe enviado")');
   }
@@ -137,17 +138,20 @@ async function answerCurrent(page) {
   await a.screenshot({ path: `${OUT}/30-admin.png`, fullPage: true });
   if (reported) {
     // confirm the student's report, open the affected attempts, correct with a mandatory reason, check the history
-    await a.locator('.item:has-text("prueba e2e") button:has-text("Error confirmado")').click();
+    await a.locator(`.item:has-text("prueba e2e ${RUN}") button:has-text("Error confirmado")`).click();
     await a.click('dialog button:has-text("Confirmar error")');
-    await a.waitForSelector('.item:has-text("pendiente") button:has-text("Ver intentos afectados")');
-    await a.locator('button:has-text("Ver intentos afectados")').first().click();
-    await a.waitForSelector('td button:has-text("Corregir")');
-    await a.locator('td button:has-text("Corregir")').first().click();
+    // this run's report only (re-runnable on a shared database)
+    const mine = a.locator(`.item:has-text("prueba e2e ${RUN}"):has(button:has-text("Ver intentos afectados"))`);
+    await mine.waitFor();
+    await mine.locator('button:has-text("Ver intentos afectados")').click();
+    const myRow = a.locator(`tr:has(td:has-text("${email}")):has(button:has-text("Corregir"))`).first();
+    await myRow.waitFor();
+    await myRow.locator('button:has-text("Corregir")').click();
     await a.fill('dialog textarea', 'corto');
     await a.click('dialog button:has-text("Continuar")');
     await a.waitForSelector('.toast:has-text("al menos 10 caracteres")');            // reason is mandatory
-    assert.strictEqual(await a.locator('td:has-text("Corregida")').count(), 0, 'corrected without a valid reason');
-    await a.locator('td button:has-text("Corregir")').first().click();
+    assert.strictEqual(await myRow.locator('button:has-text("Corregir")').count(), 1, 'corrected without a valid reason');
+    await myRow.locator('button:has-text("Corregir")').click();
     await a.fill('dialog textarea', 'Error confirmado en la prueba e2e: dos opciones correctas');
     await a.click('dialog button:has-text("Continuar")');
     await a.click('dialog button:has-text("Aplicar corrección")');

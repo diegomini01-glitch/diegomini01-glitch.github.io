@@ -301,3 +301,9 @@ table.simple th{font-weight:600;color:var(--muted);border-top:0}
 .legal-page p,.legal-page li{color:var(--ink-2)}
 .legal-page table{width:100%;border-collapse:collapse;font-size:.92rem;margin:8px 0}
 .legal-page th,.legal-page td{border-top:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+/* Narrow screens: flex/grid children must be allowed to shrink so wide tables/charts scroll inside their card (audit M-1) */
+.main,.main section,.main .card,.grid>*,.stack>*,.dash .col>*,.charts>*{min-width:0}
+.scroll-x{max-width:100%}
+.chart svg{display:block;width:100%;max-width:100%;height:auto}
+.filters select{max-width:100%;min-width:0}
+@media (max-width:620px){.list>.item{flex-wrap:wrap}.item .end{flex:1 1 100%;text-align:left;justify-content:flex-start;flex-wrap:wrap}}
