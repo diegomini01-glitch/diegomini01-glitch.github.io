@@ -1,0 +1,396 @@
+{
+ "CH1": {
+  "generated": 1005,
+  "invalid": 0,
+  "duplicate_ids": 0,
+  "wrong_length": 0,
+  "wrong_split": 0,
+  "exams_with_family_repeat": 0,
+  "distinct_questions_used": 75,
+  "pool": 75,
+  "max_uses_single_question": 803,
+  "mean_abs_deviation_from_targets": {
+   "E": 0.19,
+   "M": 0.09,
+   "A": 0.27,
+   "theory": 0.35,
+   "practice": 0.35
+  },
+  "max_abs_deviation_from_targets": {
+   "E": 3,
+   "M": 2,
+   "A": 2,
+   "theory": 2,
+   "practice": 2
+  },
+  "category_mix": {
+   "new": 3015,
+   "reinforce": 7925,
+   "failed": 4135
+  },
+  "fallbacks": {
+   "shortage_new": 804
+  },
+  "previous_max_single_chapter_share_mean": null,
+  "final_min_questions_per_module": null,
+  "invalid_examples": [],
+  "seconds": 13.8
+ },
+ "CH2": {
+  "generated": 1005,
+  "invalid": 0,
+  "duplicate_ids": 0,
+  "wrong_length": 0,
+  "wrong_split": 0,
+  "exams_with_family_repeat": 0,
+  "distinct_questions_used": 180,
+  "pool": 150,
+  "max_uses_single_question": 592,
+  "mean_abs_deviation_from_targets": {
+   "E": 0.56,
+   "M": 0.48,
+   "A": 0.99,
+   "theory": 1.19,
+   "practice": 1.19
+  },
+  "max_abs_deviation_from_targets": {
+   "E": 5,
+   "M": 5,
+   "A": 6,
+   "theory": 8,
+   "practice": 8
+  },
+  "category_mix": {
+   "new": 11658,
+   "previous": 3015,
+   "reinforce": 9578,
+   "failed": 5899
+  },
+  "fallbacks": {
+   "shortage_new": 603
+  },
+  "previous_max_single_chapter_share_mean": 1.0,
+  "final_min_questions_per_module": null,
+  "invalid_examples": [],
+  "seconds": 20.0
+ },
+ "CH3": {
+  "generated": 1005,
+  "invalid": 6,
+  "duplicate_ids": 0,
+  "wrong_length": 0,
+  "wrong_split": 0,
+  "exams_with_family_repeat": 0,
+  "distinct_questions_used": 261,
+  "pool": 125,
+  "max_uses_single_question": 631,
+  "mean_abs_deviation_from_targets": {
+   "E": 0.59,
+   "M": 0.62,
+   "A": 0.09,
+   "theory": 0.03,
+   "practice": 0.03
+  },
+  "max_abs_deviation_from_targets": {
+   "E": 5,
+   "M": 5,
+   "A": 3,
+   "theory": 1,
+   "practice": 1
+  },
+  "category_mix": {
+   "new": 13869,
+   "previous": 4020,
+   "reinforce": 3042,
+   "failed": 4194
+  },
+  "fallbacks": {
+   "shortage_new": 402
+  },
+  "previous_max_single_chapter_share_mean": 0.534,
+  "final_min_questions_per_module": null,
+  "invalid_examples": [
+   {
+    "profile": "exhausted",
+    "errors": [
+     "M: 8 vs target 13 (supply 102)"
+    ]
+   },
+   {
+    "profile": "exhausted",
+    "errors": [
+     "M: 8 vs target 13 (supply 102)"
+    ]
+   },
+   {
+    "profile": "exhausted",
+    "errors": [
+     "M: 8 vs target 13 (supply 102)"
+    ]
+   }
+  ],
+  "seconds": 22.5
+ },
+ "CH4": {
+  "generated": 1005,
+  "invalid": 0,
+  "duplicate_ids": 0,
+  "wrong_length": 0,
+  "wrong_split": 0,
+  "exams_with_family_repeat": 0,
+  "distinct_questions_used": 289,
+  "pool": 125,
+  "max_uses_single_question": 429,
+  "mean_abs_deviation_from_targets": {
+   "E": 0.25,
+   "M": 0.3,
+   "A": 0.07,
+   "theory": 0.04,
+   "practice": 0.04
+  },
+  "max_abs_deviation_from_targets": {
+   "E": 4,
+   "M": 4,
+   "A": 2,
+   "theory": 2,
+   "practice": 2
+  },
+  "category_mix": {
+   "new": 15276,
+   "previous": 5025,
+   "failed": 3618,
+   "reinforce": 1206
+  },
+  "fallbacks": {},
+  "previous_max_single_chapter_share_mean": 0.43,
+  "final_min_questions_per_module": null,
+  "invalid_examples": [],
+  "seconds": 25.2
+ },
+ "CH5": {
+  "generated": 1005,
+  "invalid": 0,
+  "duplicate_ids": 0,
+  "wrong_length": 0,
+  "wrong_split": 0,
+  "exams_with_family_repeat": 0,
+  "distinct_questions_used": 337,
+  "pool": 75,
+  "max_uses_single_question": 569,
+  "mean_abs_deviation_from_targets": {
+   "E": 0.1,
+   "M": 0.14,
+   "A": 0.04,
+   "theory": 0.0,
+   "practice": 0.0
+  },
+  "max_abs_deviation_from_targets": {
+   "E": 2,
+   "M": 2,
+   "A": 2,
+   "theory": 1,
+   "practice": 1
+  },
+  "category_mix": {
+   "new": 8643,
+   "previous": 4020,
+   "failed": 1809,
+   "reinforce": 603
+  },
+  "fallbacks": {},
+  "previous_max_single_chapter_share_mean": 0.336,
+  "final_min_questions_per_module": null,
+  "invalid_examples": [],
+  "seconds": 25.3
+ },
+ "CH6": {
+  "generated": 1005,
+  "invalid": 0,
+  "duplicate_ids": 0,
+  "wrong_length": 0,
+  "wrong_split": 0,
+  "exams_with_family_repeat": 0,
+  "distinct_questions_used": 315,
+  "pool": 100,
+  "max_uses_single_question": 471,
+  "mean_abs_deviation_from_targets": {
+   "E": 0.5,
+   "M": 0.03,
+   "A": 0.48,
+   "theory": 0.09,
+   "practice": 0.09
+  },
+  "max_abs_deviation_from_targets": {
+   "E": 3,
+   "M": 3,
+   "A": 3,
+   "theory": 2,
+   "practice": 2
+  },
+  "category_mix": {
+   "new": 9246,
+   "previous": 6030,
+   "failed": 2812,
+   "reinforce": 2012
+  },
+  "fallbacks": {
+   "shortage_new": 201
+  },
+  "previous_max_single_chapter_share_mean": 0.337,
+  "final_min_questions_per_module": null,
+  "invalid_examples": [],
+  "seconds": 31.6
+ },
+ "CH7": {
+  "generated": 1005,
+  "invalid": 1,
+  "duplicate_ids": 0,
+  "wrong_length": 0,
+  "wrong_split": 0,
+  "exams_with_family_repeat": 0,
+  "distinct_questions_used": 394,
+  "pool": 125,
+  "max_uses_single_question": 595,
+  "mean_abs_deviation_from_targets": {
+   "E": 0.28,
+   "M": 0.01,
+   "A": 0.27,
+   "theory": 0.05,
+   "practice": 0.05
+  },
+  "max_abs_deviation_from_targets": {
+   "E": 3,
+   "M": 2,
+   "A": 3,
+   "theory": 2,
+   "practice": 2
+  },
+  "category_mix": {
+   "new": 10050,
+   "previous": 9045,
+   "failed": 3275,
+   "reinforce": 2755
+  },
+  "fallbacks": {
+   "shortage_new": 201
+  },
+  "previous_max_single_chapter_share_mean": 0.253,
+  "final_min_questions_per_module": null,
+  "invalid_examples": [
+   {
+    "profile": "exhausted",
+    "errors": [
+     "insufficient topic coverage in current chapter"
+    ]
+   }
+  ],
+  "seconds": 41.5
+ },
+ "CH8": {
+  "generated": 1005,
+  "invalid": 0,
+  "duplicate_ids": 0,
+  "wrong_length": 0,
+  "wrong_split": 0,
+  "exams_with_family_repeat": 0,
+  "distinct_questions_used": 462,
+  "pool": 150,
+  "max_uses_single_question": 423,
+  "mean_abs_deviation_from_targets": {
+   "E": 0.37,
+   "M": 0.04,
+   "A": 0.32,
+   "theory": 0.14,
+   "practice": 0.14
+  },
+  "max_abs_deviation_from_targets": {
+   "E": 2,
+   "M": 2,
+   "A": 2,
+   "theory": 2,
+   "practice": 2
+  },
+  "category_mix": {
+   "new": 13869,
+   "previous": 12060,
+   "reinforce": 1206,
+   "failed": 3015
+  },
+  "fallbacks": {},
+  "previous_max_single_chapter_share_mean": 0.206,
+  "final_min_questions_per_module": null,
+  "invalid_examples": [],
+  "seconds": 40.5
+ },
+ "COMP": {
+  "generated": 1005,
+  "invalid": 0,
+  "duplicate_ids": 0,
+  "wrong_length": 0,
+  "wrong_split": 0,
+  "exams_with_family_repeat": 0,
+  "distinct_questions_used": 442,
+  "pool": 75,
+  "max_uses_single_question": 533,
+  "mean_abs_deviation_from_targets": {
+   "E": 0.31,
+   "M": 0.06,
+   "A": 0.25,
+   "theory": 0,
+   "practice": 0
+  },
+  "max_abs_deviation_from_targets": {
+   "E": 3,
+   "M": 2,
+   "A": 3,
+   "theory": 0,
+   "practice": 0
+  },
+  "category_mix": {
+   "new": 5628,
+   "previous": 6030,
+   "reinforce": 1371,
+   "failed": 2046
+  },
+  "fallbacks": {
+   "shortage_new": 201
+  },
+  "previous_max_single_chapter_share_mean": 0.239,
+  "final_min_questions_per_module": null,
+  "invalid_examples": [],
+  "seconds": 29.3
+ },
+ "FINAL": {
+  "generated": 1004,
+  "invalid": 0,
+  "duplicate_ids": 0,
+  "wrong_length": 0,
+  "wrong_split": 0,
+  "exams_with_family_repeat": 0,
+  "distinct_questions_used": 698,
+  "pool": 1000,
+  "max_uses_single_question": 848,
+  "mean_abs_deviation_from_targets": {
+   "E": 0.34,
+   "M": 0.01,
+   "A": 0.35,
+   "theory": 0.15,
+   "practice": 0.15
+  },
+  "max_abs_deviation_from_targets": {
+   "E": 4,
+   "M": 1,
+   "A": 4,
+   "theory": 4,
+   "practice": 4
+  },
+  "category_mix": {
+   "final": 60240
+  },
+  "fallbacks": {},
+  "previous_max_single_chapter_share_mean": 0.133,
+  "final_min_questions_per_module": 4,
+  "invalid_examples": [],
+  "seconds": 75.7
+ }
+}

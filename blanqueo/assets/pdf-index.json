@@ -1,0 +1,538 @@
+{
+ "source": "BOE-A-2010-6737 · texto consolidado actualizado a 25 de noviembre de 2026",
+ "pages": 64,
+ "chapters": [
+  {
+   "id": "INDICE",
+   "label": "Índice",
+   "page": 1
+  },
+  {
+   "id": "PREAMBULO",
+   "label": "Preámbulo",
+   "page": 6
+  },
+  {
+   "id": "CH1",
+   "label": "Capítulo I. Disposiciones generales",
+   "page": 7
+  },
+  {
+   "id": "CH2",
+   "label": "Capítulo II. De la diligencia debida",
+   "page": 10
+  },
+  {
+   "id": "CH3",
+   "label": "Capítulo III. De las obligaciones de información",
+   "page": 20
+  },
+  {
+   "id": "CH4",
+   "label": "Capítulo IV. Del control interno",
+   "page": 24
+  },
+  {
+   "id": "CH5",
+   "label": "Capítulo V. De los medios de pago",
+   "page": 31
+  },
+  {
+   "id": "CH6",
+   "label": "Capítulo VI. Otras disposiciones",
+   "page": 34
+  },
+  {
+   "id": "CH7",
+   "label": "Capítulo VII. De la organización institucional",
+   "page": 38
+  },
+  {
+   "id": "CH8",
+   "label": "Capítulo VIII. Del régimen sancionador",
+   "page": 46
+  },
+  {
+   "id": "COMP",
+   "label": "Disposiciones adicionales, transitorias, derogatoria y finales",
+   "page": 55
+  }
+ ],
+ "articles": [
+  {
+   "id": "1",
+   "label": "Art. 1. Objeto, definiciones y ámbito de aplicación.",
+   "page": 7
+  },
+  {
+   "id": "2",
+   "label": "Art. 2. Sujetos obligados.",
+   "page": 8
+  },
+  {
+   "id": "3",
+   "label": "Art. 3. Identificación formal.",
+   "page": 10
+  },
+  {
+   "id": "4",
+   "label": "Art. 4. Identificación del titular real.",
+   "page": 11
+  },
+  {
+   "id": "4 bis",
+   "label": "Art. 4 bis. Información de titularidad real de personas jurídicas.",
+   "page": 12
+  },
+  {
+   "id": "4 ter",
+   "label": "Art. 4 ter. Información de titularidad real de fideicomisos como el trust y otros instrumentos jurídicos análogos.",
+   "page": 13
+  },
+  {
+   "id": "5",
+   "label": "Art. 5. Propósito e índole de la relación de negocios.",
+   "page": 13
+  },
+  {
+   "id": "6",
+   "label": "Art. 6. Seguimiento continuo de la relación de negocios.",
+   "page": 13
+  },
+  {
+   "id": "7",
+   "label": "Art. 7. Aplicación de las medidas de diligencia debida.",
+   "page": 13
+  },
+  {
+   "id": "8",
+   "label": "Art. 8. Aplicación por terceros de las medidas de diligencia debida.",
+   "page": 15
+  },
+  {
+   "id": "9",
+   "label": "Art. 9. Medidas simplificadas de diligencia debida.",
+   "page": 15
+  },
+  {
+   "id": "10",
+   "label": "Art. 10. Aplicación de medidas simplificadas de diligencia debida.",
+   "page": 16
+  },
+  {
+   "id": "11",
+   "label": "Art. 11. Medidas reforzadas de diligencia debida.",
+   "page": 16
+  },
+  {
+   "id": "12",
+   "label": "Art. 12. Relaciones de negocio y operaciones no presenciales.",
+   "page": 16
+  },
+  {
+   "id": "13",
+   "label": "Art. 13. Corresponsalía bancaria transfronteriza.",
+   "page": 17
+  },
+  {
+   "id": "14",
+   "label": "Art. 14. Personas con responsabilidad pública.",
+   "page": 18
+  },
+  {
+   "id": "15",
+   "label": "Art. 15. Tratamiento de datos de personas con responsabilidad pública.",
+   "page": 20
+  },
+  {
+   "id": "16",
+   "label": "Art. 16. Productos u operaciones propicias al anonimato y nuevos desarrollos tecnológicos.",
+   "page": 20
+  },
+  {
+   "id": "17",
+   "label": "Art. 17. Examen especial.",
+   "page": 20
+  },
+  {
+   "id": "18",
+   "label": "Art. 18. Comunicación por indicio.",
+   "page": 21
+  },
+  {
+   "id": "19",
+   "label": "Art. 19. Abstención de ejecución.",
+   "page": 22
+  },
+  {
+   "id": "20",
+   "label": "Art. 20. Comunicación sistemática.",
+   "page": 22
+  },
+  {
+   "id": "21",
+   "label": "Art. 21. Colaboración con la Comisión de Prevención del Blanqueo de Capitales e Infracciones Monetarias y con sus órganos de apoyo.",
+   "page": 22
+  },
+  {
+   "id": "22",
+   "label": "Art. 22. No sujeción.",
+   "page": 23
+  },
+  {
+   "id": "23",
+   "label": "Art. 23. Exención de responsabilidad.",
+   "page": 23
+  },
+  {
+   "id": "24",
+   "label": "Art. 24. Prohibición de revelación.",
+   "page": 23
+  },
+  {
+   "id": "25",
+   "label": "Art. 25. Conservación de documentos.",
+   "page": 24
+  },
+  {
+   "id": "26",
+   "label": "Art. 26. Políticas y procedimientos.",
+   "page": 24
+  },
+  {
+   "id": "26 bis",
+   "label": "Art. 26 bis. Procedimientos internos de comunicación de potenciales incumplimientos.",
+   "page": 25
+  },
+  {
+   "id": "26 ter",
+   "label": "Art. 26 ter. Órgano de control interno y representante ante el Servicio Ejecutivo.",
+   "page": 25
+  },
+  {
+   "id": "27",
+   "label": "Art. 27. Órganos centralizados de prevención.",
+   "page": 26
+  },
+  {
+   "id": "28",
+   "label": "Art. 28. Examen externo.",
+   "page": 27
+  },
+  {
+   "id": "29",
+   "label": "Art. 29. Formación de empleados.",
+   "page": 27
+  },
+  {
+   "id": "30",
+   "label": "Art. 30. Protección e idoneidad de empleados, directivos y agentes.",
+   "page": 27
+  },
+  {
+   "id": "31",
+   "label": "Art. 31. Sucursales y filiales en terceros países.",
+   "page": 28
+  },
+  {
+   "id": "32",
+   "label": "Art. 32. Protección de datos de carácter personal.",
+   "page": 28
+  },
+  {
+   "id": "32 bis",
+   "label": "Art. 32 bis. Protección de datos en el cumplimiento de las obligaciones de diligencia debida.",
+   "page": 29
+  },
+  {
+   "id": "32 ter",
+   "label": "Art. 32 ter.",
+   "page": 29
+  },
+  {
+   "id": "33",
+   "label": "Art. 33. Intercambio de información entre sujetos obligados y ficheros centralizados de prevención del fraude.",
+   "page": 30
+  },
+  {
+   "id": "34",
+   "label": "Art. 34. Obligación de declarar.",
+   "page": 31
+  },
+  {
+   "id": "35",
+   "label": "Art. 35. Control e intervención de los medios de pago.",
+   "page": 33
+  },
+  {
+   "id": "36",
+   "label": "Art. 36. Tratamiento de la información.",
+   "page": 34
+  },
+  {
+   "id": "37",
+   "label": "Art. 37. Intercambio de información.",
+   "page": 34
+  },
+  {
+   "id": "38",
+   "label": "Art. 38. Comercio de bienes.",
+   "page": 34
+  },
+  {
+   "id": "39",
+   "label": "Art. 39. Fundaciones y asociaciones.",
+   "page": 35
+  },
+  {
+   "id": "40",
+   "label": "Art. 40. Entidades gestoras colaboradoras.",
+   "page": 35
+  },
+  {
+   "id": "41",
+   "label": "Art. 41. Envío de dinero.",
+   "page": 35
+  },
+  {
+   "id": "42",
+   "label": "Art. 42. Sanciones y contramedidas financieras internacionales.",
+   "page": 36
+  },
+  {
+   "id": "43",
+   "label": "Art. 43. Fichero de Titularidades Financieras.",
+   "page": 37
+  },
+  {
+   "id": "44",
+   "label": "Art. 44. Comisión de Prevención del Blanqueo de Capitales e Infracciones Monetarias.",
+   "page": 38
+  },
+  {
+   "id": "45",
+   "label": "Art. 45. Órganos de apoyo de la Comisión de Prevención del Blanqueo de Capitales e Infracciones Monetarias.",
+   "page": 40
+  },
+  {
+   "id": "46",
+   "label": "Art. 46. Informes de inteligencia financiera.",
+   "page": 41
+  },
+  {
+   "id": "46 bis",
+   "label": "Art. 46 bis. Suspensión o no autorización de transacciones, cuentas bancarias, de pago o de criptoactivos, o relaciones de negocios.",
+   "page": 42
+  },
+  {
+   "id": "47",
+   "label": "Art. 47. Supervisión e Inspección.",
+   "page": 43
+  },
+  {
+   "id": "48",
+   "label": "Art. 48. Régimen de colaboración.",
+   "page": 43
+  },
+  {
+   "id": "48 bis",
+   "label": "Art. 48 bis. Cooperación internacional.",
+   "page": 44
+  },
+  {
+   "id": "49",
+   "label": "Art. 49. Deber de secreto.",
+   "page": 45
+  },
+  {
+   "id": "50",
+   "label": "Art. 50. Clases de infracciones.",
+   "page": 46
+  },
+  {
+   "id": "51",
+   "label": "Art. 51. Infracciones muy graves.",
+   "page": 46
+  },
+  {
+   "id": "52",
+   "label": "Art. 52. Infracciones graves.",
+   "page": 47
+  },
+  {
+   "id": "53",
+   "label": "Art. 53. Infracciones leves.",
+   "page": 49
+  },
+  {
+   "id": "54",
+   "label": "Art. 54. Responsabilidad de administradores y directivos.",
+   "page": 49
+  },
+  {
+   "id": "55",
+   "label": "Art. 55. Exigibilidad de la responsabilidad administrativa.",
+   "page": 49
+  },
+  {
+   "id": "56",
+   "label": "Art. 56. Sanciones por infracciones muy graves.",
+   "page": 49
+  },
+  {
+   "id": "57",
+   "label": "Art. 57. Sanciones por infracciones graves.",
+   "page": 50
+  },
+  {
+   "id": "58",
+   "label": "Art. 58. Sanciones por infracciones leves.",
+   "page": 51
+  },
+  {
+   "id": "59",
+   "label": "Art. 59. Graduación de las sanciones.",
+   "page": 51
+  },
+  {
+   "id": "60",
+   "label": "Art. 60. Prescripción de las infracciones y de las sanciones.",
+   "page": 52
+  },
+  {
+   "id": "61",
+   "label": "Art. 61. Procedimiento sancionador y medidas cautelares.",
+   "page": 52
+  },
+  {
+   "id": "62",
+   "label": "Art. 62. Concurrencia de sanciones y vinculación con el orden penal.",
+   "page": 53
+  },
+  {
+   "id": "63",
+   "label": "Art. 63. Comunicación de infracciones.",
+   "page": 54
+  },
+  {
+   "id": "64",
+   "label": "Art. 64. Tratamiento de las comunicaciones.",
+   "page": 54
+  },
+  {
+   "id": "65",
+   "label": "Art. 65. Protección de las personas.",
+   "page": 54
+  },
+  {
+   "id": "DA-primera",
+   "label": "Disposición adicional primera. Registro de prestadores de servicios a sociedades y fideicomisos.",
+   "page": 55
+  },
+  {
+   "id": "DA-segunda",
+   "label": "Disposición adicional segunda. Registro de proveedores de servicios de cambio de moneda virtual por moneda fiduciaria y de custodia de monederos electrónicos.",
+   "page": 56
+  },
+  {
+   "id": "DA-tercera",
+   "label": "Disposición adicional tercera. Registro de Titularidades Reales.",
+   "page": 57
+  },
+  {
+   "id": "DA-cuarta",
+   "label": "Disposición adicional cuarta. Acceso al Registro de Titularidades Reales.",
+   "page": 58
+  },
+  {
+   "id": "DA-quinta",
+   "label": "Disposición adicional quinta. Forma y plazo para la declaración en el Fichero de Titularidades Financieras.",
+   "page": 59
+  },
+  {
+   "id": "DA-sexta",
+   "label": "Disposición adicional sexta. Plazo para la creación del Registro de Titularidades Reales.",
+   "page": 59
+  },
+  {
+   "id": "DT-primera",
+   "label": "Disposición transitoria primera. Normas de desarrollo de la Ley 19/1993, de 28 de diciembre.",
+   "page": 59
+  },
+  {
+   "id": "DT-segunda",
+   "label": "Disposición transitoria segunda. Régimen sancionador.",
+   "page": 59
+  },
+  {
+   "id": "DT-tercera",
+   "label": "Disposición transitoria tercera. Competencia para incoar procedimientos sancionadores.",
+   "page": 59
+  },
+  {
+   "id": "DT-cuarta",
+   "label": "Disposición transitoria cuarta. Servicios de pago.",
+   "page": 60
+  },
+  {
+   "id": "DT-quinta",
+   "label": "Disposición transitoria quinta. Adscripción del Servicio Ejecutivo de la Comisión.",
+   "page": 60
+  },
+  {
+   "id": "DT-sexta",
+   "label": "Disposición transitoria sexta. Régimen de la instrumentación de compromisos por pensiones de entidades cuyas acciones sean al portador.",
+   "page": 60
+  },
+  {
+   "id": "DT-séptima",
+   "label": "Disposición transitoria séptima. Aplicación de las medidas de diligencia debida a los clientes existentes.",
+   "page": 60
+  },
+  {
+   "id": "DT-octava",
+   "label": "Disposición transitoria octava. Convenios con los órganos supervisores de las entidades financieras.",
+   "page": 60
+  },
+  {
+   "id": "DDER",
+   "label": "Disposición derogatoria",
+   "page": 60
+  },
+  {
+   "id": "DF-primera",
+   "label": "Disposición final primera. Modificación de la Ley 12/2003, de 21 de mayo, de prevención y bloqueo de la financiación del terrorismo.",
+   "page": 60
+  },
+  {
+   "id": "DF-segunda",
+   "label": "Disposición final segunda. Modificación de la Ley 19/2003, de 4 de julio, sobre régimen jurídico de los movimientos de capitales y de las transacciones económicas con el exterior y",
+   "page": 62
+  },
+  {
+   "id": "DF-tercera",
+   "label": "Disposición final tercera. Modificación de la Ley 35/2003, de 4 de noviembre, de Instituciones de Inversión Colectiva.",
+   "page": 63
+  },
+  {
+   "id": "DF-cuarta",
+   "label": "Disposición final cuarta. Título competencial.",
+   "page": 63
+  },
+  {
+   "id": "DF-quinta",
+   "label": "Disposición final quinta. Desarrollo reglamentario.",
+   "page": 63
+  },
+  {
+   "id": "DF-sexta",
+   "label": "Disposición final sexta. Incorporación de derecho comunitario.",
+   "page": 63
+  },
+  {
+   "id": "DF-séptima",
+   "label": "Disposición final séptima. Entrada en vigor.",
+   "page": 63
+  }
+ ]
+}
