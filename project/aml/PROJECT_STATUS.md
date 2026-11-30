@@ -16,7 +16,9 @@ _Last updated: 2026-11-30, after round 2 and the independent re-audit. This file
 * **Frontend** — full platform, rebranded "Celia sin Límites"; privacy and terms pages; greeting by local time; centred layout.
 * **Tests** — 54 pytest, Playwright journey / greeting-focus-centring / axe (0 violations, 22 pages) / phone-width overflow, 10,049-exam stress run on the final bank (see TESTING_REPORT.md).
 * **Independent audit (round 2)** — FINAL_QA_REPORT.md: **RELEASE**, 53 PASS / 4 PARTIAL / 0 FAIL, 0 Critical/High.
-* **PR** — draft https://github.com/diegomini01-glitch/diegomini01-glitch.github.io/pull/2 — **stays a draft until the owner approves publication.**
+* **PUBLISHED 2026-11-30** — PR https://github.com/diegomini01-glitch/diegomini01-glitch.github.io/pull/2 merged into `main` (commit 341c6ad)
+  with the owner's approval. Live: https://www.diegomini.com/blanqueo/ (+ /privacidad/, /terminos/) — all HTTP 200, existing site
+  files byte-identical, production login renders at 1440/390 px with no console errors, Google sign-in hands off correctly.
 
 ## Question bank (private repo `diegomini01-glitch/aml-question-bank`)
 Progress is derived from committed files only:
@@ -70,8 +72,8 @@ option uniquely longest in 32.2 % (was 49 %). Reports regenerated.
    mastery (016), audited result correction (017), agent definitions, independent re-audit~~ DONE; audit findings M-1, L-1,
    L-2, L-3 fixed afterwards (see FINAL_QA_REPORT.md §Resolution log).
 3. Future enhancement (accepted by the owner, not blocking): a content round on the "absolute words" cue (audit M-2).
-4. Owner: approve and merge the PR; Google brand verification (DEPLOYMENT.md §1b); student's first login; revoke the Supabase
-   access token; confirm the e-mail provider stays disabled.
+4. ~~Approve and merge the PR~~ DONE. Owner: Google brand verification (DEPLOYMENT.md §1b); student's first login; revoke the
+   Supabase access token (nothing in the published site depends on it); e-mail provider verified disabled on 2026-11-30.
 
 ## Not verifiable from this environment
 * The student's own Google login (her account is allowlisted; she must try it).
