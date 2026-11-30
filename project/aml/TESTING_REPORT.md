@@ -84,6 +84,14 @@ and hard) and per-module coverage takes priority over the global mix. Fallbacks 
 * `e2e/a11y.cjs` — **0 violation groups**.
 * `pytest -rA` — **31 passed** (8.6 s) at that point; 33 after the fixes from §8 and the final audit.
 
+### 2d. Release-candidate regression (2026-11-30, final bank after post-audit content revisions)
+Bank: 986 approved; true/false keys rebalanced to 72 Verdadero / 75 Falso (audit I-2). Fresh database `aml_rc` from the
+final import:
+* stress run — **10,049 exams, 0 invalid at first try, 0 duplicate ids, 0 wrong length, 0 wrong split, 0 family repeats**;
+* `pytest` — **33 passed**;
+* `e2e/journey.cjs` — **JOURNEY OK**, 0 console errors; `e2e/a11y.cjs` — **0 violation groups**; `e2e/greeting.cjs` — **OK**.
+Live project after import: 986 served questions, 72/147 true/false keys "Verdadero" (counted on the live database).
+
 ## 3. Browser end-to-end — `e2e/journey.cjs` (Playwright, Chromium)
 **JOURNEY OK, 0 console errors.** Login → locked chapters explained → full Chapter I exam through the UI with a pause
 between questions and resume from "Continuar donde lo dejaste" (pause button absent while a question is active) →

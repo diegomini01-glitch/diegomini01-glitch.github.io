@@ -192,7 +192,7 @@ would leave an unhandled rejection and no toast.
 | Issue | Action | Evidence |
 |---|---|---|
 | I-1 (Medium) | **Fixed** — migration `014_answer_shape.sql` (`is distinct from` in every shape check), applied live and locally | regression test `test_answer_with_missing_field_is_rejected`; pytest **33 passed in 15/15 consecutive runs**; live check `_answer_valid(matching, {selected:…})` = false, `{pairs:…}` = true |
-| I-2 (Medium) | Content rebalancing of true/false keys through designer → blind legal QA (new question versions) | see QUESTION_BANK_QA_REPORT.md after the round |
+| I-2 (Medium) | **Fixed** — 47 true/false items rewritten as true statements by exam-designer-agent, each blind-reviewed by legal-qa-agent (5 needed a second round; Q-CH3-0120 needed exclusion fixes until r8). Keys now 72 Verdadero / 75 Falso | live count 72/147; TESTING_REPORT §2d regression |
 | I-3 (Medium) | Open — option ids are not shown on screen (order is shuffled per attempt; the cue is only visible by inspecting the page source) | limitation, §4 |
 | I-4 (Medium) | Open — length cue; to be reduced in the next content revision cycle | limitation, §4 |
 | I-5 (Low) | Open — admin result correction available via RPC only | limitation |

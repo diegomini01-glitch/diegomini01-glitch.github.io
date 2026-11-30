@@ -45,9 +45,8 @@ verified live (CH1 73, CH2 150, CH3 125, CH4 123, CH5 73, CH6 94, CH7 124, CH8 1
 ## Remaining (in order)
 1. ~~Bank, import, reports~~ DONE. ~~Real-bank re-runs~~ DONE (TESTING_REPORT §2b/§2c). ~~exam-testing simulations~~ DONE (§8).
 2. ~~final-qa-agent audit~~ DONE: **RELEASE (conditional)**, 0 Critical/High; fixes for I-1, I-6, I-8, I-9, I-11 applied (migration 014).
-3. IN PROGRESS: true/false key rebalancing (audit I-2; workflow wf_b616b534-04a, 47 items rewritten as true statements → blind
-   legal QA). If interrupted: `bank_status.py` shows `needs-qa` batches; a rewrite that is not APPROVED must not replace its approved
-   predecessor (remove that entry from the new `.vK.json` or revise it), then merge → build_import → import_supabase.
+3. ~~True/false key rebalancing (audit I-2)~~ DONE: 72 Verdadero / 75 Falso, imported live; release-candidate regression all
+   green (TESTING_REPORT §2d).
 4. Owner: review and merge the PR; Google brand verification (DEPLOYMENT.md §1b); student's first login; revoke the Supabase
    access token; confirm the e-mail provider stays disabled.
 
