@@ -1,6 +1,6 @@
 # Project status — Celia sin Límites (AML study platform)
 
-_Last updated: 2026-11-30 01:15 UTC. This file is the single source of truth for resuming work in a new session._
+_Last updated: 2026-11-30 04:00 UTC. This file is the single source of truth for resuming work in a new session._
 
 ## Done and verified
 * **Architecture** — GitHub Pages (`/blanqueo/`) + free Supabase project `aml-learning-platform` (ref `ijbhellgemmlrseyacgx`, eu-west-1).
@@ -43,14 +43,13 @@ verified live (CH1 73, CH2 150, CH3 125, CH4 123, CH5 73, CH6 94, CH7 124, CH8 1
 4. Then the remaining steps below, in order.
 
 ## Remaining (in order)
-1. ~~Bank, import, reports~~ DONE.
-2. Real-bank re-runs: E2E journey OK, greeting/focus/centring OK, axe 0 violations, pytest 31 passed (01:05 UTC);
-   stress run on the full bank in progress (`--db aml_full_stress`, report in `private/stress_report_real.json`).
-3. IN PROGRESS (workflow wf_ace566e1-c7f; logs in `private/sim/`; accounts `sim-<module>@test.local` on local DB `aml_full`). `exam-testing-agent`: independent exams per chapter + final through the student API (`devserver/student_cli.py`, without
-   reading answer keys); adjudicate discrepancies with `legal-qa-agent`; fix and re-test.
-4. `final-qa-agent`: requirement-by-requirement audit → `FINAL_QA_REPORT.md` (traceability matrix); fix Critical/High; regression.
-5. Owner, after the audit: review and merge the PR; Google brand verification (DEPLOYMENT.md §1b); student's first login;
-   revoke the Supabase access token.
+1. ~~Bank, import, reports~~ DONE. ~~Real-bank re-runs~~ DONE (TESTING_REPORT §2b/§2c). ~~exam-testing simulations~~ DONE (§8).
+2. ~~final-qa-agent audit~~ DONE: **RELEASE (conditional)**, 0 Critical/High; fixes for I-1, I-6, I-8, I-9, I-11 applied (migration 014).
+3. IN PROGRESS: true/false key rebalancing (audit I-2; workflow wf_b616b534-04a, 47 items rewritten as true statements → blind
+   legal QA). If interrupted: `bank_status.py` shows `needs-qa` batches; a rewrite that is not APPROVED must not replace its approved
+   predecessor (remove that entry from the new `.vK.json` or revise it), then merge → build_import → import_supabase.
+4. Owner: review and merge the PR; Google brand verification (DEPLOYMENT.md §1b); student's first login; revoke the Supabase
+   access token; confirm the e-mail provider stays disabled.
 
 ## Not verifiable from this environment
 * The student's own Google login (her account is allowlisted; she must try it).
