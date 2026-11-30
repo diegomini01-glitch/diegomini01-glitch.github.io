@@ -43,6 +43,20 @@ L += ["", "## Concepts without a question (primary or extra)", "",
 for ch in ORDER:
     if uncovered[ch]:
         L.append(f"* {NAME[ch]} ({len(uncovered[ch])}): " + ", ".join(f"{c['concept_id']} ({c['question_suitability']})" for c in uncovered[ch]))
+_dec = os.path.join(ROOT, "COVERAGE_DECISIONS.json")
+if os.path.exists(_dec):
+    _d = json.load(open(_dec))
+    _cov = set()
+    for q in appr: _cov.add(q["concept_id"]); _cov.update(q.get("extra_concept_ids", []))
+    _all = json.load(open(os.path.join(ROOT, "LEGAL_KNOWLEDGE_MAP.json")))["concepts"]
+    L += ["", "## Concept coverage", "",
+          f"Concepts in the legal knowledge map: **{len(_all)}**; covered by at least one approved question (primary or extra concept): "
+          f"**{sum(c['concept_id'] in _cov for c in _all)}**.", "",
+          f"The concepts left without questions were assessed independently ({_d['assessed_by']}):", "",
+          "| Concept | Module | Provision | Decision | Reason |", "|---|---|---|---|---|"]
+    for c in _d["concepts"]:
+        prov = c["article"] + (f" ap. {c['subsection']}" if c.get("subsection") else "")
+        L.append(f"| {c['concept_id']} | {c['chapter_id']} | {prov} | {c['decision']}{' — now covered' if c['concept_id'] in _cov else ''} | {c['reason'].replace('|', '/')} |")
 open(os.path.join(ROOT, "QUESTION_BANK_COVERAGE.md"), "w").write("\n".join(L) + "\n")
 
 # ---------------------------------------------------------------- QA report
