@@ -48,12 +48,28 @@ option uniquely longest in 32.2 % (was 49 %). Reports regenerated.
    "AML study platform" (already saved; it is injected by the proxy, never stored in files).
 4. Then the remaining steps below, in order.
 
+## Release check (2026-11-30, owner approved publication)
+* Both repositories clean and identical to GitHub; PR #2 mergeable into `main`.
+* Public repo (all tracked files + full branch history): no answer-key data, none of the 1,012 question texts, no secrets (only the
+  publishable key), no private e-mail addresses (only placeholders/test domains, the published contact, and the owner's GitHub
+  identity in 4 commits that were already on `main`).
+* Production DB: 993 approved questions served; allowlist 1 student + 1 admin; the student has not signed in yet (no settings row
+  → default time factor 1.00, no attempts, no progress); 0 attempts/results/corrections in the whole project.
+* Existing website: the PR changes nothing outside `blanqueo/`, `project/`, `.claude/` except adding `.gitignore`; no Liquid syntax
+  in new files (Jekyll-safe); no `_`/`.`-prefixed files under `blanqueo/`.
+* Post-audit fixes re-verified: overflow.cjs OK (M-1); journey OK twice on one shared DB (L-1); page title + single announcement on
+  navigation, no app-wide aria-live, axe 0 violations (L-3); greeting OK; pytest 54 passed.
+* Paid services: none. GitHub Pages (free) + Supabase project on the free plan; the API token used has no billing/add-on/
+  custom-domain permissions.
+* Future enhancement (owner-accepted limitation): reduce the "absolute wording" answer cue (QUESTION_BANK_QA_REPORT.md
+  §Answer-pattern checks; FINAL_QA_REPORT.md M-2).
+
 ## Remaining (in order)
 1. ~~Bank, imports, reports, real-bank re-runs, simulations, round-1 audit and fixes~~ DONE.
 2. ~~Round 2 (owner request): length cues, literal true/false, coverage of uncovered concepts, opaque option ids (015), section
    mastery (016), audited result correction (017), agent definitions, independent re-audit~~ DONE; audit findings M-1, L-1,
    L-2, L-3 fixed afterwards (see FINAL_QA_REPORT.md §Resolution log).
-3. Optional, owner's decision: a content round on the "absolute words" cue (audit M-2) — see FINAL_QA_REPORT.md.
+3. Future enhancement (accepted by the owner, not blocking): a content round on the "absolute words" cue (audit M-2).
 4. Owner: approve and merge the PR; Google brand verification (DEPLOYMENT.md §1b); student's first login; revoke the Supabase
    access token; confirm the e-mail provider stays disabled.
 
