@@ -108,6 +108,16 @@ Live project after import: 986 served questions, 72/147 true/false keys "Verdade
   confirmed error → correction with mandatory reason → history → student note); `a11y.cjs` **0 violation groups** on 22
   pages (now including `#/admin` with the correction section and `#/resumen`, light and dark); `greeting.cjs` OK.
 
+### 2f. Round-2 regression (2026-11-30, final bank: 993 approved, migrations 001–017)
+Fresh database `aml_r2` built from the final import (development run; the independent re-audit repeats these itself):
+* stress run — **10,049 exams; 1 invalid at first try** (CH6 *retry* profile: theory 2 vs target 6 — production retries up to
+  5 seeds, so it is never served), 0 duplicate ids, 0 wrong length, 0 wrong split, 0 family repeats; final exam ≥ 4 questions
+  per module in every exam; max deviation in the final 7/60 (difficulty A) — accepted by the owner; ≈150 ms per final exam;
+* `pytest` — **54 passed** ×3 (33 previous + 21 in `test_improvements.py`: opaque ids, section mastery, result corrections);
+* `journey.cjs` — **JOURNEY OK**, 0 console errors, browser storage holds only `aml-dev-config` and `aml-auth`;
+  `a11y.cjs` — **0 violation groups** over 22 pages (light/dark, incl. admin correction screen and summary);
+  `greeting.cjs` — **OK**.
+
 ## 3. Browser end-to-end — `e2e/journey.cjs` (Playwright, Chromium)
 **JOURNEY OK, 0 console errors.** Login → locked chapters explained → full Chapter I exam through the UI with a pause
 between questions and resume from "Continuar donde lo dejaste" (pause button absent while a question is active) →
