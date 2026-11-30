@@ -47,6 +47,10 @@ async function answerCurrent(page) {
     await page.click('#reveal-btn');
     await page.waitForSelector('.stem');
     assert(!(await page.$('button:has-text("Guardar y continuar más tarde")')), 'pause offered during an active question');
+    // option identifiers in the DOM are per-attempt random tokens, never the stored ids (a, b, v, f, l1, r2, i3…)
+    const ids = await page.$$eval('.opts input, .match select option, .order li', (els) => els.map((e) => (e.tagName === 'LI' ? e.dataset.id : e.value)).filter(Boolean));
+    assert(ids.length > 0, 'no option ids found');
+    for (const v of ids) assert(/^x[0-9a-f]{16}$/.test(v), `non-opaque option id in the DOM: ${v}`);
     await answerCurrent(page);
     if (i === 5) {
       await page.click('button:has-text("Guardar y continuar más tarde")');
@@ -62,6 +66,16 @@ async function answerCurrent(page) {
   await page.click('.filters button:text-is("Correctas")');
   const right = await page.locator('.review-q').count();
   assert.strictEqual(wrong + right, 15, 'filters partition the questions');
+  // report one incorrect question: the admin confirms it and corrects the result at the end of the journey
+  await page.click('.filters button:text-is("Incorrectas")');
+  const reported = wrong > 0;
+  if (reported) {
+    await page.locator('.review-q button:has-text("Informar de un problema")').first().click();
+    await page.fill('dialog textarea', 'Parece que hay dos opciones correctas (prueba e2e)');
+    await page.click('dialog button:has-text("Enviar")');
+    await page.waitForSelector('.review-q button:has-text("Informe enviado")');
+  }
+  const resultHash = new URL(page.url()).hash;
   await page.click('.filters button:text-is("Todas las preguntas")');
   const link = await page.locator('.review-q a[href^="#/pdf/"]').first().getAttribute('href');
   assert(/^#\/pdf\/\d+$/.test(link));
@@ -89,7 +103,15 @@ async function answerCurrent(page) {
     assert(!(await page.$('.callout.bad')), `error box on ${r}`);
   }
   await page.goto(BASE + '#/'); await page.waitForSelector('.hero');
+  await page.waitForSelector('text=Capítulo II por secciones');
   await page.screenshot({ path: `${OUT}/13-dashboard-after.png`, fullPage: true });
+  // nothing useful in browser storage: only the session and per-question request ids
+  const store = await page.evaluate(() => [...Object.entries(localStorage), ...Object.entries(sessionStorage)]);
+  console.log('storage keys:', JSON.stringify(store.map(([k]) => k.replace(/[0-9a-f-]{36}/g, '<uuid>'))));
+  for (const [k, v] of store) {
+    assert(/^(aml-auth.*|aml-dev-config|aml-req-[0-9a-f-]{36}-\d+)$/.test(k), `unexpected storage key ${k}`);
+    assert(!/"(selected|pairs|order|correct|explanation|option_explanations|id_map)"|\bx[0-9a-f]{16}\b/.test(v), `answer data in storage key ${k}`);
+  }
 
   // mobile
   const m = await browser.newContext({ ...devices['iPhone 13'] });
@@ -111,7 +133,35 @@ async function answerCurrent(page) {
   a.on('pageerror', (e) => errors.push('ADMIN ' + e.message));
   await login(a, 'admin@test.local', 'clave-admin-1');
   await a.goto(BASE + '#/admin'); await a.waitForSelector('text=Cobertura del banco');
+  await a.waitForSelector('#h-corr');
   await a.screenshot({ path: `${OUT}/30-admin.png`, fullPage: true });
+  if (reported) {
+    // confirm the student's report, open the affected attempts, correct with a mandatory reason, check the history
+    await a.locator('.item:has-text("prueba e2e") button:has-text("Error confirmado")').click();
+    await a.click('dialog button:has-text("Confirmar error")');
+    await a.waitForSelector('.item:has-text("pendiente") button:has-text("Ver intentos afectados")');
+    await a.locator('button:has-text("Ver intentos afectados")').first().click();
+    await a.waitForSelector('td button:has-text("Corregir")');
+    await a.locator('td button:has-text("Corregir")').first().click();
+    await a.fill('dialog textarea', 'corto');
+    await a.click('dialog button:has-text("Continuar")');
+    await a.waitForSelector('.toast:has-text("al menos 10 caracteres")');            // reason is mandatory
+    assert.strictEqual(await a.locator('td:has-text("Corregida")').count(), 0, 'corrected without a valid reason');
+    await a.locator('td button:has-text("Corregir")').first().click();
+    await a.fill('dialog textarea', 'Error confirmado en la prueba e2e: dos opciones correctas');
+    await a.click('dialog button:has-text("Continuar")');
+    await a.click('dialog button:has-text("Aplicar corrección")');
+    await a.waitForSelector('.toast:has-text("Corrección aplicada")');
+    await a.waitForSelector('td .badge:has-text("Corregida")');
+    await a.waitForSelector('table td:has-text("Error confirmado en la prueba e2e")');
+    assert(await a.locator('table td:has-text("admin@test.local")').count() > 0, 'history shows who corrected');
+    await a.screenshot({ path: `${OUT}/31-admin-correction.png`, fullPage: true });
+    // the student sees the correction note on the result
+    await page.goto(BASE + resultHash);
+    await page.waitForSelector('text=Resultado corregido');
+    await page.waitForSelector('.review-q .badge:has-text("Correcta tras corrección")');
+    await page.screenshot({ path: `${OUT}/14-result-corrected.png`, fullPage: true });
+  }
 
   console.log('errors:', JSON.stringify(errors));
   assert.strictEqual(errors.length, 0, 'console/page errors');

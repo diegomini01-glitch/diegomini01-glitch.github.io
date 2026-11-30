@@ -45,8 +45,22 @@ export async function render(el, { params }) {
   const topics = h('section', { class: 'card' }, h('h2', null, 'Dominio por temática'),
     meters((r.by_topic || []).map((t) => ({ label: t.label, value: t.pct, detail: `${t.correct}/${t.total} · ${t.articles.map(artLabel).join(', ')}` })), { threshold }));
 
-  append(el, head, summary, h('div', { class: 'grid g2', style: { marginTop: '16px' } }, topics, compare),
+  append(el, head, correctionNote(r.correction, isExam), summary, h('div', { class: 'grid g2', style: { marginTop: '16px' } }, topics, compare),
     recommendations(r.recommendations), review(r, id));
+}
+
+// shown when an administrator corrected this result after a confirmed question error (017)
+function correctionNote(c, isExam) {
+  if (!c) return null;
+  const n = c.items.length;
+  return h('section', { class: 'callout', style: { marginBottom: '16px' }, 'aria-labelledby': 'h-corr' },
+    h('div', { class: 'row', style: { gap: '8px', marginBottom: '6px' } }, h('span', { class: 'badge info' }, icon('refresh'), 'Corregido'),
+      h('h2', { id: 'h-corr', style: { fontSize: '1rem', margin: 0 } }, `Resultado corregido el ${date(c.corrected_at)}`)),
+    h('p', { style: { margin: '0 0 6px' } }, `${n === 1 ? 'Una pregunta con un error confirmado se cuenta' : `${n} preguntas con un error confirmado se cuentan`} como correcta${n === 1 ? '' : 's'}. `,
+      `Resultado original: ${pct(c.original.pct)} (${c.original.correct} de ${c.original.total}`,
+      isExam ? `, ${c.original.passed ? 'aprobado' : 'no aprobado'})` : ')', '. La corrección nunca baja la nota.'),
+    h('ul', { class: 'small', style: { margin: 0, paddingLeft: '18px' } }, c.items.map((x) =>
+      h('li', null, `Pregunta ${x.position + 1} · ${date(x.created_at)}: ${x.reason}`))));
 }
 
 function stat(label, value, tone, sub) {
@@ -137,7 +151,8 @@ function review(r, attemptId) {
 
 function item(q, attemptId) {
   const c = q.correction, pq = q.question;
-  const status = q.state === 'timed_out' ? h('span', { class: 'badge warn' }, icon('clock'), 'Sin tiempo')
+  const status = q.corrected ? h('span', { class: 'badge ok' }, icon('check'), 'Correcta tras corrección')
+    : q.state === 'timed_out' ? h('span', { class: 'badge warn' }, icon('clock'), 'Sin tiempo')
     : q.is_correct ? h('span', { class: 'badge ok' }, icon('check'), 'Correcta') : h('span', { class: 'badge bad' }, icon('x'), 'Incorrecta');
   const reportBtn = h('button', { class: 'btn ghost sm no-print', disabled: q.reported || null, onclick: async () => {
       const reason = await promptDialog({ title: 'Informar de un problema en la pregunta',
@@ -152,6 +167,9 @@ function item(q, attemptId) {
       h('span', { class: 'badge' }, TYPE_LABEL[q.type]), h('span', { class: 'badge' }, KIND_LABEL[q.kind]),
       h('span', { class: 'badge' }, `Dificultad ${DIFF_LABEL[q.difficulty].toLowerCase()} (${q.difficulty})`),
       !q.is_current_chapter ? h('span', { class: 'badge info' }, `Repaso: ${CHAPTER_LABEL[q.chapter_id]}`) : null),
+    q.corrected ? h('p', { class: 'callout small', style: { margin: '0 0 8px' } },
+      `Anulada por un error confirmado (${date(q.corrected.at)}): ${q.corrected.reason.replace(/[.\s]+$/, '')}. `,
+      `Tu respuesta original contaba como ${q.corrected.original_state === 'timed_out' ? 'sin tiempo' : 'incorrecta'}; ahora cuenta como correcta.`) : null,
     pq.scenario ? h('div', { class: 'scenario' }, pq.scenario) : null,
     h('p', { class: 'stem' }, pq.stem),
     annotatedOptions(pq, q.answer, c) || h('div', null,

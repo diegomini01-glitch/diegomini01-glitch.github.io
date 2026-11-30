@@ -1,4 +1,4 @@
-import { h, s, append, clear, icon, greeting, pct, num, bar, date, dur, scoreTone, CHAPTER_LABEL, TYPE_LABEL, KIND_LABEL, artLabel, MODE_LABEL } from '../ui.js';
+import { h, s, append, clear, icon, greeting, pct, num, bar, date, dur, scoreTone, sectionStatus, CHAPTER_LABEL, TYPE_LABEL, KIND_LABEL, artLabel, MODE_LABEL } from '../ui.js';
 import { api } from '../api.js';
 import { lineChart, meters, examPoints } from '../charts.js';
 import { chapterList, startExam } from './chapters.js';
@@ -72,7 +72,8 @@ export async function render(el) {
       h('div', { class: 'card' }, h('h3', { style: { marginBottom: '10px' } }, 'Notas de examen'), lineChart(examPoints(d.trends.exam_scores), { label: 'Notas de examen a lo largo del tiempo' })),
       h('div', { class: 'card' }, h('h3', { style: { marginBottom: '10px' } }, 'Dominio por capítulo'),
         meters(d.chapters.filter((c) => c.id !== 'FINAL').map((c) => ({ label: CHAPTER_LABEL[c.id], value: c.mastery,
-          detail: `${c.concepts_evaluated}/${c.concepts_total} conceptos` })))),
+          detail: `${c.concepts_evaluated}/${c.concepts_total} conceptos` }))),
+        sectionMeters(d.sections)),
       h('div', { class: 'card' }, h('h3', { style: { marginBottom: '10px' } }, 'Temáticas más débiles'),
         meters(d.trends.by_topic.filter((t) => t.total >= 2).sort((a, b) => a.correct / a.total - b.correct / b.total).slice(0, 7)
           .map((t) => ({ label: t.label, value: (100 * t.correct) / t.total, detail: `${CHAPTER_LABEL[t.chapter_id]} · ${t.total} respuestas` })),
@@ -89,6 +90,19 @@ export async function render(el) {
       `Fuente: ${d.source?.title || 'Ley 10/2010'} — ${d.source?.version || ''}. `,
       'Los umbrales de aprobado son objetivos internos de estudio y no representan el sistema de calificación de ningún examen oficial. ',
       'Progreso del temario = módulos aprobados; banco visto = preguntas distintas que has respondido (son datos diferentes).'));
+}
+
+// Mastery by section. In the Ley 10/2010 only Chapter II is divided into sections. Status = text + icon, never colour only.
+function sectionMeters(sections) {
+  if (!sections?.length) return null;
+  return h('div', null, h('h3', { style: { margin: '14px 0 10px' } }, 'Capítulo II por secciones'),
+    sections.map((x) => {
+      const st = sectionStatus(x.mastery);
+      return h('div', { class: 'meter' },
+        h('span', { class: 'small' }, x.label, h('span', { class: 'muted xs' }, ` · ${x.article_range} · ${x.concepts_evaluated}/${x.concepts_total} conceptos`)),
+        h('span', { class: `badge ${st.tone}` }, icon(st.ico), x.mastery === null ? st.text : `${pct(x.mastery, 0)} · ${st.text}`),
+        bar(x.mastery ?? 0, x.mastery === null ? '' : scoreTone(x.mastery), false, `Dominio de la ${x.label}`));
+    }));
 }
 
 function heroLine(o, next, open) {

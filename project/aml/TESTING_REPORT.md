@@ -92,6 +92,22 @@ final import:
 * `e2e/journey.cjs` — **JOURNEY OK**, 0 console errors; `e2e/a11y.cjs` — **0 violation groups**; `e2e/greeting.cjs` — **OK**.
 Live project after import: 986 served questions, 72/147 true/false keys "Verdadero" (counted on the live database).
 
+### 2e. Migrations 015–017 (opaque option ids, section mastery, result corrections) — local only, 2026-11-30
+* `pytest project/aml/supabase/tests -q -rA`: **54 passed** (33 existing + 21 in `test_improvements.py`), 5 consecutive runs
+  green (20–25 s each). New tests: grading with opaque ids for all five types; unknown/real/foreign tokens → `AML_BAD_ANSWER`;
+  no real id in any student payload (reveal, state, draft echo, submit, retry, result, immediate feedback); tokens differ
+  between attempts and are not derivable (hash candidates, uniform position over 400 maps); legacy rows (`id_map` NULL);
+  section aggregates = independent SQL; correction: non-admin `AML_FORBIDDEN`, original preserved, history complete,
+  idempotent (incl. 4 concurrent connections), unlock only when the rules allow (threshold, current-chapter rule),
+  FINAL never unlocked without the nine modules, never lowered/revoked, mastery replay = stored state across exams,
+  practice answers/timeouts and abandoned sessions, incremental fallback.
+* Partial rollback `rollback/015_017_down.sql` + re-applying the listed migrations: function bodies, ACLs and columns
+  identical to a database built from 001–014.
+* Real bank (local copy, 1,005 questions): `journey.cjs` **JOURNEY OK**, 0 console errors (now also checks that every option
+  id in the DOM is a random token, that browser storage only holds `aml-dev-config` / `aml-auth`, and drives a report →
+  confirmed error → correction with mandatory reason → history → student note); `a11y.cjs` **0 violation groups** on 22
+  pages (now including `#/admin` with the correction section and `#/resumen`, light and dark); `greeting.cjs` OK.
+
 ## 3. Browser end-to-end — `e2e/journey.cjs` (Playwright, Chromium)
 **JOURNEY OK, 0 console errors.** Login → locked chapters explained → full Chapter I exam through the UI with a pause
 between questions and resume from "Continuar donde lo dejaste" (pause button absent while a question is active) →

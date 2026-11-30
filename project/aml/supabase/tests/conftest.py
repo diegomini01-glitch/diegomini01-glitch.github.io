@@ -77,7 +77,8 @@ class Student:
             join aml.question_versions qv using (question_id, version) where attempt_id = %s and position = %s""",
                                (attempt_id, position)).fetchone()
 
-    def answer_for(self, attempt_id, position, right=True):
+    def real_answer_for(self, attempt_id, position, right=True):
+        """Answer expressed in the REAL (stored) option ids."""
         qtype, correct, content = self.key(attempt_id, position)
         if qtype in ("single", "multi", "truefalse"):
             ids = [o["id"] for o in content["options"]]
@@ -91,6 +92,16 @@ class Student:
         order = list(correct["order"])
         if not right: order[0], order[1] = order[1], order[0]
         return {"order": order}
+
+    def to_opaque(self, attempt_id, position, answer):
+        """Translates a real-id answer into the per-attempt opaque tokens the browser sees (015)."""
+        return self.db.execute("""select aml._answer_map(qv.qtype, q.id_map, %s, false) from aml.exam_attempt_questions q
+            join aml.question_versions qv using (question_id, version) where attempt_id = %s and position = %s""",
+                               (Jsonb(answer), attempt_id, position)).fetchone()[0]
+
+    def answer_for(self, attempt_id, position, right=True):
+        """Answer as the browser would send it: opaque tokens."""
+        return self.to_opaque(attempt_id, position, self.real_answer_for(attempt_id, position, right))
 
     def run_exam(self, chapter, n_wrong=0, wrong_positions=None, current_wrong=None, restart=False, finish=True):
         st = self("aml_start_exam", chapter, restart)

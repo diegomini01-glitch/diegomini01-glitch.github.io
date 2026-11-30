@@ -21,7 +21,7 @@ blanqueo/                      public frontend (GitHub Pages)
 project/aml/
   LEGAL_KNOWLEDGE_MAP.json     780 concepts, verified excerpts/pages
   source/                      per-page text of the PDF, SHA256
-  supabase/migrations/         001–009 (schema, reference data, engine, selection, attempts, API, dashboard, admin, grants)
+  supabase/migrations/         001–017 (schema, reference data, engine, selection, attempts, API, dashboard, admin, grants, … 015 opaque ids, 016 sections, 017 corrections)
   supabase/rollback/           001_down.sql
   supabase/tests/              pytest integration suite, synthetic bank, stress test
   devserver/                   local Supabase-compatible endpoint for browser tests (never deployed)

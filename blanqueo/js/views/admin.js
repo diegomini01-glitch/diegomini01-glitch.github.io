@@ -1,9 +1,10 @@
-import { h, append, clear, icon, toast, date, confirmDialog, promptDialog, CHAPTER_LABEL } from '../ui.js';
+import { h, append, clear, icon, toast, date, pct, confirmDialog, promptDialog, CHAPTER_LABEL, MODE_LABEL } from '../ui.js';
 import { api } from '../api.js';
 
 export async function render(el, { state }) {
   if (!state.isAdmin) { append(clear(el), h('p', null, 'Acceso restringido.')); return; }
-  const [o, allowed] = await Promise.all([api.admin.overview(), api.admin.allowed()]);
+  const [o, allowed, candidates, corrHistory] = await Promise.all([api.admin.overview(), api.admin.allowed(),
+    api.admin.correctionCandidates(), api.admin.correctionHistory()]);
   const newEmail = h('input', { type: 'email', placeholder: 'correo@gmail.com', 'aria-label': 'Correo a autorizar' });
   const newRole = h('select', { 'aria-label': 'Rol', style: { width: 'auto' } }, h('option', { value: 'student' }, 'Estudiante'), h('option', { value: 'admin' }, 'Administrador'));
   const access = h('section', { class: 'card stack', style: { marginTop: '16px' } }, h('h2', null, 'Cuentas autorizadas'),
@@ -68,6 +69,7 @@ export async function render(el, { state }) {
             if (ok) { try { await api.admin.updateReport(r.id, 'confirmed_error', 'Confirmado por administración'); render(el, { state }); } catch (e) { toast(e.message); } } } }, 'Error confirmado'),
           h('button', { class: 'btn sm ghost', onclick: async () => { try { await api.admin.updateReport(r.id, 'dismissed', null); render(el, { state }); } catch (e) { toast(e.message); } } }, 'Descartar')))))
         : h('p', { class: 'empty' }, 'No hay informes abiertos.')),
+    corrections(candidates, corrHistory),
     h('div', { class: 'grid g2', style: { marginTop: '16px' } },
       h('section', { class: 'card stack' }, h('h2', null, 'Desactivar o reactivar una pregunta'),
         (() => {
@@ -103,4 +105,112 @@ export async function render(el, { state }) {
         o.errors.length ? h('div', { class: 'list' }, o.errors.map((e) => h('details', { class: 'item' },
           h('summary', null, `${date(e.created_at)} · ${e.context}`), h('pre', { class: 'xs', style: { whiteSpace: 'pre-wrap' } }, JSON.stringify(e.detail, null, 1)))))
           : h('p', { class: 'empty' }, 'Sin errores registrados.')));
+}
+
+// ---------------------------------------------------------------- corrección de resultados (error confirmado)
+const outcome = (o) => (!o ? '—' : o.state === 'timed_out' ? 'Sin tiempo' : o.is_correct ? 'Correcta' : 'Incorrecta');
+const passLabel = (p) => (p === true ? 'aprobado' : p === false ? 'no aprobado' : '—');
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const attemptLabel = (x) => `${x.chapter_id ? CHAPTER_LABEL[x.chapter_id] : 'Varios'} · ${x.mode === 'exam' ? 'Examen' : MODE_LABEL[x.mode]} · intento ${x.attempt_no}`;
+
+function corrections(candidates, history) {
+  const results = h('div', { 'aria-live': 'polite' });
+  const histBox = h('div');
+  const qInput = h('input', { type: 'text', id: 'corr-q', placeholder: 'Q-CH2-0001' });
+  const emailInput = h('input', { type: 'email', id: 'corr-email', placeholder: 'correo@gmail.com' });
+
+  const drawHistory = (rows) => {
+    clear(histBox).append(rows.length ? h('div', { class: 'scroll-x' }, h('table', { class: 'simple' },
+      h('thead', null, h('tr', null, ['Fecha', 'Corregido por', 'Estudiante e intento', 'Pregunta', 'Original → corregido', 'Motivo'].map((t) => h('th', { scope: 'col' }, t)))),
+      h('tbody', null, rows.map((c) => h('tr', null,
+        h('td', null, date(c.created_at)), h('td', null, c.actor_email || '—'),
+        h('td', null, c.student_email, h('div', { class: 'xs muted' }, attemptLabel(c))),
+        h('td', null, `${c.question_id} (n.º ${c.position + 1})`, c.report_id ? h('div', { class: 'xs muted' }, `Informe ${c.report_id}`) : null),
+        h('td', null,
+          h('div', null, `${pct(c.original_result.pct)} (${passLabel(c.original_result.passed)}) → ${pct(c.corrected_result.pct)} (${passLabel(c.corrected_result.passed)})`),
+          h('div', { class: 'xs muted' }, `Pregunta: ${outcome(c.original_question)} → Correcta`),
+          c.unlocked?.length ? h('div', { class: 'xs' }, `Desbloqueó: ${c.unlocked.map((x) => CHAPTER_LABEL[x]).join(', ')}`) : null,
+          c.mastery_method ? h('div', { class: 'xs muted' }, `Dominio: ${c.mastery_method === 'replay' ? 'recalculado con el historial' : c.mastery_method === 'incremental' ? 'ajuste incremental' : 'sin cambios'}`) : null),
+        h('td', null, c.reason))))))
+      : h('p', { class: 'empty' }, 'Todavía no se ha corregido ningún resultado.'));
+  };
+
+  async function load(qid, reportId) {
+    clear(results).append(h('p', { class: 'small muted' }, 'Buscando intentos…'));
+    try {
+      const email = emailInput.value.trim() || null;
+      const d = await api.admin.affectedAttempts(qid, reportId, email);
+      drawAffected(d, reportId);
+      drawHistory(await api.admin.correctionHistory(null, d.question.id));
+    } catch (e) { clear(results).append(h('p', { class: 'callout warn' }, e.message)); }
+  }
+
+  function drawAffected(d, reportId) {
+    const q = d.question;
+    const pending = d.attempts.filter((x) => x.status === 'affected').length;
+    const row = (x) => {
+      const status = x.status === 'corrected'
+        ? h('span', { class: 'badge ok' }, icon('check'), `Corregida (${date(x.correction.created_at, false)})`)
+        : x.status === 'correct' ? h('span', { class: 'badge info' }, icon('check'), 'Ya era correcta')
+          : h('span', { class: 'badge warn' }, icon('alert'), 'Pendiente');
+      const btn = x.status === 'affected' ? h('button', { class: 'btn sm primary', onclick: () => correct(q, x, reportId) }, 'Corregir') : null;
+      return h('tr', null, h('td', null, x.email), h('td', null, attemptLabel(x), h('div', { class: 'xs muted' }, `versión ${x.version}`)),
+        h('td', null, date(x.completed_at)), h('td', null, outcome(x.original || x)),
+        h('td', null, `${pct(x.pct)} · ${x.mode === 'exam' ? passLabel(x.passed) : x.classification}`), h('td', null, status), h('td', null, btn));
+    };
+    clear(results).append(
+      h('h3', { style: { margin: '14px 0 4px' } }, `Intentos con ${q.id}${d.version ? ` (versión ${d.version})` : ''}`),
+      h('p', { class: 'small' }, q.stem),
+      h('p', { class: 'small muted' }, `${plural(d.attempts.length, 'intento finalizado', 'intentos finalizados')} · ${plural(pending, 'pendiente', 'pendientes')} de corregir`,
+        q.active ? '' : ' · pregunta desactivada', d.unfinished ? ` · ${plural(d.unfinished, 'intento', 'intentos')} sin finalizar (se podrán corregir cuando tengan resultado)` : ''),
+      d.attempts.length ? h('div', { class: 'scroll-x' }, h('table', { class: 'simple' },
+        h('thead', null, h('tr', null, ['Estudiante', 'Intento', 'Fecha', 'Respuesta original', 'Nota actual', 'Estado', ''].map((t) =>
+          h('th', { scope: 'col' }, t || h('span', { class: 'sr-only' }, 'Acción'))))),
+        h('tbody', null, d.attempts.map(row))))
+        : h('p', { class: 'empty' }, 'Ningún intento finalizado contiene esta pregunta.'));
+  }
+
+  async function correct(q, x, reportId) {
+    const reason = await promptDialog({ title: 'Motivo de la corrección',
+      body: 'Obligatorio, mínimo 10 caracteres. El estudiante verá este motivo junto a su resultado.',
+      placeholder: 'Por ejemplo: error confirmado, la opción C también era correcta', ok: 'Continuar' });
+    if (reason === null) return;
+    if (reason.length < 10) return toast('Indica un motivo de al menos 10 caracteres.');
+    const ok = await confirmDialog({ title: 'Confirmar corrección',
+      body: `La pregunta ${q.id} contará como correcta en ${attemptLabel(x)} de ${x.email} (nota actual ${pct(x.pct)}). `
+        + 'Se conserva el resultado original, la nota no puede bajar y los desbloqueos siguen las reglas normales. '
+        + `Motivo: «${reason}».`, ok: 'Aplicar corrección' });
+    if (!ok) return;
+    try {
+      const r = await api.admin.correctResult(x.attempt_id, q.id, reason, reportId);
+      toast(r.duplicate ? 'Esta corrección ya estaba aplicada.' : r.unchanged ? 'La respuesta ya era correcta: no hay nada que corregir.'
+        : `Corrección aplicada: ${pct(r.pct_before)} → ${pct(r.pct)}${r.passed && !r.passed_before ? ' · ahora aprobado' : ''}`
+          + `${r.unlocked?.length ? ' · desbloqueado: ' + r.unlocked.map((c) => CHAPTER_LABEL[c]).join(', ') : ''}`);
+    } catch (e) { toast(e.message); }
+    load(q.id, reportId);
+  }
+
+  drawHistory(history);
+  return h('section', { class: 'card stack', style: { marginTop: '16px' }, 'aria-labelledby': 'h-corr' },
+    h('h2', { id: 'h-corr' }, 'Corrección de resultados'),
+    h('p', { class: 'small muted' }, 'Tras confirmar un error en una pregunta, puedes contarla como correcta en los intentos afectados. '
+      + 'El resultado original se conserva, la nota nunca baja, los desbloqueos siguen las reglas normales y el dominio se recalcula.'),
+    h('h3', null, 'Errores confirmados'),
+    candidates.length ? h('div', { class: 'list' }, candidates.map((c) => h('div', { class: 'item' },
+      h('div', { class: 'body' }, h('div', { class: 'title small' }, `${c.question_id} v${c.version} · ${date(c.created_at)}`),
+        h('div', { class: 'small' }, c.stem), h('div', { class: 'sub' }, `Informe: ${c.reason}`)),
+      h('div', { class: 'end row' },
+        h('span', { class: `badge ${c.affected ? 'warn' : 'ok'}` }, icon(c.affected ? 'alert' : 'check'), `${plural(c.affected, 'pendiente', 'pendientes')} · ${plural(c.corrected, 'corregido', 'corregidos')}`),
+        h('button', { class: 'btn sm', onclick: () => load(c.question_id, c.report_id) }, 'Ver intentos afectados')))))
+      : h('p', { class: 'empty' }, 'No hay errores confirmados.'),
+    h('h3', null, 'Buscar por pregunta'),
+    h('div', { class: 'row' },
+      h('label', { class: 'field', for: 'corr-q' }, 'Identificador de la pregunta', qInput),
+      h('label', { class: 'field', for: 'corr-email' }, 'Correo del estudiante (opcional)', emailInput),
+      h('button', { class: 'btn sm', style: { marginTop: '22px' }, onclick: () => {
+        const v = qInput.value.trim(); if (!v) return toast('Indica el identificador de la pregunta.'); load(v, null);
+      } }, icon('search'), 'Buscar intentos')),
+    results,
+    h('h3', null, 'Historial de correcciones'),
+    histBox);
 }

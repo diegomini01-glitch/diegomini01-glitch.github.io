@@ -29,6 +29,14 @@ Aggregates (section, article, topic, chapter) are the average over **evaluated**
 "evaluated / total" so coverage and quality are not confused. Accuracy by difficulty, question type and theory vs
 practice is computed from the stored answers.
 
+**Sections** (`016_section_mastery.sql`, `aml._section_stats`): in the Ley 10/2010 only Chapter II is divided into
+sections (Sección 1.ª arts. 3–8, 2.ª arts. 9–10, 3.ª arts. 11–16; labels in `aml.sections`, verified on PDF pp. 10, 15, 16).
+Per section: mastery = average of the current mastery of its evaluated concepts (`concepts.section_id`, same concept
+universe as the chapter figure: concepts with servable questions), `concepts_evaluated / concepts_total`, concepts
+mastered (≥ 80), concepts due, and answers / correct answers to questions of the section. Exposed as `sections` in
+`aml_dashboard` ("Capítulo II por secciones" in *Dominio por capítulo*) and `by_section_mastery` in `aml_study_summary`.
+Status label (text + icon): *Sin evaluar* (no evidence), *Por reforzar* (< 60), *En progreso* (60–79), *Dominada* (≥ 80).
+
 ## Spaced repetition
 Ladder: 1, 3, 7, 14, 30 days (`sr_stage` 0–4; −1 = never correct).
 
@@ -38,3 +46,16 @@ Ladder: 1, 3, 7, 14, 30 days (`sr_stage` 0–4; −1 = never correct).
 
 Due concepts feed: previous-chapter selection in exams (+30), Repaso inteligente (+50), the dashboard list
 "Repaso recomendado", and the chapter status "Pendiente de repaso". No notifications are needed.
+
+## Corrections of past results (`017_result_corrections.sql`)
+When an administrator credits a question after a confirmed error, the attempt row keeps its state, answer and timestamps
+(the original outcome is also copied to `original_outcome`) and only `is_correct` becomes true. Mastery is then
+**recomputed, not patched**: `aml._answer_events(user)` lists every answer event that `_record_answer` has applied
+(finalised or abandoned exams at completion time, in position order; practice answers when submitted; practice timeouts
+when `_expire` noticed them, `closed_at`), and `aml._replay_concept` / `aml._replay_question` replay them with exactly the
+`_record_answer` arithmetic. The correction first replays with the **original** outcomes; if that reproduces the stored
+row field by field (counts, ewma, distinct questions, depth, SR stage and dates, mastery), the replay with the corrected
+outcome replaces the row (method `replay`). If it does not (evidence that cannot be rebuilt from attempt rows, e.g. data
+older than the event history), a conservative adjustment is applied instead (method `incremental`: one incorrect/timeout
+becomes correct, ewma += 0.35·0.65^k with k later events of the concept, variety/depth updated, mastery never lowered).
+The method and the before/after state are stored in `result_corrections.mastery`.

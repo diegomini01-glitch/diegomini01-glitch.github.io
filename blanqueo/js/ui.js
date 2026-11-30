@@ -114,6 +114,14 @@ export function scoreTone(p, threshold = 80) {
   return Number(p) >= threshold ? 'ok' : Number(p) >= 60 ? 'warn' : 'bad';
 }
 
+// mastery status label for section aggregates (thresholds of the "mastery" configuration: 80 mastered, < 60 needs review)
+export function sectionStatus(m) {
+  if (m === null || m === undefined) return { tone: '', ico: 'minus', text: 'Sin evaluar' };
+  if (Number(m) >= 80) return { tone: 'ok', ico: 'check', text: 'Dominada' };
+  if (Number(m) < 60) return { tone: 'warn', ico: 'alert', text: 'Por reforzar' };
+  return { tone: 'info', ico: 'trend', text: 'En progreso' };
+}
+
 export function bar(valuePct, tone = '', thick = false, label) {
   const v = Math.max(0, Math.min(100, Number(valuePct) || 0));
   const span = h('span'); span.style.width = v + '%';

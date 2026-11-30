@@ -17,7 +17,9 @@ request; open the dashboard and press *Restore* (data is kept). Regular studying
 2. **Authentication → Sign In / Providers → Email**: enabled. **Disable "Allow new users to sign up"** (accounts are created by you).
 3. **Authentication → URL Configuration**: Site URL `https://www.diegomini.com/blanqueo/`; add the same URL to Redirect URLs
    (needed for the password-reset e-mail).
-4. **SQL Editor**: run, in order, the files in `project/aml/supabase/migrations/` (`001_schema.sql` … `009_grants.sql`).
+4. **SQL Editor**: run, in order, the files in `project/aml/supabase/migrations/` (`001_schema.sql` … `017_result_corrections.sql`).
+   Existing projects: run only the new ones (015 opaque option ids, 016 section mastery, 017 result corrections); each is
+   additive and ends by re-applying the function privileges. Partial rollback: `supabase/rollback/015_017_down.sql`.
    Each is idempotent-safe on a fresh project. Do **not** run anything in `supabase/test/`.
 5. **Authentication → Users → Add user**: create the student account and your own admin account (tick *Auto confirm*).
 6. SQL Editor — make your account an administrator:

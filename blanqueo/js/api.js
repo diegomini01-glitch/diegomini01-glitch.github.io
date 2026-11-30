@@ -95,6 +95,13 @@ export const api = {
     setThresholds: (ch, total, chap) => rpc('aml_admin_set_chapter_thresholds', { p_chapter: ch, p_total: total, p_chapter_pct: chap }),
     setStudent: (email, factor, isTest) => rpc('aml_admin_set_student', { p_email: email, p_time_factor: factor, p_is_test: isTest }),
     credit: (attempt, qid, reason) => rpc('aml_admin_credit_question', { p_attempt: attempt, p_question_id: qid, p_reason: reason }),
+    // audited correction of results after a confirmed question error (017); idempotent on the server
+    correctionCandidates: () => rpc('aml_admin_correction_candidates'),
+    affectedAttempts: (qid, reportId = null, email = null) =>
+      rpc('aml_admin_affected_attempts', { p_question_id: qid, p_report_id: reportId, p_email: email }),
+    correctResult: (attempt, qid, reason, reportId = null) =>
+      rpc('aml_admin_correct_result', { p_attempt: attempt, p_question_id: qid, p_reason: reason, p_report_id: reportId }, { retries: 2 }),
+    correctionHistory: (attempt = null, qid = null) => rpc('aml_admin_correction_history', { p_attempt: attempt, p_question_id: qid }),
     exportQa: () => rpc('aml_admin_export_qa'),
     allowed: () => rpc('aml_admin_allowed'),
     allow: (email, role, allow = true) => rpc('aml_admin_allow_email', { p_email: email, p_role: role, p_allow: allow }),
