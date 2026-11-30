@@ -4,8 +4,8 @@ _Last updated: 2026-11-30 (round 2 started). This file is the single source of t
 
 ## Done and verified
 * **Architecture** — GitHub Pages (`/blanqueo/`) + free Supabase project `aml-learning-platform` (ref `ijbhellgemmlrseyacgx`, eu-west-1).
-  Migrations **001–014 applied** on the live project. No paid services.
-  Migrations **015–017 written and tested locally, NOT applied live** (pending owner review): 015 opaque per-attempt option
+  Migrations **001–017 applied** on the live project (015–017 on 2026-11-30, role check re-run). No paid services.
+  Migrations 015–017: 015 opaque per-attempt option
   ids (audit I-3), 016 mastery by section (I-7), 017 audited result corrections with admin UI, preserved originals,
   rule-respecting unlocks and replayed mastery (I-5).
 * **Access** — Google sign-in (PKCE). Database allowlist (`aml.allowed_users`) with the student account and the admin account
@@ -56,7 +56,7 @@ verified live (CH1 73, CH2 150, CH3 125, CH4 123, CH5 73, CH6 94, CH7 124, CH8 1
       CH6-B05, CH7-B06, COMP-B04, ids from …-0601), blind legal QA + one re-revision round. Resume: `bank_status.py`; merge now
       keeps serving the last APPROVED version while a newer one is pending, so an unfinished review never removes a question.
    b. Platform (platform-development-agent): opaque per-attempt option ids, section mastery, audited admin result correction
-      → new migrations 015+ (to be applied live after review).
+      → migrations 015–017, DONE and applied live.
    c. Agent definitions completed (done).
    d. Then: import, full regression, independent final-qa-agent re-audit, reports.
 5. Owner: review and merge the PR; Google brand verification (DEPLOYMENT.md §1b); student's first login; revoke the Supabase
