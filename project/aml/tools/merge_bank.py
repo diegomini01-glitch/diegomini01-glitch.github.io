@@ -4,7 +4,10 @@
   python3 -I project/aml/tools/merge_bank.py --chapter CH2 --print   -> prints the chapter's current APPROVED working set (compact)
 
 Rules: latest version of each id wins; its status is the status of the latest QA record for THAT version
-(no record -> PENDING). Consolidation may add exclusions (symmetric) and retire questions (-> REJECTED).
+(no record -> PENDING). Exception (2026-11-30): if the latest version is not APPROVED and an earlier version of the same id
+was APPROVED, the latest APPROVED version stays the served one until a newer version is approved; the newer version is kept
+in the drafts history and reported as "pending revisions". Consolidation may add exclusions (symmetric) and retire
+questions (-> REJECTED).
 """
 import json, glob, os, re, sys, collections
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -14,10 +17,11 @@ def batch_of(path):
     return re.match(r"((?:CH\d|COMP)-B\d+)", os.path.basename(path)).group(1)
 
 def load():
-    qs = {}
+    qs, allv = {}, {}
     for f in sorted(glob.glob(f"{BANK}/drafts/*.json"), key=lambda p: (batch_of(p), int((re.search(r"\.v(\d+)\.json$", p) or [0, 1])[1]))):
         for q in json.load(open(f)):
             q["_file"] = os.path.relpath(f, ROOT)
+            allv.setdefault(q["id"], {})[q["version"]] = q
             if q["id"] not in qs or q["version"] >= qs[q["id"]]["version"]:
                 qs[q["id"]] = q
     recs = []
@@ -29,10 +33,12 @@ def load():
     cons = {}
     for f in glob.glob(f"{BANK}/qa/*.consolidation.json"):
         cons[os.path.basename(f).split(".")[0]] = json.load(open(f))
-    return qs, recs, cons
+    return qs, recs, cons, allv
+
+PENDING_REVISIONS = []
 
 def merge():
-    qs, recs, cons = load()
+    qs, recs, cons, allv = load()
     latest = {}
     for r in sorted(recs, key=lambda r: (r["review_round"], r["_file"])):
         latest[(r["question_id"], int(r["version"]))] = r
@@ -42,6 +48,16 @@ def merge():
         q["qa_date"] = r.get("reviewed_at") if r else None
         q["qa_reviewer"] = r.get("reviewer", "legal-qa-agent") if r else None
         q.setdefault("exclusive_with", [])
+    for qid, q in list(qs.items()):
+        if q["qa_status"] == "APPROVED": continue
+        older = [v for v in sorted(allv[qid], reverse=True) if v < q["version"]
+                 and (latest.get((qid, v)) or {}).get("status") == "APPROVED"]
+        if older:
+            o = dict(allv[qid][older[0]]); r = latest[(qid, older[0])]
+            o["qa_status"] = "APPROVED"; o["qa_date"] = r.get("reviewed_at"); o["qa_reviewer"] = r.get("reviewer", "legal-qa-agent")
+            o.setdefault("exclusive_with", [])
+            PENDING_REVISIONS.append((qid, q["version"], q["qa_status"], older[0]))
+            qs[qid] = o
     extra_recs = []
     for ch, c in cons.items():
         for a, b in c.get("exclusions", []):
@@ -79,6 +95,8 @@ def main():
     chs = sorted({q["chapter_id"] for q in clean}, key=lambda c: (c == "COMP", c))
     for ch in chs:
         print(ch, {s: st[(ch, s)] for s in ("APPROVED", "REQUIRES_REVISION", "REJECTED", "PENDING") if st[(ch, s)]})
+    if PENDING_REVISIONS:
+        print("pending revisions (older APPROVED version still served):", " ".join(f"{a} v{b} {c} -> serving v{d}" for a, b, c, d in PENDING_REVISIONS))
     print("total", len(clean), "approved", sum(1 for q in clean if q["qa_status"] == "APPROVED"), "records", len(recs))
 
 if __name__ == "__main__":

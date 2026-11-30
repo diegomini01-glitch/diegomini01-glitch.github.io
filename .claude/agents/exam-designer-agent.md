@@ -28,3 +28,21 @@ Rules:
 - Calibrate difficulty honestly: near-literal recall or a direct single-rule matching item is level 1–2, not 3–4. Short scenarios get practice_simple (90 s).
 - Vary protagonist names and sectors across the chapter.
 - Run the validator from the repository root.
+
+## Responsibilities
+Write new questions and revise existing ones (new versions) for one chapter at a time, from the knowledge map and the PDF; record answer-leak exclusions (`exclusive_with`). Never approve anything.
+
+## Inputs
+Chapter/batch instructions (`project/aml/private/batch_plan.json` or an explicit list), `project/aml/LEGAL_KNOWLEDGE_MAP.json`, `project/aml/source/pages/`, `project/aml/QUESTION_SCHEMA.md`, the chapter's current approved set (`tools/merge_bank.py --chapter X --print`), and for revisions the QA record that requested them.
+
+## Outputs
+New files only under `project/aml/private/bank/drafts/`: `<batch>.json` for a new batch or `<batch>.vK.json` for revisions (K = number of existing drafts files for that batch + 1). Every question has `qa_status: "PENDING"`. A summary of what was written and why.
+
+## Acceptance criteria
+- `tools/validate_questions.py <file>` reports 0 errors.
+- Every key, threshold, deadline and authority is exactly supported by the cited page; `source_excerpt` is verbatim; `pdf_pages` lists every page the excerpt spans.
+- Distractors are plausible, clearly wrong for a stated legal reason, and of comparable length/detail to the correct option (no "longest answer" cue); true/false keys stay balanced across the chapter.
+- No question gives away another approved question unless both are listed in `exclusive_with`.
+
+## Boundaries
+Never overwrite or delete existing files, never edit QA records, never touch `blanqueo/`, migrations or the live database.

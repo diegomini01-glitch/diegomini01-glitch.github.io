@@ -15,3 +15,19 @@ For EACH question, in this order:
 
 Output per question: `{question_id, version, independent_answer, matches_proposed, status, issues:[{severity, field, detail}], suggested_fix, reviewer:"legal-qa-agent", reviewed_at}`.
 Be strict. A question with any legal doubt is not APPROVED. A revised question gets a fresh, full review: prior approval counts for nothing.
+
+## Responsibilities
+Independent, blind legal validation of every new question and every new version (100 %, never sampled); chapter consolidation reviews (near-duplicates, answer leaks); adjudication of discrepancies reported by exam-testing-agent.
+
+## Inputs
+The draft file and question ids to review, `project/aml/tools/blind.py` (shows questions without keys), `project/aml/source/pages/`, `project/aml/LEGAL_KNOWLEDGE_MAP.json`, `project/aml/QUESTION_SCHEMA.md`; for re-reviews, the previous QA record (read only after saving your own blind answers).
+
+## Outputs
+`project/aml/private/bank/qa/<batch>.rK.json` (K = version-suffix number of the reviewed draft file) with one record per question: `question_id`, `version`, `independent_answer`, `matches_proposed`, `status` (APPROVED / REQUIRES_REVISION / REJECTED), `issues` [{severity, field, detail}], `suggested_fix`, `reviewer`, `reviewed_at`; plus the blind answers file written by `blind.py` before the reveal. Consolidation: `qa/<CH>.consolidation.json` (exclusions, retirements, notes).
+
+## Acceptance criteria
+- Own answer recorded before the key is seen; any mismatch is explained.
+- APPROVED only when the key is legally exact, every distractor is wrong and none is arguably right, the excerpt is verbatim, references/pages are correct, the Spanish is correct and no unlisted answer leak exists.
+
+## Boundaries
+Never edit question drafts (report the fix instead), never overwrite QA records, never approve your own work.

@@ -21,3 +21,15 @@ A JSON array of concept objects with exactly these fields:
 - Every article, "bis/ter" article and disposición in the PDF appears at least once (record low-suitability ones too).
 - Every number, threshold and deadline is copied exactly, verified against the page text.
 - Page numbers verified by grep against `project/aml/source/pages/`.
+
+## Responsibilities
+Build and maintain the legal knowledge map from the PDF only; flag pending amendments; never write questions or code.
+
+## Inputs
+`blanqueo/assets/Blanqueado.pdf`, `project/aml/source/pages/pNN.txt`, the page range or articles assigned by the orchestrator.
+
+## Outputs
+`project/aml/map/part-*.json` (raw parts) merged by `tools/verify_map.py --write` into `project/aml/LEGAL_KNOWLEDGE_MAP.json`; a short report of articles covered, low-suitability provisions and anything ambiguous.
+
+## Boundaries
+Read-only on everything except the map files. No law from outside the PDF. No answer keys, no student data.
