@@ -1,6 +1,6 @@
 # Project status — Celia sin Límites (AML study platform)
 
-_Last updated: 2026-11-30 04:00 UTC. This file is the single source of truth for resuming work in a new session._
+_Last updated: 2026-11-30 (round 2 started). This file is the single source of truth for resuming work in a new session._
 
 ## Done and verified
 * **Architecture** — GitHub Pages (`/blanqueo/`) + free Supabase project `aml-learning-platform` (ref `ijbhellgemmlrseyacgx`, eu-west-1).
@@ -47,7 +47,16 @@ verified live (CH1 73, CH2 150, CH3 125, CH4 123, CH5 73, CH6 94, CH7 124, CH8 1
 2. ~~final-qa-agent audit~~ DONE: **RELEASE (conditional)**, 0 Critical/High; fixes for I-1, I-6, I-8, I-9, I-11 applied (migration 014).
 3. ~~True/false key rebalancing (audit I-2)~~ DONE: 72 Verdadero / 75 Falso, imported live; release-candidate regression all
    green (TESTING_REPORT §2d).
-4. Owner: review and merge the PR; Google brand verification (DEPLOYMENT.md §1b); student's first login; revoke the Supabase
+4. ROUND 2 (owner request 2026-11-30), IN PROGRESS:
+   a. Content (workflow wf_1cebccd3-746): length-cue fixes for 104 single-answer items and ≤4 literal true/false items per
+      chapter (work list `private/revision_round2.json`), new questions for relevant uncovered concepts (new batches CH1-B04,
+      CH6-B05, CH7-B06, COMP-B04, ids from …-0601), blind legal QA + one re-revision round. Resume: `bank_status.py`; merge now
+      keeps serving the last APPROVED version while a newer one is pending, so an unfinished review never removes a question.
+   b. Platform (platform-development-agent): opaque per-attempt option ids, section mastery, audited admin result correction
+      → new migrations 015+ (to be applied live after review).
+   c. Agent definitions completed (done).
+   d. Then: import, full regression, independent final-qa-agent re-audit, reports.
+5. Owner: review and merge the PR; Google brand verification (DEPLOYMENT.md §1b); student's first login; revoke the Supabase
    access token; confirm the e-mail provider stays disabled.
 
 ## Not verifiable from this environment
