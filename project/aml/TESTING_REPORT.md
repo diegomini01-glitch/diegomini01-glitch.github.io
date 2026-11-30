@@ -1,7 +1,8 @@
 # Testing report
 
-_Status (2026-11-30): all suites executed against the synthetic TEST bank **and re-run against the complete validated bank
-(986 approved questions)**. Independent exam-testing-agent simulations: see §8._
+_Status (2026-11-30): all suites executed against the synthetic TEST bank and re-run against the validated bank — latest run
+on the **final bank (993 approved questions, migrations 001–017)**: §2f and §2g. Independent exam-testing-agent simulations: §8
+(run on the 986-question bank before round 2). Independent re-audit results: FINAL_QA_REPORT.md._
 
 All results below were produced by actually running the tests in this repository's environment
 (Postgres 16 locally with a Supabase auth stub; Chromium via Playwright). Nothing is reported as passed without execution.
@@ -117,6 +118,13 @@ Fresh database `aml_r2` built from the final import (development run; the indepe
 * `journey.cjs` — **JOURNEY OK**, 0 console errors, browser storage holds only `aml-dev-config` and `aml-auth`;
   `a11y.cjs` — **0 violation groups** over 22 pages (light/dark, incl. admin correction screen and summary);
   `greeting.cjs` — **OK**.
+
+### 2g. After the round-2 audit fixes (2026-11-30)
+* `e2e/overflow.cjs` (new) — horizontal overflow **0 px** at 360 and 390 px on every student view, a result page and the admin
+  page (before the fix: result 133–163 px, admin 41–894 px, results 250–280 px, summary 124 px);
+* `journey.cjs` — **JOURNEY OK** on fresh accounts, twice consecutively on the same shared database (previously not re-runnable);
+* `a11y.cjs` — **0 violation groups** (22 pages; scrollable tables are now keyboard-focusable regions);
+* `greeting.cjs` — **OK** (centring at 1440/1920/2560 px unchanged).
 
 ## 3. Browser end-to-end — `e2e/journey.cjs` (Playwright, Chromium)
 **JOURNEY OK, 0 console errors.** Login → locked chapters explained → full Chapter I exam through the UI with a pause

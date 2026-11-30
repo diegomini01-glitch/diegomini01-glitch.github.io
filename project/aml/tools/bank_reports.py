@@ -91,5 +91,24 @@ if mism:
     L += [f"* {r['question_id']} v{r['version']} round {r['review_round']} → {r['status']}" for r in mism]
 L += ["", "Full per-question records (independent answer, issues, reviewer, date) are in the private repository (`bank/qa_records.json`)",
       "and in the database table `aml.question_validation_records` (Administración → Exportar informe QA)."]
+import re as _re
+_ABS = _re.compile(r"\b(solo|sólo|únicamente|exclusivamente|nunca|siempre|en ningún caso|en todo caso|todos|ninguno|ninguna|cualquier|sin excepción|sin excepciones|en cualquier caso)\b", _re.I)
+_tf = [q for q in appr if q["type"] == "truefalse"]
+_si = [q for q in appr if q["type"] == "single"]
+_mu = [q for q in appr if q["type"] == "multi"]
+def _longest(q):
+    L = {o["id"]: len(o["text"]) for o in q["options"]}; k = q["correct"][0]
+    return L[k] > max(v for i, v in L.items() if i != k)
+def _abs_pick(q):
+    c = [o for o in q["options"] if not _ABS.search(o["text"])] or q["options"]
+    return max(c, key=lambda o: len(o["text"]))["id"] == q["correct"][0]
+L += ["", "## Answer-pattern checks (approved questions)", "",
+      "| Check | Result | Chance level |", "|---|---:|---:|",
+      f"| True/false keys «Verdadero» / «Falso» | {sum(q['correct'] == ['v'] for q in _tf)} / {sum(q['correct'] == ['f'] for q in _tf)} | 50 / 50 |",
+      f"| Single answer: correct option is uniquely the longest | {pct(sum(map(_longest, _si)), len(_si))} ({sum(map(_longest, _si))}/{len(_si)}) | 25 % |",
+      f"| Single answer: \"skip absolute wording, pick the longest\" heuristic | {pct(sum(map(_abs_pick, _si)), len(_si))} ({sum(map(_abs_pick, _si))}/{len(_si)}) | 25 % |",
+      f"| Multi answer: items whose key includes stored option id «a» | {sum('a' in q['correct'] for q in _mu)}/{len(_mu)} | — |",
+      "", "Stored option ids are never sent to the browser: every attempt uses random per-question tokens and its own shuffled order "
+      "(migration 015), so the stored-id pattern in the last row is not visible to the student."]
 open(os.path.join(ROOT, "QUESTION_BANK_QA_REPORT.md"), "w").write("\n".join(L) + "\n")
 print("written", len(appr), "approved")

@@ -46,3 +46,14 @@ Chapter consolidation reviews then checked each chapter as a whole for near-dupl
 
 Full per-question records (independent answer, issues, reviewer, date) are in the private repository (`bank/qa_records.json`)
 and in the database table `aml.question_validation_records` (Administración → Exportar informe QA).
+
+## Answer-pattern checks (approved questions)
+
+| Check | Result | Chance level |
+|---|---:|---:|
+| True/false keys «Verdadero» / «Falso» | 72 / 75 | 50 / 50 |
+| Single answer: correct option is uniquely the longest | 32 % (175/543) | 25 % |
+| Single answer: "skip absolute wording, pick the longest" heuristic | 45 % (242/543) | 25 % |
+| Multi answer: items whose key includes stored option id «a» | 161/171 | — |
+
+Stored option ids are never sent to the browser: every attempt uses random per-question tokens and its own shuffled order (migration 015), so the stored-id pattern in the last row is not visible to the student.

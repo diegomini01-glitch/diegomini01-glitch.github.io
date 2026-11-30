@@ -37,11 +37,11 @@ project/aml/
 | 1 | Repository and infrastructure analysis | done |
 | 2 | PDF analysis, knowledge map (4 parallel research agents, mechanical verification) | done |
 | 3 | Educational architecture, schema, batch plan (40 batches) | done |
-| 4–5 | Question generation + independent blind QA, revision loops, chapter consolidation | done — 1,005 questions, 986 approved, 100 % blind QA, all chapters consolidated |
+| 4–5 | Question generation + independent blind QA, revision loops, chapter consolidation | done — 1,012 questions, 993 approved, 100 % blind QA, all chapters consolidated; round-2 quality revisions |
 | 6 | Platform: DB, API, frontend | done |
 | 7 | Adaptive engine, runtime pre/post validation | done |
 | 8 | Automated tests (pytest, Playwright, stress) | done — re-run on the complete bank (TESTING_REPORT §2b, §2c) |
 | 9 | Independent student simulations (exam-testing-agent) | done — 10 exams, 259/259 blind answers agree; functional run all PASS (TESTING_REPORT §8) |
-| 10 | Final QA audit (final-qa-agent) | done — RELEASE (conditional), 0 Critical/High (FINAL_QA_REPORT.md) |
-| 11 | Corrections and regression | done for platform issues (migrations 013–014); content-balance items in progress |
+| 10 | Final QA audit (final-qa-agent) | done — round 1 RELEASE (conditional); round-2 independent re-audit **RELEASE**, 53 PASS / 4 PARTIAL, 0 Critical/High |
+| 11 | Corrections and regression | done — migrations 013–017, true/false balance, length cues, coverage, audit fixes M-1/L-1/L-2/L-3 |
 | 12 | Deployment docs (`DEPLOYMENT.md`) | done; deployment itself needs the owner's Supabase project |
