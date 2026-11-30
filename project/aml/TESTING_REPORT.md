@@ -7,7 +7,7 @@ All results below were produced by actually running the tests in this repository
 (Postgres 16 locally with a Supabase auth stub; Chromium via Playwright). Nothing is reported as passed without execution.
 
 ## 1. Database integration tests — `supabase/tests/test_platform.py`
-`python3 -m pytest project/aml/supabase/tests -q` → **30 passed** (≈6 s), repeated ≈30 times.
+`python3 -m pytest project/aml/supabase/tests -q` → **32 passed** (latest run 2026-11-30; earlier 30/31-test versions repeated ≈30 times).
 
 Covered: grading (single/multi/true-false/matching/ordering, partial credit never scored), answer validation,
 mastery formula, spaced-repetition ladder, first-exam composition and absence of answer keys in payloads, backend
@@ -115,6 +115,56 @@ Start final exam 150 ms; chapter exam ≈100 ms; review session ≈100 ms; revea
 | Privileges | catalogue queries on the live DB | **PASS** — 21/21 tables with RLS; 0 tables readable by anon/authenticated; 28 public functions, 0 executable by anon; 0 internal functions executable by clients |
 | Student's own Google login | — | **UNVERIFIED** — to be done by the student (her account is allowlisted) |
 
-## 7. Not yet executed
-* exam-testing-agent independent exam simulations (legal correctness through the student API, without answer keys).
+## 8. Independent exam-testing-agent simulations (2026-11-30, complete bank, local copy)
+Run by `exam-testing-agent` (one independent agent per exam) through the **student API only** (`devserver/student_cli.py`, the
+same RPCs as the browser), TEST accounts `sim-<module>@test.local` with the earlier modules marked passed and the platform's
+maximum time accommodation (×3, so that an agent can read the law within the timer; timer behaviour itself is tested in §1/§3
+and in the functional run below). Agents had no access to the private bank or the database; every answer was logged
+(`private/sim/<module>.log.jsonl`) **before** any correction was visible. Any disagreement went to `legal-qa-agent` for
+adjudication — none was needed.
+
+| Exam | Questions | Platform score | Agent's own score | Passed | Timeouts | Legal discrepancies |
+|---|---:|---:|---:|---|---:|---:|
+| CH1 | 15 | 100 % | 100 % | yes | 0 | 0 |
+| CH2 | 30 | 100 % | 100 % | yes | 0 | 0 |
+| CH3 | 25 | 100 % | 100 % | yes | 0 | 0 |
+| CH4 | 25 | 100 % | 100 % | yes | 0 | 0 |
+| CH5 | 15 | 100 % | 100 % | yes | 0 | 0 |
+| CH6 | 20 | 100 % | 100 % | yes | 0 | 0 |
+| CH7 | 25 | 100 % | 100 % | yes | 0 | 0 |
+| CH8 | 30 | 96.7 % | 96.7 % | yes (current chapter 94.4 %) | 1* | 0 |
+| COMP | 15 | 100 % | 100 % | yes | 0 | 0 |
+| FINAL | 60 | 100 % | 100 % | yes (≥ 85 %) | 0 | 0 |
+
+\* The CH8 agent was interrupted by a usage limit with a question revealed; on resume it had expired and scored zero, as designed.
+
+**260 questions answered blind; the platform's key agreed with the independent answer on all 260.** Exam composition
+(current/previous split) and the pass rules were consistent in every result.
+
+Platform defects found by these runs and fixed (migration 013, regression test `test_result_links_and_weakest_concepts`):
+per-topic/article page links on the result screen pointed at the first page of any cross-reference instead of the rule's own
+page; "Conceptos más débiles" listed concepts the student had just answered correctly (low-evidence mastery after one answer).
+Content issues found in explanations/metadata (6 questions) were sent through revision + blind legal QA (see
+QUESTION_BANK_QA_REPORT.md). Remaining observations are listed as limitations in FINAL_QA_REPORT.md (a few literal
+true/false items that test little; some correct options recognisable by length/wording; some topic labels narrower than
+the question).
+
+### Functional run (`exam-testing-agent`, account with normal timers, student API only)
+| Scenario | Result | Evidence |
+|---|---|---|
+| Locked chapter (start CH2 before passing CH1) | **PASS** | `AML_LOCKED`, also after a failed attempt |
+| Refresh / resume / second device | **PASS** | same attempt, question and `deadline_at`; remaining time keeps decreasing |
+| Pause only between questions | **PASS** | `AML_QUESTION_ACTIVE` while revealed; pause and resume between questions |
+| Timeout (with and without a state read) | **PASS** | expired → `timed_out`, scored 0; late answer refused |
+| Grace window | **PASS** | answer ≈1 s after deadline accepted |
+| Two concurrent submissions (two sessions) | **PASS** | exactly one accepted, the other `AML_ALREADY_ANSWERED` |
+| Unrevealed / future position | **PASS** | `AML_NOT_REVEALED` |
+| Finish before all answered | **PASS** | `AML_NOT_COMPLETE` |
+| Result before finish | **PASS** | `AML_NOT_FINISHED` |
+| All-wrong exam | **PASS** | 0 %, failed, CH2 stays locked |
+| Pass and advance | **PASS** | 15/15, CH2 unlocked, finish idempotent (`duplicate:true`) |
+| Retry gets a new exam | **PASS (mix partly verified)** | new attempt; failed concepts re-asked with *different* questions; the exact 60/30/10 split is internal (verified in pytest `test_retry_mix_after_failure`) |
+| Close browser, PDF during a timed question | covered by `e2e/journey.cjs` (§3) | — |
+
+## 9. Not executed / unverified
 * Anything on the real Supabase project (needs the owner's account): UNVERIFIED until deployment.
