@@ -160,7 +160,7 @@ export async function render(el, { params }) {
         h('p', { class: 'stem', id: 'stem' }, q.stem),
         input.el,
         confirmBtn),
-      toolButtons(isExam ? [h('span', { class: 'xs muted' }, 'El temporizador sigue corriendo mientras consultas el PDF.')] : [])));
+      toolButtons(isExam ? [h('span', { class: 'xs muted' }, 'El temporizador sigue corriendo mientras consultas el PDF. Podrás guardar y continuar más tarde en cuanto respondas esta pregunta.')] : [])));
     left.querySelector('.opts input, .match select, .order button')?.focus({ preventScroll: true });
   }
 

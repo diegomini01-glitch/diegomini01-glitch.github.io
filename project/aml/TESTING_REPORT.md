@@ -7,7 +7,7 @@ All results below were produced by actually running the tests in this repository
 (Postgres 16 locally with a Supabase auth stub; Chromium via Playwright). Nothing is reported as passed without execution.
 
 ## 1. Database integration tests — `supabase/tests/test_platform.py`
-`python3 -m pytest project/aml/supabase/tests -q` → **32 passed** (latest run 2026-11-30; earlier 30/31-test versions repeated ≈30 times).
+`python3 -m pytest project/aml/supabase/tests -q` → **33 passed** (2026-11-30, 15 consecutive runs with 0 failures after migration 014; earlier 30–32-test versions repeated ≈45 times).
 
 Covered: grading (single/multi/true-false/matching/ordering, partial credit never scored), answer validation,
 mastery formula, spaced-repetition ladder, first-exam composition and absence of answer keys in payloads, backend
@@ -23,9 +23,10 @@ accepted submission, question versioning keeps history and versions are immutabl
 confirmed error disables the question, final exam unlock after 9 modules with per-module coverage 4–12, 83.3 % fails /
 85 % passes, exclusive (answer-leaking) pairs never share an exam (30 generations).
 
-**Open item:** one unidentified failure occurred once in ≈25 consecutive runs while the CPU was saturated by the stress
-generator; it could not be reproduced in 20 further runs (8 of them under the same load). Most likely the grace-window
-test, which has a 1 s timing margin. Future runs should be captured with `-rA` to identify it.
+**Resolved:** the rare intermittent failure (≈1 in 8–25 runs) was `test_cannot_answer_unrevealed_or_future`, not the grace-window
+test: when the randomly generated CH1 exam started with a *matching* question, the deliberately malformed answer was accepted
+because a missing `pairs` field skipped the shape check (`jsonb_typeof(NULL) <> 'object'` is NULL). Found by the final QA audit;
+fixed in migration 014 (applied live) with regression test `test_answer_with_missing_field_is_rejected`; 15/15 clean runs since.
 
 ## 2. Generation stress test — `supabase/tests/stress_generation.py`
 ≥1,000 exams per module + final over five synthetic learner profiles (fresh, strong, weak, retry, exhausted = 90 % of the
@@ -81,7 +82,7 @@ and hard) and per-module coverage takes priority over the global mix. Fallbacks 
 * `e2e/journey.cjs` — **JOURNEY OK**, 0 console errors.
 * `e2e/greeting.cjs` — greeting boundaries 11:59→12:00, 19:59→20:00, 04:59→05:00 without reload, focus ring, centring 1440/1920/2560 — **OK**.
 * `e2e/a11y.cjs` — **0 violation groups**.
-* `pytest -rA` — **31 passed** (8.6 s).
+* `pytest -rA` — **31 passed** (8.6 s) at that point; 33 after the fixes from §8 and the final audit.
 
 ## 3. Browser end-to-end — `e2e/journey.cjs` (Playwright, Chromium)
 **JOURNEY OK, 0 console errors.** Login → locked chapters explained → full Chapter I exam through the UI with a pause
@@ -138,7 +139,7 @@ adjudication — none was needed.
 
 \* The CH8 agent was interrupted by a usage limit with a question revealed; on resume it had expired and scored zero, as designed.
 
-**260 questions answered blind; the platform's key agreed with the independent answer on all 260.** Exam composition
+**260 questions served, 259 answered blind (one expired, see \*); the platform's key agreed with the independent answer on all 259.** Exam composition
 (current/previous split) and the pass rules were consistent in every result.
 
 Platform defects found by these runs and fixed (migration 013, regression test `test_result_links_and_weakest_concepts`):

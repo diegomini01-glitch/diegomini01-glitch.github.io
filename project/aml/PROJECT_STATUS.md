@@ -4,7 +4,7 @@ _Last updated: 2026-11-30 01:15 UTC. This file is the single source of truth for
 
 ## Done and verified
 * **Architecture** — GitHub Pages (`/blanqueo/`) + free Supabase project `aml-learning-platform` (ref `ijbhellgemmlrseyacgx`, eu-west-1).
-  Migrations **001–013 applied** on the live project. No paid services.
+  Migrations **001–014 applied** on the live project. No paid services.
 * **Access** — Google sign-in (PKCE). Database allowlist (`aml.allowed_users`) with the student account and the admin account
   (addresses only in the database, never in this repo). Owner admin login **tested OK** (2026-11-29). Live role check
   (`supabase/checks/role_check.sql`) PASS for student and non-allowlisted accounts.

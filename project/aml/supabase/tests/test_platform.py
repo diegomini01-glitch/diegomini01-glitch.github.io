@@ -493,3 +493,12 @@ def test_result_links_and_weakest_concepts(db):
     failed = {row[0] for row in db.execute("""select qv.concept_id from aml.exam_attempt_questions q
         join aml.question_versions qv using (question_id, version) where q.attempt_id = %s and not q.is_correct""", (aid2,))}
     assert {c["concept_id"] for c in rec["weakest_concepts"]} <= failed
+
+
+def test_answer_with_missing_field_is_rejected(db):
+    # final QA audit I-1: a missing "pairs"/"order"/"selected" field must be AML_BAD_ANSWER, never stored as an answer
+    v = lambda t, c, a: db.execute("select aml._answer_valid(%s, %s, %s)", (t, Jsonb(c), Jsonb(a))).fetchone()[0]
+    m = {"left": [{"id": "l1"}], "right": [{"id": "r1"}]}
+    assert v("matching", m, {"selected": ["zzz"]}) is False and v("matching", m, {"pairs": {"l1": "r1"}}) is True
+    assert v("ordering", {"items": [{"id": "a"}]}, {"selected": ["a"]}) is False
+    assert v("single", {"options": [{"id": "a"}]}, {"order": ["a"]}) is False

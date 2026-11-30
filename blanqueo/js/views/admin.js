@@ -62,11 +62,11 @@ export async function render(el, { state }) {
         h('div', { class: 'body' }, h('div', { class: 'title small' }, `${r.question_id} v${r.version} · ${date(r.created_at)}`),
           h('div', { class: 'small' }, r.stem), h('div', { class: 'sub' }, `Motivo: ${r.reason}`)),
         h('div', { class: 'actions row' },
-          h('button', { class: 'btn sm', onclick: async () => { await api.admin.updateReport(r.id, 'in_review', null); render(el, { state }); } }, 'En revisión'),
+          h('button', { class: 'btn sm', onclick: async () => { try { await api.admin.updateReport(r.id, 'in_review', null); render(el, { state }); } catch (e) { toast(e.message); } } }, 'En revisión'),
           h('button', { class: 'btn sm danger', onclick: async () => {
             const ok = await confirmDialog({ title: 'Confirmar error', body: 'La pregunta se desactivará hasta importar una versión corregida y revalidada.', ok: 'Confirmar error', danger: true });
-            if (ok) { await api.admin.updateReport(r.id, 'confirmed_error', 'Confirmado por administración'); render(el, { state }); } } }, 'Error confirmado'),
-          h('button', { class: 'btn sm ghost', onclick: async () => { await api.admin.updateReport(r.id, 'dismissed', null); render(el, { state }); } }, 'Descartar')))))
+            if (ok) { try { await api.admin.updateReport(r.id, 'confirmed_error', 'Confirmado por administración'); render(el, { state }); } catch (e) { toast(e.message); } } } }, 'Error confirmado'),
+          h('button', { class: 'btn sm ghost', onclick: async () => { try { await api.admin.updateReport(r.id, 'dismissed', null); render(el, { state }); } catch (e) { toast(e.message); } } }, 'Descartar')))))
         : h('p', { class: 'empty' }, 'No hay informes abiertos.')),
     h('div', { class: 'grid g2', style: { marginTop: '16px' } },
       h('section', { class: 'card stack' }, h('h2', null, 'Desactivar o reactivar una pregunta'),

@@ -37,11 +37,11 @@ project/aml/
 | 1 | Repository and infrastructure analysis | done |
 | 2 | PDF analysis, knowledge map (4 parallel research agents, mechanical verification) | done |
 | 3 | Educational architecture, schema, batch plan (40 batches) | done |
-| 4–5 | Question generation + independent blind QA, revision loops, chapter consolidation | CH1 pilot done; CH2–COMP in progress |
+| 4–5 | Question generation + independent blind QA, revision loops, chapter consolidation | done — 1,005 questions, 986 approved, 100 % blind QA, all chapters consolidated |
 | 6 | Platform: DB, API, frontend | done |
 | 7 | Adaptive engine, runtime pre/post validation | done |
-| 8 | Automated tests (pytest, Playwright, stress) | done for platform; re-run with the real bank pending |
-| 9 | Independent student simulations (exam-testing-agent) | pending real bank |
-| 10 | Final QA audit (final-qa-agent) | pending |
-| 11 | Corrections and regression | pending |
+| 8 | Automated tests (pytest, Playwright, stress) | done — re-run on the complete bank (TESTING_REPORT §2b, §2c) |
+| 9 | Independent student simulations (exam-testing-agent) | done — 10 exams, 259/259 blind answers agree; functional run all PASS (TESTING_REPORT §8) |
+| 10 | Final QA audit (final-qa-agent) | done — RELEASE (conditional), 0 Critical/High (FINAL_QA_REPORT.md) |
+| 11 | Corrections and regression | done for platform issues (migrations 013–014); content-balance items in progress |
 | 12 | Deployment docs (`DEPLOYMENT.md`) | done; deployment itself needs the owner's Supabase project |
