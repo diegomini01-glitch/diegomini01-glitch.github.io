@@ -167,4 +167,9 @@ the question).
 | Close browser, PDF during a timed question | covered by `e2e/journey.cjs` (§3) | — |
 
 ## 9. Not executed / unverified
-* Anything on the real Supabase project (needs the owner's account): UNVERIFIED until deployment.
+* The student's own Google login — UNVERIFIED (her account is allowlisted; she must sign in once).
+* The site served from GitHub Pages production (`www.diegomini.com/blanqueo/`) — UNVERIFIED until the PR is merged; all
+  browser tests ran on the same files served locally, against the local API and (login) the live Supabase project.
+* Google brand verification — owner action after the privacy/terms pages are live.
+* Exam simulations ran on a local copy of the complete bank (identical content to the live project, verified by counts),
+  not on the live project, so that test attempts never enter the production database.
