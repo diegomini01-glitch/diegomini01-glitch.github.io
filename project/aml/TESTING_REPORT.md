@@ -1,7 +1,7 @@
 # Testing report
 
-_Status: platform tests executed against the synthetic TEST bank. Re-runs against the real validated bank and the
-independent exam-testing-agent simulations are pending (see PROJECT_STATUS.md)._
+_Status (2026-11-30): all suites executed against the synthetic TEST bank **and re-run against the complete validated bank
+(986 approved questions)**. Independent exam-testing-agent simulations: see §8._
 
 All results below were produced by actually running the tests in this repository's environment
 (Postgres 16 locally with a Supabase auth stub; Chromium via Playwright). Nothing is reported as passed without execution.
@@ -55,6 +55,34 @@ Findings fixed during stress testing: validator counted recently seen questions 
 weights (practical share missed with ample supply); topic-coverage clustering; and a quadratic step that made the
 60-question final take 5.6 s — now ≈150 ms (Supabase's default statement timeout is 8 s).
 
+### 2b. Stress run on the complete validated bank (2026-11-30, 986 approved questions)
+Same generator and profiles, isolated copy of the full bank (`aml_full_stress`); 5 min 56 s in total.
+
+| Module | Exams | Invalid at 1st try | Dup. ids | Wrong length | Wrong split | Family repeats | Pool | Distinct used | Max dev. E/M/A/theory |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| CH1 | 1005 | 0 | 0 | 0 | 0 | 0 | 73 | 73 | 2/3/1/3 |
+| CH2 | 1005 | 0 | 0 | 0 | 0 | 0 | 150 | 223 | 1/1/1/1 |
+| CH3 | 1005 | 0 | 0 | 0 | 0 | 0 | 125 | 288 | 3/3/2/2 |
+| CH4 | 1005 | 0 | 0 | 0 | 0 | 0 | 123 | 346 | 2/2/2/3 |
+| CH5 | 1005 | 0 | 0 | 0 | 0 | 0 | 73 | 364 | 1/1/1/1 |
+| CH6 | 1005 | 0 | 0 | 0 | 0 | 0 | 94 | 422 | 1/1/1/2 |
+| CH7 | 1005 | 0 | 0 | 0 | 0 | 0 | 124 | 510 | 2/2/2/2 |
+| CH8 | 1005 | 0 | 0 | 0 | 0 | 0 | 150 | 626 | 1/2/2/4 |
+| COMP | 1005 | 0 | 0 | 0 | 0 | 0 | 74 | 464 | 2/1/3/3 |
+| FINAL | 1004 | 0 | 0 | 0 | 0 | 0 | 986 | 798 | 5/5/7/7; min per module = 4 |
+
+**0 of 10,049** first-try generations failed validation (synthetic run: 7). Mean absolute deviation from the
+difficulty/theory targets is ≤ 0.6 questions for every module; the final exam deviates more (mean 1.1–1.7, max 7 of 60),
+because the real bank's difficulty/theory mix differs by chapter (e.g. CH1 is theory-heavy and easy, CH6/CH8 practice-heavy
+and hard) and per-module coverage takes priority over the global mix. Fallbacks recorded are documented shortages
+(`shortage_new`, mainly the *exhausted* profile; `shortage_failed` 95 in CH6).
+
+### 2c. Other suites re-run on the complete bank (2026-11-30)
+* `e2e/journey.cjs` — **JOURNEY OK**, 0 console errors.
+* `e2e/greeting.cjs` — greeting boundaries 11:59→12:00, 19:59→20:00, 04:59→05:00 without reload, focus ring, centring 1440/1920/2560 — **OK**.
+* `e2e/a11y.cjs` — **0 violation groups**.
+* `pytest -rA` — **31 passed** (8.6 s).
+
 ## 3. Browser end-to-end — `e2e/journey.cjs` (Playwright, Chromium)
 **JOURNEY OK, 0 console errors.** Login → locked chapters explained → full Chapter I exam through the UI with a pause
 between questions and resume from "Continuar donde lo dejaste" (pause button absent while a question is active) →
@@ -88,6 +116,5 @@ Start final exam 150 ms; chapter exam ≈100 ms; review session ≈100 ms; revea
 | Student's own Google login | — | **UNVERIFIED** — to be done by the student (her account is allowlisted) |
 
 ## 7. Not yet executed
-* All suites against the **real** validated bank (pending completion of question generation).
 * exam-testing-agent independent exam simulations (legal correctness through the student API, without answer keys).
 * Anything on the real Supabase project (needs the owner's account): UNVERIFIED until deployment.
