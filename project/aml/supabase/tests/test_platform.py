@@ -473,3 +473,23 @@ def test_allowlist_blocks_unknown_and_unverified_accounts(db):
     assert call(db, db.admin_id, "aml_admin_allow_email", f"{stranger}@GMAIL.com", "student", True)["ok"]
     assert call(db, stranger, "aml_whoami")["allowed"] is True             # case-insensitive
     assert call(db, stranger, "aml_dashboard")["chapters"]
+
+
+def test_result_links_and_weakest_concepts(db):
+    # exam-testing-agent findings (2026-11-30): topic/article page links come from the rule's own page, and a perfect
+    # first attempt must not list "weakest concepts" (one correct answer is low evidence, not weakness)
+    s = Student(db)
+    r, aid = s.run_exam("CH1")
+    res = s("aml_attempt_result", aid)
+    assert res["recommendations"]["weakest_concepts"] == []
+    pages = {row[0]: row[1] for row in db.execute("""select qv.topic_id, min(c.pdf_pages[1]) from aml.exam_attempt_questions q
+        join aml.question_versions qv using (question_id, version) join aml.concepts c on c.id = qv.concept_id
+        where q.attempt_id = %s group by 1""", (aid,))}
+    assert all(t["pdf_page"] == pages[t["topic_id"]] for t in res["by_topic"])
+    s2 = Student(db)
+    r2, aid2 = s2.run_exam("CH1", n_wrong=5)
+    rec = s2("aml_attempt_result", aid2)["recommendations"]
+    assert rec["review_articles"] and rec["weakest_concepts"], rec
+    failed = {row[0] for row in db.execute("""select qv.concept_id from aml.exam_attempt_questions q
+        join aml.question_versions qv using (question_id, version) where q.attempt_id = %s and not q.is_correct""", (aid2,))}
+    assert {c["concept_id"] for c in rec["weakest_concepts"]} <= failed
