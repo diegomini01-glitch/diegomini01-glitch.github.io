@@ -236,6 +236,7 @@ textarea{min-height:90px;resize:vertical}
 .chart .dot.ok{stroke:var(--ok)} .chart .dot.bad{stroke:var(--bad)}
 .chart .thr{stroke:var(--warn-bar);stroke-dasharray:4 4;stroke-width:1.5}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.78rem;color:var(--muted);margin-top:6px}
+.pdf-links a{display:inline-block;min-width:24px;padding:2px 0;text-align:center}
 .empty{color:var(--muted);font-size:.9rem;padding:8px 0}
 
 /* misc */

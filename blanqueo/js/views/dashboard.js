@@ -1,4 +1,4 @@
-import { h, s, append, clear, icon, greeting, pct, num, bar, date, dur, scoreTone, sectionStatus, CHAPTER_LABEL, TYPE_LABEL, KIND_LABEL, artLabel, MODE_LABEL } from '../ui.js';
+import { h, s, append, clear, icon, greeting, pct, num, bar, date, dur, scoreTone, passTotalPct, sectionStatus, CHAPTER_LABEL, TYPE_LABEL, KIND_LABEL, artLabel, MODE_LABEL } from '../ui.js';
 import { api } from '../api.js';
 import { lineChart, meters, examPoints } from '../charts.js';
 import { chapterList, startExam } from './chapters.js';
@@ -63,13 +63,13 @@ export async function render(el) {
               h('div', { class: `ico ${r.mode === 'exam' ? (r.passed ? 'ok' : 'bad') : ''}` }, icon(r.mode === 'exam' ? (r.passed ? 'checkCircle' : 'xCircle') : 'target')),
               h('div', { class: 'body' }, h('div', { class: 'title small' }, r.mode === 'exam' ? `${CHAPTER_LABEL[r.chapter_id]} · Examen` : MODE_LABEL[r.mode]),
                 h('div', { class: 'sub' }, `${date(r.date)} · ${r.correct}/${r.total} correctas`)),
-              h('div', { class: 'end' }, h('b', { style: { color: `var(--${scoreTone(r.pct)})` } }, pct(r.pct)),
+              h('div', { class: 'end' }, h('b', { style: { color: `var(--${scoreTone(r.pct, r.mode === 'exam' ? passTotalPct(d.chapters, r.chapter_id) : 80)})` } }, pct(r.pct)),
                 r.mode === 'exam' ? h('div', { class: 'xs muted' }, r.passed ? 'Aprobado' : 'No aprobado') : null))))
             : h('p', { class: 'empty' }, 'Aún no has completado ningún examen ni sesión de práctica.')))),
 
     h('div', { class: 'section-title' }, h('h2', null, 'Evolución del rendimiento')),
     h('div', { class: 'charts' },
-      h('div', { class: 'card' }, h('h3', { style: { marginBottom: '10px' } }, 'Notas de examen'), lineChart(examPoints(d.trends.exam_scores), { label: 'Notas de examen a lo largo del tiempo' })),
+      h('div', { class: 'card' }, h('h3', { style: { marginBottom: '10px' } }, 'Notas de examen'), lineChart(examPoints(d.trends.exam_scores, d.chapters), { label: 'Notas de examen a lo largo del tiempo' })),
       h('div', { class: 'card' }, h('h3', { style: { marginBottom: '10px' } }, 'Dominio por capítulo'),
         meters(d.chapters.filter((c) => c.id !== 'FINAL').map((c) => ({ label: CHAPTER_LABEL[c.id], value: c.mastery,
           detail: `${c.concepts_evaluated}/${c.concepts_total} conceptos` }))),

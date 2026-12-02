@@ -1,4 +1,4 @@
-import { h, icon, pct, CHAPTER_LABEL, confirmDialog, toast } from '../ui.js';
+import { h, icon, pct, passTotalPct, CHAPTER_LABEL, confirmDialog, toast } from '../ui.js';
 import { api } from '../api.js';
 import { navigate } from '../app.js';
 
@@ -64,7 +64,14 @@ export function chapterList(chapters, { compact = false, exams = false } = {}) {
           c.last_pct !== null && c.last_pct !== undefined ? h('span', null, `Último: ${pct(c.last_pct)}`) : null,
           !isFinal && c.concepts_evaluated ? h('span', null, `Dominio: ${pct(c.mastery, 0)} (${c.concepts_evaluated}/${c.concepts_total} conceptos)`) : null,
           c.due ? h('span', null, `${c.due} ${c.due === 1 ? 'concepto pendiente' : 'conceptos pendientes'} de repaso`) : null),
+        isFinal ? h('div', { class: 'xs muted final-rule', style: { marginTop: '4px' } }, finalRule(chapters, c)) : null,
         lockedWhy ? h('div', { class: 'xs muted', style: { marginTop: '4px' } }, lockedWhy) : null),
       h('div', { class: 'actions' }, actions));
   }));
+}
+
+// pass rule of the FINAL, from the configured threshold (OPQA F-2)
+export function finalRule(chapters, c) {
+  const n = c?.exam_questions;
+  return `Para aprobar el simulacro necesitas al menos un ${passTotalPct(chapters, 'FINAL')} % de aciertos sobre ${n ? `las ${n} preguntas` : 'el total de preguntas'}; no hay mínimo por capítulo.`;
 }

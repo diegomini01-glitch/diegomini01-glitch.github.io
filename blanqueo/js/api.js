@@ -24,6 +24,8 @@ const MESSAGES = {
   // a database CHECK constraint rejected a value (databases without 020)
   CHECK_VIOLATION: 'Algún valor está fuera del rango permitido. Revisa los datos e inténtalo de nuevo.',
 };
+// the FINAL needs every module, not just the previous one (OPQA F-3)
+export const LOCKED_FINAL = 'El simulacro final todavía está bloqueado. Aprueba antes los nueve módulos: los ocho capítulos y las disposiciones complementarias.';
 export const NETWORK_MESSAGE = 'Sin conexión con el servidor. Comprueba tu conexión e inténtalo de nuevo.';
 
 // fetch failures (offline, DNS, CORS, aborted connection) come back from supabase-js as an error object with status 0 and a
@@ -90,7 +92,8 @@ export const api = {
   dashboard: () => rpc('aml_dashboard'),
   catalog: () => rpc('aml_catalog'),
   history: (limit = 100) => rpc('aml_results_history', { p_limit: limit }),
-  startExam: (chapter, restart = false) => rpc('aml_start_exam', { p_chapter: chapter, p_restart: restart }, { retries: 0 }),
+  startExam: (chapter, restart = false) => rpc('aml_start_exam', { p_chapter: chapter, p_restart: restart }, { retries: 0 })
+    .catch((e) => { throw e?.code === 'AML_LOCKED' && chapter === 'FINAL' ? new ApiError(e.code, LOCKED_FINAL, e.raw) : e; }),
   startPractice: (mode, filters = {}, n = null, timed = false, feedback = true) =>
     rpc('aml_start_practice', { p_mode: mode, p_filters: filters, p_n: n, p_timed: timed, p_feedback: feedback }, { retries: 0 }),
   // counts only (questions / largest possible session) for a practice mode and filters (019)
