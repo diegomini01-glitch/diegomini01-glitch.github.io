@@ -4,7 +4,7 @@ _Last updated: 2026-11-30, after round 2 and the independent re-audit. This file
 
 ## Done and verified
 * **Architecture** — GitHub Pages (`/blanqueo/`) + free Supabase project `aml-learning-platform` (ref `ijbhellgemmlrseyacgx`, eu-west-1).
-  Migrations **001–018 applied** on the live project (018 = hotfix 2026-12-02) (015–017 on 2026-11-30, role check re-run). No paid services.
+  Migrations **001–020 applied** on the live project (018 hotfix, 019–020 operational QA fixes, 2026-12-02) (015–017 on 2026-11-30, role check re-run). No paid services.
   Migrations 015–017: 015 opaque per-attempt option
   ids (audit I-3), 016 mastery by section (I-7), 017 audited result corrections with admin UI, preserved originals,
   rule-respecting unlocks and replayed mastery (I-5).
@@ -65,8 +65,12 @@ option uniquely longest in 32.2 % (was 49 %). Reports regenerated.
   definition verified; role check PASS; privileges unchanged. Rollback: `supabase/rollback/018_down.sql`.
   Regression: `tools/check_safeupdate.py` + `supabase/tests/test_safeupdate.py`.
 * Data: failed starts rolled back completely — 0 attempts and 0 engine errors in production; the student's state unchanged.
-* PENDING: production verification through the REST API with a signed-in account (QA account or the student's own retry), then
-  the full operational audit (`.claude/agents/operational-qa-agent.md`, `OPERATIONAL_QA_REPORT.md`).
+* DONE 2026-12-02: production verification with QA accounts (both exam-start buttons and all practice starts: HTTP 200);
+  independent operational audit (OPERATIONAL_QA_REPORT.md): 21 findings fixed (migrations 019–020 + frontend, PR #3 merged),
+  production retest verdict OPERATIONAL for Chromium. QA accounts, sessions, allowlist entries and all QA data removed
+  (production: 2 users, 2 allowlist rows, 0 QA records; 993 questions served). QA passwords/session files deleted.
+* OWNER: manual checklist (OPERATIONAL_QA_REPORT.md §6) — real Google login and exam start on iPhone Safari/Chrome, Android,
+  Firefox/Edge/Safari desktop; then disable the Email provider and revoke the temporary Supabase access token.
 
 ## Bug OPQA-B1 (Medium) — «Repasar mis errores» with nothing to review (fix prepared 2026-12-02, NOT deployed)
 * Symptom: a student who never failed a question pressed «Empezar repaso de errores» and got "No ha sido posible generar un

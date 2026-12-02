@@ -1,8 +1,9 @@
-import { h, append, clear, icon, clock, toast, confirmDialog, promptDialog, uuid, CHAPTER_LABEL, TYPE_LABEL, KIND_LABEL, DIFF_LABEL, MODE_LABEL, artLabel } from '../ui.js';
+import { h, append, clear, icon, clock, toast, confirmDialog, promptDialog, uuid, CHAPTER_LABEL, TYPE_LABEL, KIND_LABEL, DIFF_LABEL, MODE_LABEL, artLabel, pdfPageLinks } from '../ui.js';
 import { api, ApiError } from '../api.js';
 import { navigate, onCleanup } from '../app.js';
 import { answerInput, annotatedOptions, describeEl, describeMarked } from '../questions.js';
 import { createViewer } from '../pdfviewer.js';
+import { finalRule } from './chapters.js';
 
 export async function render(el, { params }) {
   const id = params[0];
@@ -18,6 +19,8 @@ export async function render(el, { params }) {
   }
 
   const isExam = st.mode === 'exam';
+  // the FINAL's pass rule is stated on its ready screen, from the configured threshold (OPQA F-2)
+  const finalCh = isExam && st.chapter_id === 'FINAL' ? (await api.dashboard().catch(() => null))?.chapters || [] : null;
   let timerHandle = null, draftTimer = null, viewer = null, pdfOpen = false, busy = false, pendingFeedback = null;
   const wrap = h('div', { class: 'exam-wrap' });
   const left = h('div', { class: 'exam' });
@@ -111,6 +114,8 @@ export async function render(el, { params }) {
               try { st = await api.reveal(id); draw(); } catch (err) { toast(err.message); e.target.disabled = false; refresh(); }
             } }, icon('play'), st.current_index === 0 && st.answered + st.timed_out === 0 ? 'Empezar' : 'Mostrar pregunta'))),
       toolButtons([pauseBtn]),
+      finalCh ? h('p', { class: 'small final-rule', style: { marginTop: '10px' } },
+        finalRule(finalCh, { exam_questions: st.total })) : null,
       isExam ? h('p', { class: 'xs muted', style: { marginTop: '10px' } },
         'No verás si aciertas hasta terminar el examen. Una vez confirmada, una respuesta no se puede cambiar.') : null));
     left.querySelector('#reveal-btn')?.focus();
@@ -206,7 +211,7 @@ export async function render(el, { params }) {
         h('p', null, fb.explanation),
         fb.source_excerpt ? h('p', { class: 'excerpt' }, `«${fb.source_excerpt}»`) : null,
         h('p', { class: 'small' }, `${artLabel(fb.article)}${fb.subsection ? ' · apartado ' + fb.subsection : ''} · `,
-          h('a', { href: `#/pdf/${fb.pdf_pages[0]}` }, `Ver en el PDF (pág. ${fb.pdf_pages.join(', ')})`))),
+          pdfPageLinks(fb.pdf_pages))),
       h('div', { class: 'row', style: { marginTop: '14px' } }, next,
         h('button', { class: 'btn ghost sm', onclick: async () => {
             const reason = await promptDialog({ title: 'Informar de un problema', body: 'Explica qué te parece incorrecto o ambiguo. Se revisará; la respuesta no cambia automáticamente.', placeholder: 'Describe el problema…' });

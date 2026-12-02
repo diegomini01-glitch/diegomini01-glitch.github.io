@@ -113,6 +113,26 @@ export function artLabel(a) {
   if (a === 'DDER') return 'Disposición derogatoria';
   return 'Artículo ' + a;
 }
+// configured overall pass threshold of a module (aml.chapters.pass_total_pct, sent by aml_dashboard); the defaults mirror
+// 002_reference_data.sql and are only used when the configuration is not at hand
+export const DEFAULT_PASS_PCT = { FINAL: 85 };
+export function passTotalPct(chapters, id) {
+  const c = (chapters || []).find((x) => x.id === id);
+  const v = Number(c?.pass_total_pct);
+  return Number.isFinite(v) && v > 0 ? v : (DEFAULT_PASS_PCT[id] ?? 80);
+}
+
+// «Ver en el PDF: pág. 8 · 30 · 39» — one link per cited page, so the page of the cited article is always one click away (OPQA F-1)
+export function pdfPageLinks(pages) {
+  const list = [...new Set((pages || []).map(Number).filter((n) => Number.isInteger(n) && n > 0))];
+  if (!list.length) return null;
+  const out = ['Ver en el PDF: pág. '];
+  list.forEach((p, i) => {
+    if (i) out.push(' · ');
+    out.push(h('a', { href: `#/pdf/${p}`, class: 'pdf-page-link', 'aria-label': `Abrir el PDF en la página ${p}` }, String(p)));
+  });
+  return h('span', { class: 'pdf-links' }, out);
+}
 export function scoreTone(p, threshold = 80) {
   if (p === null || p === undefined) return '';
   return Number(p) >= threshold ? 'ok' : Number(p) >= 60 ? 'warn' : 'bad';

@@ -1,4 +1,4 @@
-import { h, append, clear, icon, pct, dur, date, bar, scoreTone, toast, promptDialog, CHAPTER_LABEL, TYPE_LABEL, KIND_LABEL, DIFF_LABEL, MODE_LABEL, artLabel } from '../ui.js';
+import { h, append, clear, icon, pct, dur, date, bar, scoreTone, toast, promptDialog, CHAPTER_LABEL, TYPE_LABEL, KIND_LABEL, DIFF_LABEL, MODE_LABEL, artLabel, pdfPageLinks, passTotalPct } from '../ui.js';
 import { api } from '../api.js';
 import { lineChart, meters } from '../charts.js';
 import { annotatedOptions, describeEl, describeMarked } from '../questions.js';
@@ -8,7 +8,7 @@ export async function render(el, { params }) {
   const id = params[0];
   const r = await api.result(id);
   const res = r.result, a = r.attempt, isExam = a.mode === 'exam';
-  const threshold = a.chapter_id === 'FINAL' ? 85 : 80;
+  const threshold = passTotalPct(null, a.chapter_id);   // 85 FINAL, 80 chapters (002 reference data)
   const tone = isExam ? (res.passed ? 'ok' : 'bad') : scoreTone(res.pct);
   clear(el);
 
@@ -70,6 +70,7 @@ function stat(label, value, tone, sub) {
 
 function passText(res, threshold, ch) {
   if (res.passed) return ch === 'FINAL' ? 'Has superado el simulacro final.' : 'Has superado las dos condiciones. El siguiente módulo queda desbloqueado de forma permanente.';
+  if (ch === 'FINAL') return `Para aprobar el simulacro final necesitas al menos un ${threshold}% de aciertos sobre el total de las ${res.total} preguntas (no hay mínimo por capítulo); has obtenido un ${pct(res.pct)}. Repasa los puntos señalados abajo y vuelve a intentarlo: el nuevo examen tendrá preguntas distintas.`;
   const totalOk = Number(res.pct) >= threshold, chOk = res.current_total === 0 || Number(res.current_pct) >= threshold;
   if (totalOk && !chOk) return `Tu nota global alcanza el ${threshold}%, pero en las preguntas del propio capítulo te has quedado en ${pct(res.current_pct)}. Ambas condiciones son obligatorias.`;
   return `Necesitas al menos un ${threshold}% de aciertos global y en las preguntas del capítulo. Repasa los puntos señalados abajo y vuelve a intentarlo: el nuevo examen tendrá preguntas distintas.`;
@@ -84,7 +85,7 @@ function improvement(hist) {
 function actions(r, isExam) {
   const out = [];
   const a = r.attempt;
-  if (isExam && r.result.passed && r.next_chapter) out.push(h('button', { class: 'btn primary', onclick: () => startExam(r.next_chapter.id) }, 'Continuar al siguiente capítulo', icon('arrowR')));
+  if (isExam && r.result.passed && r.next_chapter) out.push(h('button', { class: 'btn primary', onclick: () => startExam(r.next_chapter.id) }, r.next_chapter.id === 'FINAL' ? 'Ir al Simulacro final' : 'Continuar al siguiente capítulo', icon('arrowR')));
   if (isExam && !r.result.passed) out.push(h('button', { class: 'btn primary', onclick: () => startExam(a.chapter_id) }, icon('refresh'), 'Reintentar examen'));
   if (isExam && a.chapter_id === 'FINAL' && r.result.passed) out.push(h('a', { class: 'btn primary', href: '#/resumen' }, 'Ver resumen de preparación'));
   out.push(h('a', { class: 'btn', href: '#/errores' }, 'Repasar mis errores'));
@@ -183,6 +184,6 @@ function item(q, attemptId) {
       c.source_excerpt ? h('p', { class: 'excerpt' }, `«${c.source_excerpt}»`) : null,
       h('p', { class: 'small', style: { margin: '6px 0 0' } },
         `${artLabel(c.article)}${c.subsection ? ', apartado ' + c.subsection : ''} · ${c.topic_label} · `,
-        h('a', { href: `#/pdf/${c.pdf_pages[0]}` }, `Ver en el PDF (pág. ${c.pdf_pages.join(', ')})`))),
+        pdfPageLinks(c.pdf_pages))),
     h('div', { class: 'row', style: { marginTop: '8px' } }, h('span', { class: 'xs muted' }, `Tiempo: ${dur(q.time_taken_ms)} de ${q.time_limit_s} s`), h('span', { class: 'spacer' }), reportBtn));
 }
