@@ -4,7 +4,12 @@
 > for B-01…B-21. All 21 bugs were retested (20 in production, B-21 locally because it needs «Error confirmado», which disables a real
 > question) and are **fixed**; a production regression pass of the core student and administrator workflows found **no new defect**.
 > Matrix rows carry the first-audit result followed by «→ **retest result**» («R» = re-executed after deployment); rows without an
-> arrow were not re-run and keep their first-audit status. Retest details: section 9. **Final verdict: section 10.**
+> arrow were not re-run and keep their first-audit status. Retest details: section 9. Section 10 was the verdict after deployment.
+
+> **Targeted verification (2026-12-02, 16:31–17:10 UTC)**: Chapters VI–VIII, the complementary provisions (COMP) and the FINAL exam were
+> exercised end to end in production with a new seeded QA account (section 11). All of them work; two new **Low** issues (F-1 PDF link
+> in corrections opens the first listed page, not always the cited article; F-2 the FINAL's 85 % rule is not explained before the
+> start). **Current verdict: section 11.6.**
 
 - Audit date: 2026-12-02, 10:00–10:56 UTC. Auditor: independent Operational QA agent (no application code, migrations, bank or
   production configuration changed).
@@ -34,6 +39,9 @@
 
 After deployment (current status, section 9): **119 PASS** (89 re-executed in production after deployment, 30 first-audit PASS not
 re-run), **0 FAIL**, **8 BLOCKED**, **1 NOT TESTED** (T127, screen readers). T47 (other open exam dialog) was executed for the first time.
+
+After the targeted verification of CH6–COMP and the FINAL (section 11): T59 and T60 move from BLOCKED to **PASS** (now **121 PASS,
+0 FAIL, 6 BLOCKED, 1 NOT TESTED** in tables 3.x), plus 33 new cases TV01–TV33: **31 PASS, 2 FAIL (Low: F-1, F-2)**. Verdict: section 11.6.
 
 In addition, six production sub-cases of administrator actions (allowlist change, real question disable/enable, «Error confirmado»,
 result correction, thresholds, import) are BLOCKED in production (would affect the real student) and were executed locally; they are
@@ -199,8 +207,8 @@ Evidence ids are files in `project/aml/private/opqa/` (`.png` screenshots, `logs
 | T56 | Server rules: locked/bogus chapter | S | CD | P | refused | CH2 locked → `AML_LOCKED`; FINAL → `AML_LOCKED`; CH99 → `AML_BAD_REQUEST` | PASS | rules run |
 | T57 | Server rules: invalid answers | S | CD | P | refused, nothing stored | non-token option id → `AML_BAD_ANSWER`; unrevealed position → `AML_NOT_REVEALED`; finish incomplete → `AML_NOT_COMPLETE`; result before finish → `AML_NOT_FINISHED` | PASS | rules run |
 | T58 | Accommodation applied to new exams | A→S | CD | P | factor × limits on new attempts only | factor 2.00 → new attempt limits doubled (e.g. 40 → 80 s, 120 → 240 s), open attempt unchanged; reset to 1.00 | PASS | DB |
-| T59 | Final exam (60 q, 85 %) | S | — | P | — | requires passing 9 modules; 2 passed by qa-04; seeding progress is forbidden | BLOCKED (time; no seeding allowed) | — |
-| T60 | CH3–COMP exams | S | — | P | — | not attempted (same engine; time) | BLOCKED (time) → **BLOCKED for CH6–COMP (time); R: CH3, CH4, CH5 PASS** | — |
+| T59 | Final exam (60 q, 85 %) | S | CD | P | locked until 9 modules; 60 q, every module covered, 85 % rule | first audit: not reachable. **Targeted run (qa-student-07, seeded CH1–CH5): locked before CH6 and after CH8 (UI + `AML_LOCKED`); unlocked after COMP; 60 q (6–8 per module), 1 timeout, 58/60 = 96,7 % → Aprobado (`58*100 >= 85*60`)** | BLOCKED (time; no seeding allowed) → **PASS (section 11, TV01–TV02, TV16, TV18–TV27; 85 % rule not explained before the start: TV19 FAIL Low)** | final/logs/fin.out, final-result |
+| T60 | CH3–COMP exams | S | CD | P | quotas, dual 80 % rule, unlock, persistence | **Targeted run: CH6 20/20 (14+6), CH7 25/25 (16+9), CH8 30/30 (18+12), COMP 15/15 (9+6); each unlocked the next; CH6 repeat failed on the chapter rule (17/20, 11/14) and the retry passed 19/20** | BLOCKED (time) → **BLOCKED for CH6–COMP (time); R: CH3, CH4, CH5 PASS** → **PASS (section 11, TV03–TV17, TV28–TV31)** | final/logs/ch6.out … comp.out |
 
 ### 3.4 Results and analytics
 
@@ -500,7 +508,7 @@ All on QA accounts and listed in the private ledger (`project/aml/private/opqa/l
 attempt, time-factor changes on qa-student-06 (final ×1,00). No global setting, threshold, allowlist entry or question state was changed
 in production; no `engine_errors` row was created.
 
-## 10. Final verdict (after deployment)
+## 10. Final verdict (after deployment — superseded by section 11.6)
 
 **OPERATIONAL** — for the production deployment as exercised with a Chromium-engine browser (desktop and emulated phone/tablet viewports).
 
@@ -519,3 +527,128 @@ completes checklist items 1–16, behaviour on iPhone Safari (the likely main de
 FINAL exam (T59) and CH6–COMP (T60) are BLOCKED because they are not reachable without several more hours of genuine study answers; the
 same exam engine passed CH1–CH5 in production. If any checklist item fails on Safari or with real Google login, this verdict must be
 revisited.
+
+## 11. Targeted verification: Chapters VI–VIII, COMP and FINAL (2026-12-02, 16:31–17:10 UTC)
+
+### 11.1 Setup (seeded) and method
+
+- **Account**: new isolated QA account `qa-student-07` (allowlisted student, `is_test_user`, time factor 1,00), user id `dfd87347-…`.
+- **Seeded by the orchestrator before the run (not by the QA agent, not a test result)**: `student_progress` rows CH1–CH5 with
+  `passed_at` set (best/last 100 %, 0 attempts) and CH6 unlocked; **no** attempts, results, question history or mastery; nothing for
+  FINAL. `aml._unlocked()` returned CH1–CH6. Consequences of seeding, visible in the UI and **not** defects: CH1–CH5 show «Aprobado»
+  with «Intentos: 0», the history card «Mejor nota por capítulo» shows them as «sin intentos · Sin evaluar», and the first CH6 exam
+  had `first_attempt = true` with 6 previous-chapter questions drawn from the seeded chapters.
+- **Environment**: production frontend `https://www.diegomini.com/blanqueo/` + production Supabase; **real browser engine: Chromium
+  (Playwright) on Linux, desktop viewport 1440×900**; no emulated or physical device in this section. Sign-in via the site's own
+  Supabase client (the public UI is Google-only), as in sections 3–9.
+- **Interaction**: every exam was started and answered with real clicks (start buttons, «Empezar», option/selection/ordering controls,
+  «Confirmar respuesta»), one question at a time with the standard per-question timers. Answers were chosen by reading the law text
+  (`project/aml/source/`) — never from answer keys or the private bank. Score differences therefore reflect genuine answers.
+- **Persistence**: read-only SQL on qa-student-07's own rows (attempts, attempt questions, results, progress, mastery, question
+  history, `generation_meta`, verification JSON) and anonymous aggregate counts for everybody else.
+- Private evidence: `project/aml/private/opqa/final/` (screenshots contain question text; driver logs in `final/logs/`).
+
+### 11.2 Scores and outcomes
+
+| Module | Attempt | Started from | Questions (current + previous) | Correct | Chapter part | Result | Unlocked |
+|---|---|---|---|---:|---|---|---|
+| CH6 | 05ba028f (#1) | «Empezar examen» on #/examenes | 20 (14 + 6) | 20/20 = 100 % | 14/14 | Aprobado | CH7 |
+| CH7 | 2e9348d0 (#1) | «Continuar al siguiente capítulo» on the CH6 result | 25 (16 + 9) | 25/25 = 100 % | 16/16 | Aprobado | CH8 |
+| CH8 | a59b4165 (#1) | «Empezar: Capítulo VIII» on the dashboard | 30 (18 + 12) | 30/30 = 100 % | 18/18 | Aprobado | COMP |
+| COMP | c78e96b5 (#1) | «Empezar examen» on #/examenes | 15 (9 + 6) | 15/15 = 100 % | 9/9 | Aprobado | FINAL |
+| FINAL | 1d33f2f3 (#1) | «Continuar al siguiente capítulo» on the COMP result | 60 (CH1 6, CH2 8, CH3 7, CH4 7, CH5 6, CH6 6, CH7 6, CH8 7, COMP 7) | 58/60 = 96,7 % (1 incorrect, 1 timed out on purpose) | — | **Aprobado** (≥ 85 %) | — |
+| CH6 repeat | 0e836467 (#2) | «Repetir examen» on #/examenes | 20 (14 + 6) | 17/20 = 85 % (3 wrong on purpose) | 11/14 = 78,6 % | **No aprobado** (chapter rule) | unlocks kept |
+| CH6 retry | afdddd52 (#3) | «Reintentar examen» on the failed result | 20 (14 + 6) | 19/20 = 95 % | 14/14 | Aprobado | — |
+
+No exam was failed unintentionally, so no FINAL retake was needed (the FINAL «Repetir examen» button is present; a FINAL retake was not
+started). The retry path was exercised on CH6 instead (TV28–TV30).
+
+### 11.3 Test cases
+
+Environment for all rows: production, Chromium desktop (real engine, Linux). Evidence ids = files in `project/aml/private/opqa/final/`.
+
+| Id | Page / element | Role / state | Expected | Actual | Status | Evidence |
+|---|---|---|---|---|---|---|
+| TV01 | #/examenes and dashboard, «Simulacro final» card, before CH6 | student, 5/9 passed | locked status, Spanish explanation, no start control | «Bloqueado · Toda la Ley · Examen: 60 preguntas · Se desbloquea al aprobar los ocho capítulos y las disposiciones complementarias.»; no button | PASS | pre-examenes, pre-dashboard, logs/pre.out |
+| TV02 | API `aml_start_exam('FINAL')` before CH6 | student | refused, nothing written | HTTP 400 `AML_LOCKED` (hint «Este examen todavía está bloqueado»); 0 attempts in DB | PASS | logs/pre.out, DB |
+| TV03 | CH7 / CH8 / COMP cards and API before CH6 | student | locked + explained; API refused | «Bloqueado … Aprueba el examen de Capítulo VI para desbloquear este examen. El contenido del PDF está siempre disponible.» + «Leer en el PDF» (#/pdf/38, 46, 6); API 400 `AML_LOCKED` ×3 | PASS | logs/pre.out |
+| TV04 | «Empezar examen» CH6 (#/examenes) | student | attempt created, ready screen | `aml_start_exam` 200 → #/examen/05ba028f…; «Pregunta 1 de 20 · Cuando muestres la pregunta empezará su temporizador · 00:40 · Empezar · Consultar PDF · Guardar y continuar más tarde» | PASS | CaptuloVI-ready |
+| TV05 | Exam runner CH6 (20 q) | mid-exam | per-question remaining time shown, submits accepted | each question shows its own countdown (00:25–02:30 by type/difficulty); 20 × `aml_reveal_question` 200 + 20 × `aml_submit_answer` 200, `aml_finish` 200; 0 console errors | PASS | logs/ch6.out, ch6-q*.png |
+| TV06 | Result page CH6 | passed | score, dual rule, corrections with explanation, article reference, PDF link; filters | 100 % «Aprobado · Dominio avanzado»; «Preguntas del capítulo (14/14) 100 % mínimo 80 %», «Repaso de capítulos anteriores (6/6)»; «Has superado las dos condiciones…»; 20/20 items with explanation (≥ 328 chars), source excerpt, «Artículo …» reference and «Ver en el PDF»; filters Incorrectas 0 / Correctas 20 / Sin tiempo 0; PDF link opened #/pdf/36 (page input 36) | PASS | ch6-result, logs/ch6-res.out |
+| TV07 | Dashboard, #/examenes, #/resultados, #/resumen after CH6 | passed CH6 | next module unlocked and all views updated | dashboard «Llevas 6 de 9 módulos aprobados. Siguiente paso: Capítulo VII», «Preguntas respondidas 20»; CH6 «Aprobado · Intentos: 1 · Mejor 100 %», CH7 «Disponible · Empezar examen»; history row «Capítulo VI 100 % Aprobado 20/20»; summary CH6 «Aprobado (2 dic 2026) 100 % 1» | PASS | ch6-resumen, logs/ch6-res.out |
+| TV08 | DB after CH6 | — | attempt passed, 20 attempt questions, 1 result, progress, mastery/history | attempt status passed, 20 rows; result 20/20 cur 14/14 prev 6/6; CH6 passed 16:36:18, CH7 unlocked same instant; mastery 20 rows / history 20 rows (exposures 20); `engine_errors` 0 | PASS | DB |
+| TV09 | «Continuar al siguiente capítulo» (CH6 result) | passed CH6 | starts CH7 | `aml_attempt_result` → `aml_start_exam` 200 → #/examen/2e9348d0… | PASS | logs |
+| TV10 | Page reload mid-question (CH7 Q1, 40 s) | mid-exam | timer continues, same question, no re-reveal | before 00:36 → 00:33 after 3 s → **00:32 after reload**; same stem; no «Empezar» button; RPCs after reload: `aml_whoami`, `aml_get_attempt` (no second reveal) | PASS | ch7-reload, logs/ch7.out |
+| TV11 | CH7 exam incl. matching («Relacionar») and ordering («Ordenar») controls | mid-exam | selectable, confirmable | 3 matching + 1 ordering questions answered through selects / «Subir» buttons; 25/25 submits 200 | PASS | logs/ch7.out |
+| TV12 | Result + unlock + DB after CH7 | passed CH7 | as TV06–TV08 | 100 %, 16/16 + 9/9; 25 items complete; CH8 «Disponible»; attempt/result/progress rows; mastery 43 / history 45 | PASS | ch7-result, DB |
+| TV13 | Dashboard CTA «Empezar: Capítulo VIII» | passed CH7 | starts CH8 | `aml_start_exam` 200 → #/examen/a59b4165… | PASS | logs |
+| TV14 | «Consultar PDF» during a CH8 question | mid-exam | viewer opens, timer keeps running, close returns to the question | timer 01:08 with PDF open (2 canvases), «Cerrar PDF» → question still there; draft saved (`aml_save_draft` 200) | PASS | pdf-during-exam |
+| TV15 | CH8 exam (30 q) + result + DB | — | as TV05–TV08 | 30/30, 18/18 + 12/12; 30 items complete; COMP «Disponible»; progress CH8 passed 16:46:56 | PASS | ch8-result, logs/ch8.out |
+| TV16 | FINAL after CH8, before COMP | student, 8/9 passed | still locked (UI + API) | card «Bloqueado · Se desbloquea al aprobar los ocho capítulos y las disposiciones complementarias.», no button; API 400 `AML_LOCKED` | PASS | post-ch8-examenes |
+| TV17 | COMP exam (15 q) + result + DB | — | as TV05–TV08; FINAL unlocks | 15/15, 9/9 + 6/6 (Preámbulo, DA 1ª–4ª, DT 3ª/7ª, DF 1ª items); progress COMP passed 16:50:05, FINAL unlocked same instant | PASS | comp-result, logs/comp.out |
+| TV18 | FINAL unlocked: dashboard, #/examenes | 9/9 passed | shown as available | dashboard «Llevas 9 de 9 módulos aprobados. Siguiente paso: Simulacro final» + «Empezar: Simulacro final»; card «Disponible · Toda la Ley · Examen: 60 preguntas · Empezar examen» | PASS | final-unlocked-dashboard, final-unlocked-examenes |
+| TV19 | Explanation of the FINAL pass rule before starting | 9/9 passed | the 85 % requirement is stated before the student starts | #/examenes header states only «al menos un 80 % global y un 80 % en las preguntas del capítulo»; the FINAL card and the ready screen say nothing about 85 %; the threshold appears only after finishing (chart legend «umbral de aprobado (85%)») | **FAIL (Low, F-2)** | final-unlocked-examenes, logs |
+| TV20 | «Continuar al siguiente capítulo» on the COMP result | passed COMP | starts the FINAL | `aml_start_exam` 200 → #/examen/1d33f2f3… «Simulacro final · Examen · Pregunta 1 de 60» | PASS | logs |
+| TV21 | FINAL per-question timer and timeout | mid-exam | countdown; at 00:00 the question is closed as unanswered and the exam moves on | Q1 (25 s) left unanswered: «00:00 · Tiempo agotado»; toast «Tiempo agotado: la pregunta cuenta como no respondida.»; Q2 shown; result «Sin tiempo 1»; DB state `timed_out`, history `last_result = timeout` | PASS | fin-q0, logs/fin.out |
+| TV22 | FINAL completion and 85 % rule | — | pass iff correct·100 ≥ 85·60 | 58/60 → 96,7 % «Aprobado · Dominio avanzado»; server verification `"total_rule": "58*100 >= 85*60"`; `grading_config.pass_total_pct = 85` | PASS | final-result, DB |
+| TV23 | FINAL result page | passed FINAL | summary, corrections, feedback, next steps | no chapter split (correct for FINAL); «Has superado el simulacro final.»; actions «Ver resumen de preparación · Repasar mis errores · Practicar conceptos débiles»; 60/60 items with explanation, excerpt, article and PDF link; each item badged with its module («Repaso: Capítulo II» …); timed-out item «No respondiste a tiempo.»; recommendations «Artículo 11 · Capítulo II · 1 fallo · Pág. 16», «Artículo 36 · Capítulo V · Pág. 34» | PASS | final-result, logs/fin-res.out |
+| TV24 | Per-module coverage of the FINAL (result filter «Por capítulo») | passed FINAL | all 9 modules represented, 4–12 each | filter counts CH1 6, CH2 8, CH3 7, CH4 7, CH5 6, CH6 6, CH7 6, CH8 7, COMP 7 = 60; identical in DB; difficulty 2/3/4/5 = 3/18/31/8; 48 practical / 12 theoretical | PASS | DB, cov logs |
+| TV25 | Mastery statistics after the FINAL | — | by chapter, section, article, concept | chapter: dashboard/#/examenes «Dominio: x % (n/N conceptos)», CH2 now «Pendiente de repaso»; section: #/resumen «Dominio por sección» (CH2 Sec. 1.ª 7/63 29 %, 2.ª 1/4 51 %, 3.ª 6/59 28 %); article: result «Dominio por temática» + «Por artículo» filter (52 articles); concept: «Conceptos más débiles» (Art. 11, Art. 36 at 0 %) | PASS | final-resumen, final-result |
+| TV26 | History and printable summary after the FINAL | — | FINAL row and summary | #/resultados «Simulacro final 96,7 % Aprobado 58/60 1 5 min 20 s · Ver corrección»; #/resumen «¡Enhorabuena! Has completado la preparación · Simulacro final superado con un 96,7% (58 de 60)»; dashboard «Has superado el simulacro final…» | PASS | final-resumen |
+| TV27 | DB persistence of the FINAL | — | attempt, 60 questions, result, progress, mastery, no duplicates | attempt passed (60/60 positions), states 59 answered + 1 timed_out; result 58/1/1, verification checks structure/regrade/pass_rule/mastery_updates (`exposures_added 60`)/unlock ok; progress FINAL passed 16:59:34 best 96,667; mastery 132 / history 150 rows; 0 duplicate positions/results; `engine_errors` 0 | PASS | DB |
+| TV28 | «Repetir examen» on a passed module (CH6) | all passed | new attempt with retry composition | attempt #2, `first_attempt=false`, phases failed 0/4 (`shortage_failed`), reinforce 1, new 9, fallback_unseen 4, previous 6 | PASS | DB generation_meta |
+| TV29 | Failed exam, dual pass rule (CH6 #2) | repeat | 85 % global but 78,6 % chapter → not passed, explained in Spanish; unlocks and best kept | «85 % · No aprobado · Necesita repasar», «Preguntas del capítulo (11/14) 78,6 % mínimo 80 %», «Tu nota global alcanza el 80%, pero en las preguntas del propio capítulo te has quedado en 78,6%. Ambas condiciones son obligatorias.»; button «Reintentar examen»; CH6 «Pendiente de repaso · Mejor 100 % · Último 85 % · 3 conceptos pendientes de repaso»; CH7–FINAL still passed | PASS | r6-result, logs/r6-res.out |
+| TV30 | «Reintentar examen» (CH6 #3) | failed | new attempt prioritising failed concepts; pass; first-pass date kept | attempt #3 phases failed 3/4, reinforce 1, new 9, fallback_unseen 1, previous 6 (incl. a CH5 question of the concept failed in the FINAL); 19/20 «Aprobado»; history chart #1 100 % / #2 85 % / #3 95 % «+10 %»; progress best 100, last 95, `passed_at` unchanged 16:36:18 | PASS | r6b-result, DB |
+| TV31 | «Estudiar» PDF links on the CH6, CH7, CH8, COMP cards | — | viewer opens on the module's first page | #/pdf/34 (Capítulo VI / art. 38), #/pdf/38 (Capítulo VII), #/pdf/46 (Capítulo VIII), #/pdf/6 (Preámbulo); page input matches; text layer contains the heading; in-viewer search works | PASS | pdf-34/38/46/6 |
+| TV32 | Real student's data | — | unchanged | aggregates identical before (16:32) and after (17:09): see 11.5 | PASS | DB aggregates |
+| TV33 | «Ver en el PDF (pág. a, b, c)» in corrections when several pages are listed | any result | link opens the page of the cited article | the link always opens the **first** listed page; for cross-referenced questions this is another article: e.g. CH7 item «Artículo 44, apartado 2.o … (pág. 8, 30, 39)» → p. 8 (art. 1); CH8 «Artículo 56, apartado 1.a … (pág. 23, 46, 49)» → p. 23; COMP «Disposición adicional 3, apartado 5 … (pág. 12, 57)» → p. 12; CH6 «Artículo 8, apartado 1 … (pág. 8, 9, 15)» → p. 8. The other listed pages are not links | **FAIL (Low, F-1)** | logs/ch7-res.out, ch8-res.out, comp-res.out |
+
+**Counts (section 11)**: 33 test cases — **31 PASS, 2 FAIL (Low)**, 0 BLOCKED, 0 NOT TESTED. Earlier rows T59 and T60 changed from
+BLOCKED to PASS on this evidence (table 3.3).
+
+### 11.4 Issues found
+
+| Id | Sev. | Issue | Reproduction | Root cause (from code reading; not fixed) |
+|---|---|---|---|---|
+| F-1 | Low | In the detailed correction, «Ver en el PDF (pág. a, b, c)» is a single link to the first page of the list; when a question cites cross-referenced articles, that page is often not the cited article: in the CH7, CH8, COMP and FINAL corrections (130 items), 82 list several pages and, of the 114 items citing an article, about 50 (≈ 40 %) open a page outside the cited article (usually a cross-referenced article; the right page is in the list in all but one borderline case). Pages are listed, so the student can still navigate manually with the page field. | Finish any CH6–COMP or FINAL exam → «Corrección detallada» → find an item whose page list has several pages (e.g. a reference «Artículo 44, apartado 2.o … (pág. 8, 30, 39)») → click the link → viewer opens p. 8, not p. 39. | `blanqueo/js/views/result.js`, `item()`: `h('a', { href: \`#/pdf/${c.pdf_pages[0]}\` }, …)`; the bank's `pdf_pages` order is not "main article first" (e.g. [37, 9, 10] in one item, [8, 30, 39] in another). Fix options: link every page, or order pages with the cited article first. |
+| F-2 | Low | The FINAL's pass threshold (85 %) is not explained before or at the start of the simulacro. #/examenes only states the 80 %/80 % chapter rule; the FINAL card and the ready screen say nothing; the student learns the threshold only from the result chart legend. (R-FIN-1 requires 85 %.) | Pass COMP → open #/examenes and the FINAL card → «Empezar examen» → ready screen: no mention of 85 %. | `blanqueo/js/views/exams.js` header text is chapter-only; `chapters.js` card / `runner.js` ready screen have no FINAL-specific rule text. |
+| F-3 | Info | `AML_LOCKED` message for the FINAL says «Aprueba antes el capítulo anterior», while the FINAL needs all nine modules. Only reachable through the API (the UI shows no start button and explains the rule correctly). | API `aml_start_exam('FINAL')` while locked. | generic server message. |
+| F-4 | Info | #/resultados chart «Notas de examen» mixes the FINAL point with chapter exams under the legend «umbral de aprobado (80%)»; «Mejor nota por capítulo» shows the FINAL as «97%» while every other view shows «96,7%». | After the FINAL, open #/resultados. | history view uses one threshold and integer rounding for that card. |
+| F-5 | Info | The COMP result button reads «Continuar al siguiente capítulo» although the next module is the «Simulacro final» (it correctly starts the FINAL). | Pass COMP → result page. | fixed label in `result.js`. |
+| F-6 | Info | Some correction references read awkwardly: «Artículo 39, apartado párr. 1», «Artículo 23, apartado único», «Preámbulo, apartado II». | CH6/CH8/COMP corrections. | label built as `apartado ${subsection}` from free-text subsection values. |
+| F-7 | Info (code reading only, not executed) | If a student fails the FINAL, the result text would read «Necesitas al menos un 85% de aciertos global y en las preguntas del capítulo…», but the FINAL has no chapter part. Not observed because the FINAL was passed. | — | `passText()` in `result.js` has no FINAL-specific failure wording. |
+
+Observations (no defect): (a) a retry may repeat the exact failed question when its concept has a single servable question — here
+Q-CH6-0009 (concept with 1 servable question, 0 unseen) reappeared in the CH6 retry, which is the documented last resort of
+EXAM_ENGINE §4; (b) «Conceptos dominados 0 de 754» after 190 answers at ≈ 98 % is consistent with MASTERY_MODEL (mastery needs several
+distinct correct questions and time); (c) the seeding artefacts listed in 11.1.
+
+Severity summary for this section: **0 Critical, 0 High, 0 Medium, 2 Low (F-1, F-2), 5 Info**. Nothing was fixed by the QA agent.
+
+### 11.5 Production records and real-student check
+
+Created for `qa-student-07` only (all listed in `project/aml/private/opqa/ledger.md`): 7 exam attempts (CH6 ×3, CH7, CH8, COMP,
+FINAL) with 185 attempt questions, 7 `exam_results`, progress changes CH6–FINAL (11 progress rows in total incl. the 6 seeded/unlocked
+ones), 157 mastery rows and 189 question-history rows; 1 draft save. Rejected calls wrote nothing (5 × `AML_LOCKED`). `engine_errors`
+stayed 0. No other account was used; no global setting, threshold, allowlist entry or question state was changed. As instructed, **no
+cleanup was done** (the orchestrator removes the account).
+
+Real student's data — aggregate counts for all non-QA accounts, before (16:32 UTC) and after (17:09 UTC): attempts 1 (latest
+2026-12-02 10:26:05, 0 created after 16:30), results 0, progress rows 2 (latest change 2026-11-30 21:07), mastery 0, question history 0,
+reports 0, result corrections 0, settings rows 2, inactive questions (bank-wide) 0 — **unchanged**. No real-student row was read.
+
+### 11.6 Updated verdict
+
+**NOT OPERATIONAL (strict criteria) — functionally complete; blocking list = 2 Low items.**
+
+- Core student workflow now verified end to end in production, including what was BLOCKED before: CH6, CH7, CH8 and COMP exams
+  (quotas, timers, reload, PDF consultation, grading, dual 80 % rule, unlock chain, failure + retry), and the FINAL (lock before
+  COMP, unlock after COMP, 60 questions covering all nine modules, timeout handling, 85 % rule, result, coverage, mastery, history,
+  summary, persistence). Administrator workflow: unchanged since section 10 (not re-run here).
+- Open Critical/High/Medium: **none**.
+- The acceptance criteria require every inventoried element to be PASS or explicitly BLOCKED/NOT TESTED; two elements are **FAIL
+  (Low)**: **TV33 / F-1** (correction PDF link opens the first listed page) and **TV19 / F-2** (85 % FINAL rule not explained before
+  the start). Under the same strict reading applied to the interim verdict (section 8), the verdict is NOT OPERATIONAL until both are
+  fixed and independently retested. Neither prevents a student from studying, taking or passing any exam.
+- Scope unchanged from section 10: Chromium only; Safari/WebKit, Firefox, Edge, physical devices and real Google sign-in remain BLOCKED
+  pending the owner's checklist (section 6).
