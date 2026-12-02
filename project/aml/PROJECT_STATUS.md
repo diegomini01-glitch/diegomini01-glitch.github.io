@@ -4,7 +4,7 @@ _Last updated: 2026-11-30, after round 2 and the independent re-audit. This file
 
 ## Done and verified
 * **Architecture** — GitHub Pages (`/blanqueo/`) + free Supabase project `aml-learning-platform` (ref `ijbhellgemmlrseyacgx`, eu-west-1).
-  Migrations **001–017 applied** on the live project (015–017 on 2026-11-30, role check re-run). No paid services.
+  Migrations **001–018 applied** on the live project (018 = hotfix 2026-12-02) (015–017 on 2026-11-30, role check re-run). No paid services.
   Migrations 015–017: 015 opaque per-attempt option
   ids (audit I-3), 016 mastery by section (I-7), 017 audited result corrections with admin UI, preserved originals,
   rule-respecting unlocks and replayed mastery (I-5).
@@ -49,6 +49,24 @@ option uniquely longest in 32.2 % (was 49 %). Reports regenerated.
    The import needs the Supabase access token saved as a network secret for `api.supabase.com` on the environment
    "AML study platform" (already saved; it is injected by the proxy, never stored in files).
 4. Then the remaining steps below, in order.
+
+## INCIDENT 2026-12-01 — exam start failed in production (hotfix deployed 2026-12-02)
+* Symptom: "Ha ocurrido un error. Inténtalo de nuevo." on «Empezar: Capítulo I» / «Empezar examen». API logs: 7 × `POST
+  /rest/v1/rpc/aml_start_exam` → HTTP 400 (2026-12-01 18:38–19:31 UTC, iPhone), Postgres log "UPDATE requires a WHERE clause".
+* Root cause: Supabase loads the `safeupdate` extension in REST API (PostgREST) sessions; `aml._generate` (migration 012) ran six
+  `update _aml_cand set …` statements without WHERE on its temporary table. Affected every user and device, and every exam and
+  practice start (chapter exams, final exam, Repaso inteligente, Repasar mis errores, Práctica libre). Login/dashboard unaffected.
+* Why tests missed it: no test ran a signed-in call through the production REST API. Local Postgres, the dev API, pytest, the
+  stress runs and the Management-API/SQL checks (role checks, audits) all use connections without `safeupdate`; the release
+  check of the deployed site covered only anonymous access, the login page and the Google redirect (Google-only login, no
+  production QA account).
+* Fix: migration `018_safeupdate_generate.sql` (`where true` on those six statements; otherwise byte-identical), independently
+  verified before deployment (parser-based check of all 77 functions, pytest 56 passed), deployed 2026-12-02; production
+  definition verified; role check PASS; privileges unchanged. Rollback: `supabase/rollback/018_down.sql`.
+  Regression: `tools/check_safeupdate.py` + `supabase/tests/test_safeupdate.py`.
+* Data: failed starts rolled back completely — 0 attempts and 0 engine errors in production; the student's state unchanged.
+* PENDING: production verification through the REST API with a signed-in account (QA account or the student's own retry), then
+  the full operational audit (`.claude/agents/operational-qa-agent.md`, `OPERATIONAL_QA_REPORT.md`).
 
 ## Release check (2026-11-30, owner approved publication)
 * Both repositories clean and identical to GitHub; PR #2 mergeable into `main`.
