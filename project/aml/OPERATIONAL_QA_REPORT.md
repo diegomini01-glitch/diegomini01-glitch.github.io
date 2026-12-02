@@ -9,7 +9,7 @@
 > **Targeted verification (2026-12-02, 16:31–17:10 UTC)**: Chapters VI–VIII, the complementary provisions (COMP) and the FINAL exam were
 > exercised end to end in production with a new seeded QA account (section 11). All of them work; two new **Low** issues (F-1 PDF link
 > in corrections opens the first listed page, not always the cited article; F-2 the FINAL's 85 % rule is not explained before the
-> start). **Current verdict: section 11.6.**
+> start). **Retest after PR #4 (17:32–17:46 UTC): F-1…F-5 and F-7 fixed and verified in production; current verdict: section 11.7.6.**
 
 - Audit date: 2026-12-02, 10:00–10:56 UTC. Auditor: independent Operational QA agent (no application code, migrations, bank or
   production configuration changed).
@@ -587,7 +587,7 @@ Environment for all rows: production, Chromium desktop (real engine, Linux). Evi
 | TV16 | FINAL after CH8, before COMP | student, 8/9 passed | still locked (UI + API) | card «Bloqueado · Se desbloquea al aprobar los ocho capítulos y las disposiciones complementarias.», no button; API 400 `AML_LOCKED` | PASS | post-ch8-examenes |
 | TV17 | COMP exam (15 q) + result + DB | — | as TV05–TV08; FINAL unlocks | 15/15, 9/9 + 6/6 (Preámbulo, DA 1ª–4ª, DT 3ª/7ª, DF 1ª items); progress COMP passed 16:50:05, FINAL unlocked same instant | PASS | comp-result, logs/comp.out |
 | TV18 | FINAL unlocked: dashboard, #/examenes | 9/9 passed | shown as available | dashboard «Llevas 9 de 9 módulos aprobados. Siguiente paso: Simulacro final» + «Empezar: Simulacro final»; card «Disponible · Toda la Ley · Examen: 60 preguntas · Empezar examen» | PASS | final-unlocked-dashboard, final-unlocked-examenes |
-| TV19 | Explanation of the FINAL pass rule before starting | 9/9 passed | the 85 % requirement is stated before the student starts | #/examenes header states only «al menos un 80 % global y un 80 % en las preguntas del capítulo»; the FINAL card and the ready screen say nothing about 85 %; the threshold appears only after finishing (chart legend «umbral de aprobado (85%)») | **FAIL (Low, F-2)** | final-unlocked-examenes, logs |
+| TV19 | Explanation of the FINAL pass rule before starting | 9/9 passed | the 85 % requirement is stated before the student starts | #/examenes header states only «al menos un 80 % global y un 80 % en las preguntas del capítulo»; the FINAL card and the ready screen say nothing about 85 %; the threshold appears only after finishing (chart legend «umbral de aprobado (85%)») | **FAIL (Low, F-2)** → **PASS (R, 11.7)** | final-unlocked-examenes, logs |
 | TV20 | «Continuar al siguiente capítulo» on the COMP result | passed COMP | starts the FINAL | `aml_start_exam` 200 → #/examen/1d33f2f3… «Simulacro final · Examen · Pregunta 1 de 60» | PASS | logs |
 | TV21 | FINAL per-question timer and timeout | mid-exam | countdown; at 00:00 the question is closed as unanswered and the exam moves on | Q1 (25 s) left unanswered: «00:00 · Tiempo agotado»; toast «Tiempo agotado: la pregunta cuenta como no respondida.»; Q2 shown; result «Sin tiempo 1»; DB state `timed_out`, history `last_result = timeout` | PASS | fin-q0, logs/fin.out |
 | TV22 | FINAL completion and 85 % rule | — | pass iff correct·100 ≥ 85·60 | 58/60 → 96,7 % «Aprobado · Dominio avanzado»; server verification `"total_rule": "58*100 >= 85*60"`; `grading_config.pass_total_pct = 85` | PASS | final-result, DB |
@@ -601,7 +601,7 @@ Environment for all rows: production, Chromium desktop (real engine, Linux). Evi
 | TV30 | «Reintentar examen» (CH6 #3) | failed | new attempt prioritising failed concepts; pass; first-pass date kept | attempt #3 phases failed 3/4, reinforce 1, new 9, fallback_unseen 1, previous 6 (incl. a CH5 question of the concept failed in the FINAL); 19/20 «Aprobado»; history chart #1 100 % / #2 85 % / #3 95 % «+10 %»; progress best 100, last 95, `passed_at` unchanged 16:36:18 | PASS | r6b-result, DB |
 | TV31 | «Estudiar» PDF links on the CH6, CH7, CH8, COMP cards | — | viewer opens on the module's first page | #/pdf/34 (Capítulo VI / art. 38), #/pdf/38 (Capítulo VII), #/pdf/46 (Capítulo VIII), #/pdf/6 (Preámbulo); page input matches; text layer contains the heading; in-viewer search works | PASS | pdf-34/38/46/6 |
 | TV32 | Real student's data | — | unchanged | aggregates identical before (16:32) and after (17:09): see 11.5 | PASS | DB aggregates |
-| TV33 | «Ver en el PDF (pág. a, b, c)» in corrections when several pages are listed | any result | link opens the page of the cited article | the link always opens the **first** listed page; for cross-referenced questions this is another article: e.g. CH7 item «Artículo 44, apartado 2.o … (pág. 8, 30, 39)» → p. 8 (art. 1); CH8 «Artículo 56, apartado 1.a … (pág. 23, 46, 49)» → p. 23; COMP «Disposición adicional 3, apartado 5 … (pág. 12, 57)» → p. 12; CH6 «Artículo 8, apartado 1 … (pág. 8, 9, 15)» → p. 8. The other listed pages are not links | **FAIL (Low, F-1)** | logs/ch7-res.out, ch8-res.out, comp-res.out |
+| TV33 | «Ver en el PDF (pág. a, b, c)» in corrections when several pages are listed | any result | link opens the page of the cited article | the link always opens the **first** listed page; for cross-referenced questions this is another article: e.g. CH7 item «Artículo 44, apartado 2.o … (pág. 8, 30, 39)» → p. 8 (art. 1); CH8 «Artículo 56, apartado 1.a … (pág. 23, 46, 49)» → p. 23; COMP «Disposición adicional 3, apartado 5 … (pág. 12, 57)» → p. 12; CH6 «Artículo 8, apartado 1 … (pág. 8, 9, 15)» → p. 8. The other listed pages are not links | **FAIL (Low, F-1)** → **PASS (R, 11.7)** | logs/ch7-res.out, ch8-res.out, comp-res.out |
 
 **Counts (section 11)**: 33 test cases — **31 PASS, 2 FAIL (Low)**, 0 BLOCKED, 0 NOT TESTED. Earlier rows T59 and T60 changed from
 BLOCKED to PASS on this evidence (table 3.3).
@@ -637,7 +637,7 @@ Real student's data — aggregate counts for all non-QA accounts, before (16:32 
 2026-12-02 10:26:05, 0 created after 16:30), results 0, progress rows 2 (latest change 2026-11-30 21:07), mastery 0, question history 0,
 reports 0, result corrections 0, settings rows 2, inactive questions (bank-wide) 0 — **unchanged**. No real-student row was read.
 
-### 11.6 Updated verdict
+### 11.6 Updated verdict (superseded by 11.7.6)
 
 **NOT OPERATIONAL (strict criteria) — functionally complete; blocking list = 2 Low items.**
 
@@ -652,3 +652,97 @@ reports 0, result corrections 0, settings rows 2, inactive questions (bank-wide)
   fixed and independently retested. Neither prevents a student from studying, taking or passing any exam.
 - Scope unchanged from section 10: Chromium only; Safari/WebKit, Firefox, Edge, physical devices and real Google sign-in remain BLOCKED
   pending the owner's checklist (section 6).
+
+### 11.7 Retest after deployment (PR #4) — 2026-12-02, 17:32–17:46 UTC
+
+#### 11.7.1 Deployment actually served and method
+
+- PR #4 (merge d303398, frontend only). Production `blanqueo/js/ui.js` served with `last-modified: Wed, 02 Dec 2026 17:32:17 GMT`
+  and contains `pdfPageLinks`; checked again from inside every test page with `fetch('./js/ui.js', {cache: 'no-store'})` → `true`.
+  The deployed `api.js` (`LOCKED_FINAL`), `views/chapters.js` (`finalRule`), `views/exams.js`, `views/runner.js`, `views/result.js`,
+  `views/history.js`, `charts.js` contain the F-2…F-7 changes. Every run used new browser contexts (empty HTTP cache).
+- Account: `qa-student-07` only (same as 11.1). Environment: production frontend + production Supabase.
+  **Real browser engine: Chromium (Playwright) on Linux** at two sizes: **desktop viewport 1440×900** and **emulated iPhone 13**
+  (Playwright device descriptor: 390×844, touch, mobile UA — still Chromium, not Safari/WebKit; no physical device).
+- On the phone size, links and buttons were activated with touch taps (`tap()`) where stated; on desktop with mouse clicks, plus one
+  keyboard activation (focus + Enter) per fix where relevant.
+- F-3 cannot be reached against the real server with this account (its FINAL is unlocked and passed). It was verified on the
+  **deployed frontend with a simulated server refusal**: Playwright intercepted `rpc/aml_start_exam` and answered HTTP 400
+  `{"message":"AML_LOCKED"}` (the same shape the server returned in TV02). Those requests never reached Supabase and wrote nothing.
+  The F-5 button was checked the same way (intercepted) so that it would not open another FINAL attempt.
+- Evidence: `project/aml/private/opqa/final/pr4/` (screenshots `desktop-*`, `iphone-*`; driver logs `logs/ro-desktop.out`,
+  `logs/ro-iphone.out`, `logs/prac-*.out`, `logs/f3start.out`, `logs/f3b.out`, `logs/f5.out`, `logs/f7.out`, `logs/fin2.out`;
+  FINAL #2 question screenshots `final/pr4fin-q*.png`).
+
+#### 11.7.2 Per-fix results
+
+| Id | Fix retested | Steps | Desktop 1440 (Chromium) | Emulated iPhone 13 (Chromium) | Status |
+|---|---|---|---|---|---|
+| R4-01 | **F-1** CH7 item reported in TV33 (Pregunta 19, «Artículo 44, apartado 2.o») | #/resultado/2e9348d0… → «Corrección detallada» | text «Ver en el PDF: pág. 8 · 30 · 39»; three links `#/pdf/8`, `#/pdf/30`, `#/pdf/39`, accessible names «Abrir el PDF en la página 8/30/39»; each click opened the viewer on that page (URL and page field 8 / 30 / 39, text layer rendered, ≈ 4,5 k chars); p. 39 is the page that holds art. 44.2.o (checked against `source/pages/p39.txt`); browser Back returned to the correction each time | same three links, same pages opened, Back ok | **PASS** |
+| R4-02 | F-1 on all CH7 / CH8 / COMP / FINAL / CH6 correction items | count items, links and text/href consistency | CH7 25 items (12 multi-page), CH8 30 (17), COMP 15 (9), FINAL 60 (44), CH6 #2 20 (2): **every item has one link per listed page**, 0 items without a link, 0 in the old «(pág. a, b, c)» format, 0 href/text mismatches | identical counts | **PASS** |
+| R4-03 | F-1 CH8 item | Pregunta 8 «Artículo 18, apartado 1 … pág. 21 · 22» | `#/pdf/21` → page 21 (art. 18 heading on the page), `#/pdf/22` → page 22 | same | **PASS** |
+| R4-04 | F-1 COMP item | Pregunta 1 «Disposición final 1, apartado 4 … pág. 61 · 62» | `#/pdf/61` → 61, `#/pdf/62` → 62 | same | **PASS** |
+| R4-05 | F-1 FINAL item + keyboard/touch | FINAL #1 Pregunta 3 «pág. 9 · 10»; keyboard focus on the first page link + Enter; touch tap on a second page link (FINAL #2) | 9 → 9, 10 → 10; keyboard: focus lands on the link, Enter → `#/pdf/16` | 9 → 9, 10 → 10; keyboard same; **tap** on `#/pdf/10` → page 10 | **PASS** |
+| R4-06 | F-1 practice feedback | #/practica?c=CH7, 3 (desktop) / 2 (iPhone) questions, untimed, «Corrección inmediata» | feedback «Artículo 45 · Ver en el PDF: pág. 39 · 40» (2 links), «Artículo 44 … pág. 39 · 40», «Artículo 47 … pág. 25 · 43»; click on `#/pdf/40` → page 40; Back → same session, next question | feedback «Artículo 46 · pág. 41» (1 link), «Artículo 44 … pág. 39 · 40»; **tap** on `#/pdf/41` → page 41; Back → same session | **PASS** (see N-1) |
+| R4-07 | **F-2** #/examenes header | open #/examenes | «… Para desbloquear el siguiente necesitas al menos un 80 % global y un 80 % en las preguntas del capítulo. **El simulacro final se aprueba con al menos un 85 % de aciertos sobre el total de sus preguntas, sin mínimo por capítulo.**» | same text | **PASS** |
+| R4-08 | F-2 «Simulacro final» card (#/examenes and dashboard itinerary) | read the card | «Aprobado · Toda la Ley · Examen: 60 preguntas · Intentos: 1 · Mejor: 96,7% · Último: 96,7% · **Para aprobar el simulacro necesitas al menos un 85 % de aciertos sobre las 60 preguntas; no hay mínimo por capítulo.** · Repetir examen» | same | **PASS** |
+| R4-09 | F-2 FINAL start screen | real click «Repetir examen» on the FINAL card (17:38:58 UTC) → `aml_start_exam` 200 → #/examen/9abeab3a… | ready screen «Simulacro final · Examen · Pregunta 1 de 60 · Cuando muestres la pregunta empezará su temporizador. · 01:30 · Empezar · Consultar PDF · Guardar y continuar más tarde · **Para aprobar el simulacro necesitas al menos un 85 % de aciertos sobre las 60 preguntas; no hay mínimo por capítulo.** · No verás si aciertas hasta terminar el examen…» (rendered after 3,7 s: `aml_whoami`, `aml_get_attempt`, `aml_dashboard` all 200) | same attempt opened on the phone: identical text after 3,4 s; the card then shows «Continuar examen · Reiniciar» | **PASS** |
+| R4-10 | **F-3** locked-FINAL message | simulated `AML_LOCKED` for `aml_start_exam` (see 11.7.1): FINAL card «Repetir examen» (desktop), deployed `api.startExam('FINAL')` (iPhone), COMP-result «Ir al Simulacro final» (both) | toast «El simulacro final todavía está bloqueado. Aprueba antes los nueve módulos: los ocho capítulos y las disposiciones complementarias.»; for CH7 and COMP (fresh pages) the chapter message is unchanged: «Este examen todavía está bloqueado. Aprueba antes el capítulo anterior.» | same messages (taps) | **PASS** (deployed frontend, simulated server response). With the real server: **NOT APPLICABLE** — qa-student-07's FINAL is unlocked, and locking it would need a production data change. The real server refusal for a locked FINAL was already verified in TV02/TV16 (HTTP 400 `AML_LOCKED`). |
+| R4-11 | **F-4** #/resultados «Notas de examen» | chart, legend, accessible table | stepped dashed threshold (`path.thr`): 80 % for CH6, CH7, CH8, COMP, 85 % for the FINAL point, back to 80 % for the CH6 repeats, and 85 % again for FINAL #2 after R4-13; legend «Línea discontinua: umbral de aprobado de cada examen (80% en los capítulos; 85% en el simulacro final)»; the screen-reader table has a column «Umbral de aprobado» (80 % / 85 % for each row); dots: CH6 #2 and FINAL #2 red, others green | same | **PASS** |
+| R4-12 | F-4 «Mejor nota por capítulo» and dashboard chart | #/resultados; #/ | «Simulacro final · 1 intentos · **96,7%**» (bar tone ok, threshold 85); dashboard «Notas de examen a lo largo del tiempo»: same stepped line and legend; history row «Simulacro final 96,7 % Aprobado 58/60» | same | **PASS** |
+| R4-13 | **F-7** failed FINAL wording (production) | FINAL #2 (9abeab3a) answered with the first option of every question on purpose (deliberate fail; 60 × `aml_reveal_question` 200, 60 × `aml_submit_answer` 200, `aml_finish` 200) | «21,7% · No aprobado · Insuficiente · Correctas 13 · Incorrectas 47 · Sin tiempo 0» and «**Para aprobar el simulacro final necesitas al menos un 85% de aciertos sobre el total de las 60 preguntas (no hay mínimo por capítulo); has obtenido un 21,7%.** Repasa los puntos señalados abajo y vuelve a intentarlo…»; no chapter-part block; result chart line at 85 % with legend «umbral de aprobado (85%)»; action «Reintentar examen» | same text and layout | **PASS** |
+| R4-14 | **F-5** COMP result button | #/resultado/c78e96b5… | primary button reads «**Ir al Simulacro final**» (other actions unchanged); keyboard Enter on it sends `aml_start_exam {"p_chapter":"FINAL"}` (intercepted) | visible, enabled; **tap** sends the same request | **PASS** |
+
+Persistence of R4-13 (read-only SQL, qa-student-07's own rows): attempt 9abeab3a FINAL #2 status `failed`, 60 attempt questions (60
+answered); one `exam_results` row 13/60, `passed = false`, «Insuficiente»; verification `"total_rule": "13*100 >= 85*60"`, regrade and
+`mastery_updates` (`exposures_added 60`) ok; progress FINAL `passed_at` unchanged (16:59:34), best 96,667, last 21,667, attempts 2;
+the FINAL card keeps «Aprobado · Mejor 96,7 % · Último 21,7 %» and #/resumen keeps «Simulacro final superado con un 96,7%»; 0 duplicate
+results; `engine_errors` 0.
+
+#### 11.7.3 Regression of the touched pages (both sizes)
+
+| Page | Desktop 1440 | Emulated iPhone 13 |
+|---|---|---|
+| Result pages CH7, CH8, COMP, FINAL #1, CH6 #2 (failed), FINAL #2 (failed) | summaries, dual-rule texts and actions as in 11.3; filters unaffected; no horizontal overflow (scrollWidth 1440 = clientWidth) | no overflow (390 = 390) |
+| #/resultados, #/ (dashboard), #/examenes, #/resumen | content as in R4-07…R4-12; no overflow | no overflow |
+| FINAL ready screen (runner) | R4-09; no overflow | no overflow |
+| Practice session + feedback + session result | R4-06; session result «66,7 % · Necesita repasar» | session result «0 % · Insuficiente» |
+| Console / network | **0 console errors**, all RPCs HTTP 200 in every real-backend run | same |
+
+The only console errors were the two intended «Failed to load resource: 400» lines produced by the simulated `AML_LOCKED` responses.
+Test artefact, not a defect: in the first F-3 run the CH7 check reused the same page and read the FINAL toast that was still on screen;
+repeated in fresh pages (R4-10), the CH7/COMP messages are the chapter ones.
+
+#### 11.7.4 New observations (Info, no new Critical/High/Medium/Low issue)
+
+| Id | Sev. | Observation | Reproduction |
+|---|---|---|---|
+| N-1 | Info | In a practice session with immediate feedback, opening one of the feedback PDF links and going back shows the **next** question («Pregunta 2 de 3 · Mostrar pregunta»); the feedback of the question just answered is not shown again (it is still in the session's final correction). Pre-existing behaviour (the single link before PR #4 did the same); now more likely because there are several page links. | #/practica → start → answer → click a «Ver en el PDF: pág. …» link → Back. |
+| N-2 | Info | «Mejor nota por capítulo» says «1 intentos» (plural) for modules with one attempt. Pre-existing. | #/resultados after one attempt of a module. |
+| — | Info | F-6 (awkward «apartado párr. 1» labels) was not part of PR #4 and remains open (Info). | as 11.4. |
+
+#### 11.7.5 Production records and real-student check
+
+Created for qa-student-07 only and listed in the private ledger: 2 practice sessions (f7dc9d9d, 3 questions; ea06a109, 2 questions)
+with their results, and FINAL attempt #2 (9abeab3a, 60 questions, failed on purpose) with its result; mastery/history updates.
+Account totals now: 10 attempts, 10 results, 10 progress rows (CH1–CH8, COMP, FINAL — the «11» in 11.5 was a miscount), mastery 204 /
+history 254 rows, 0 reports. Simulated `AML_LOCKED` requests never reached the server. No other account was used; no setting,
+threshold, allowlist entry or question state was changed; no cleanup was done.
+
+Real student's data — aggregate counts for all non-QA accounts, before (17:33 UTC) and after (17:45 UTC): attempts 1 (latest
+2026-12-02 10:26:05), results 0, progress rows 2 (latest change 2026-11-30 21:07), mastery 0, question history 0, reports 0, result
+corrections 0, settings rows 2, inactive questions (bank-wide) 0 — **unchanged** (and identical to 11.5). No real-student row was read.
+
+#### 11.7.6 Verdict for the targeted verification (current)
+
+**OPERATIONAL** — for the production deployment as exercised with a Chromium-engine browser (desktop 1440 and emulated iPhone 13).
+
+- F-1, F-2, F-4, F-5 and F-7 retested in production against the original reproduction steps and **fixed**; F-3 **fixed** on the deployed
+  frontend with a simulated server refusal (a real locked-FINAL refusal is not reachable with this account: NOT APPLICABLE in production,
+  server behaviour already PASS in TV02/TV16). TV19 and TV33 change from FAIL (Low) to **PASS**.
+- Section 11 test cases: 33 — **33 PASS**, 0 FAIL; retest cases R4-01…R4-14: 14 PASS.
+- Core student workflow (CH6–COMP, FINAL pass and FINAL fail, retry) passes in production; the administrator workflow is unchanged since
+  section 10 (not touched by PR #4, not re-run).
+- Open issues: 0 Critical, 0 High, 0 Medium, 0 Low; Info only (F-6, N-1, N-2).
+- Scope unchanged: Safari/WebKit, Firefox, Edge, physical devices and real Google sign-in remain BLOCKED pending the owner's checklist
+  (section 6); the verdict must be revisited if any of those checks fails.
