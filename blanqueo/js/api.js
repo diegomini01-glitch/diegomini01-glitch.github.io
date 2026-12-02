@@ -14,6 +14,8 @@ const MESSAGES = {
   AML_NOT_FINISHED: 'Las correcciones se publican cuando el examen ha terminado.',
   AML_FORBIDDEN: 'No tienes acceso a esta sección.',
   AML_BAD_REQUEST: 'Solicitud no válida.',
+  AML_NO_MISTAKES: 'Todavía no tienes errores que repasar: aún no has fallado ninguna pregunta. Prueba el Repaso inteligente o haz un examen.',
+  AML_NO_QUESTIONS: 'No hay preguntas disponibles con esos criterios. Prueba a ampliar los filtros o elige otros capítulos.',
   AML_INTERNAL: 'Se ha producido un error interno. Inténtalo de nuevo.',
 };
 
@@ -73,6 +75,8 @@ export const api = {
   startExam: (chapter, restart = false) => rpc('aml_start_exam', { p_chapter: chapter, p_restart: restart }, { retries: 0 }),
   startPractice: (mode, filters = {}, n = null, timed = false, feedback = true) =>
     rpc('aml_start_practice', { p_mode: mode, p_filters: filters, p_n: n, p_timed: timed, p_feedback: feedback }, { retries: 0 }),
+  // counts only (questions / largest possible session) for a practice mode and filters (019)
+  practiceAvailability: (mode, filters = {}) => rpc('aml_practice_availability', { p_mode: mode, p_filters: filters }),
   attempt: (id) => rpc('aml_get_attempt', { p_attempt: id }),
   reveal: (id) => rpc('aml_reveal_question', { p_attempt: id }),
   draft: (id, pos, draft) => rpc('aml_save_draft', { p_attempt: id, p_position: pos, p_draft: draft }, { retries: 0 }),

@@ -14,6 +14,17 @@ A question is *servable* (`aml.servable_questions`) only if its current version 
 
 Final exam: all nine modules. Practice modes: chapters whose exam is unlocked, plus the filters chosen.
 
+**Practice pools (`019_practice_availability.sql`, bug OPQA-B1).** «Repasar mis errores» keeps only questions of concepts the
+student has failed at least once (`incorrect + timeouts > 0`). `aml._practice_pool` counts exactly the candidate pool of
+`aml._generate` for practice modes (same predicate; equality is tested) and `aml_practice_availability(mode, filters)`
+exposes the counts (`questions`, `max_session` = distinct families = largest possible session, `concepts`, `chapters`,
+`failed_concepts`) so pages can show the state up front. `aml_start_practice` checks the pool first: an empty pool is a
+normal situation, not an engine failure — it raises `AML_NO_MISTAKES` (mistakes) or `AML_NO_QUESTIONS` (review/practice
+with filters that match nothing), writes nothing (no attempt, no `engine_errors` row, open sessions kept). A pool smaller
+than the requested size gives a shorter session with everything available (validation accepts 1..N in practice modes);
+the start response carries `requested` and `short` so the UI says so. `no_valid_exam` + `engine_errors` remain reserved
+for genuine generation/validation failures.
+
 ## 2. Quotas and rounding
 `n_prev = round(N × (1 − current_share))` (Postgres `round`: half away from zero), `n_current = N − n_prev`.
 Difficulty and theory/practice targets follow the same rule: the first buckets are rounded, the last takes the remainder.

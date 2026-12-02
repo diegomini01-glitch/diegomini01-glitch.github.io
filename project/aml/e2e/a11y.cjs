@@ -24,7 +24,7 @@ const AXE = fs.readFileSync(__dirname + '/.axe.min.js', 'utf8');
       .map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length, target: v.nodes.slice(0, 2).map((x) => x.target.join(' ')) })));
     await page.fill('#email', email); await page.fill('#pass', pw); await page.click('button[type=submit]');
     await page.waitForSelector('.hero');
-    for (const r of ['#/', '#/examenes', '#/temario', '#/repaso', '#/practica', '#/resultados', '#/resumen', '#/pdf/7']) {
+    for (const r of ['#/', '#/examenes', '#/temario', '#/repaso', '#/errores', '#/practica', '#/resultados', '#/resumen', '#/pdf/7']) {
       await page.goto(BASE + r); await page.waitForSelector('h1'); await page.waitForTimeout(1200);
       await page.addScriptTag({ content: AXE });
       report[`${scheme}:${r}`] = await page.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa'] })).violations

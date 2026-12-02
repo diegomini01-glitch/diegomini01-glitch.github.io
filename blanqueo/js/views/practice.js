@@ -34,8 +34,12 @@ export async function render(el, { query }) {
       if (selDiff.size) f.difficulties = [...selDiff].map(Number);
       if (selTypes.size) f.types = [...selTypes];
       start.disabled = true;
-      try { const r = await api.startPractice('practice', f, Number(n.value) || 12, timed.checked, fb.checked); navigate(`#/sesion/${r.id}`); }
-      catch (e) { toast(e.message.includes('generar') ? 'No hay suficientes preguntas con esos filtros. Prueba a ampliarlos.' : e.message); start.disabled = false; }
+      try {
+        const r = await api.startPractice('practice', f, Number(n.value) || 12, timed.checked, fb.checked);
+        // fewer matching questions than requested: the server builds a shorter session with all of them (019)
+        if (r.short) toast(`Con esos filtros solo hay ${r.total} ${r.total === 1 ? 'pregunta disponible' : 'preguntas disponibles'}: la sesión tendrá ${r.total} en lugar de ${r.requested}.`);
+        navigate(`#/sesion/${r.id}`);
+      } catch (e) { toast(e.code === 'no_valid_exam' ? 'No hay suficientes preguntas con esos filtros. Prueba a ampliarlos.' : e.message); start.disabled = false; }
     } }, icon('play'), 'Empezar práctica');
 
   append(clear(el), 

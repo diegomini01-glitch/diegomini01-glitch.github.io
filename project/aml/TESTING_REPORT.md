@@ -126,6 +126,18 @@ Fresh database `aml_r2` built from the final import (development run; the indepe
 * `a11y.cjs` — **0 violation groups** (22 pages; scrollable tables are now keyboard-focusable regions);
 * `greeting.cjs` — **OK** (centring at 1440/1920/2560 px unchanged).
 
+### 2h. Bug OPQA-B1 — empty / small practice pools (2026-12-02, migration 019, local only)
+* Root cause reproduced on a local DB after `rollback/019_down.sql`: a fresh student's `aml_start_practice('mistakes')` →
+  `no_valid_exam` and one `engine_errors` row `generation_failed` (validation error `empty practice set`); with 019 re-applied →
+  `AML_NO_MISTAKES` (hint in Spanish), 0 engine errors, nothing written.
+* `pytest` — **63 passed** ×2 (56 previous + 7 in `test_practice_availability.py`: no mistakes (fresh and after a perfect exam,
+  open sessions kept), one failed concept → shorter mistakes session, Práctica libre empty filters → `AML_NO_QUESTIONS` and
+  restrictive filters → shorter session, Repaso inteligente on a locked chapter / single small topic, pool count equal to
+  the generator's candidate table, RPC security); `tools/check_safeupdate.py` — 0 offenders.
+* Real bank (local copy, 1,012 questions): `journey.cjs` **JOURNEY OK** (now checks the #/errores empty state on a fresh account
+  and, after a failed exam, that the mistakes session starts); `a11y.cjs` **0 violation groups** over 24 pages (adds
+  `#/errores`, light/dark); `overflow.cjs` **OK**; `greeting.cjs` **OK**.
+
 ## 3. Browser end-to-end — `e2e/journey.cjs` (Playwright, Chromium)
 **JOURNEY OK, 0 console errors.** Login → locked chapters explained → full Chapter I exam through the UI with a pause
 between questions and resume from "Continuar donde lo dejaste" (pause button absent while a question is active) →

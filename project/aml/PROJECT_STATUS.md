@@ -68,6 +68,15 @@ option uniquely longest in 32.2 % (was 49 %). Reports regenerated.
 * PENDING: production verification through the REST API with a signed-in account (QA account or the student's own retry), then
   the full operational audit (`.claude/agents/operational-qa-agent.md`, `OPERATIONAL_QA_REPORT.md`).
 
+## Bug OPQA-B1 (Medium) — «Repasar mis errores» with nothing to review (fix prepared 2026-12-02, NOT deployed)
+* Symptom: a student who never failed a question pressed «Empezar repaso de errores» and got "No ha sido posible generar un
+  examen válido…" plus an `engine_errors` row (`generation_failed`, `empty practice set`).
+* Fix: migration `019_practice_availability.sql` (new `aml._practice_pool`, new RPC `aml_practice_availability`,
+  `aml_start_practice` raises `AML_NO_MISTAKES` / `AML_NO_QUESTIONS` for empty pools and flags shorter sessions) +
+  frontend (`#/errores` empty state with links to Repaso inteligente and Exámenes, error messages, shorter-session notice).
+  Rollback: `supabase/rollback/019_down.sql`. Tests: TESTING_REPORT.md §2h. Pending: owner approval, apply 019 to production,
+  publish the frontend (the frontend tolerates a database without 019).
+
 ## Release check (2026-11-30, owner approved publication)
 * Both repositories clean and identical to GitHub; PR #2 mergeable into `main`.
 * Public repo (all tracked files + full branch history): no answer-key data, none of the 1,012 question texts, no secrets (only the
