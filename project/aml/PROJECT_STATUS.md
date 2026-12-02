@@ -69,6 +69,9 @@ option uniquely longest in 32.2 % (was 49 %). Reports regenerated.
   independent operational audit (OPERATIONAL_QA_REPORT.md): 21 findings fixed (migrations 019–020 + frontend, PR #3 merged),
   production retest verdict OPERATIONAL for Chromium. QA accounts, sessions, allowlist entries and all QA data removed
   (production: 2 users, 2 allowlist rows, 0 QA records; 993 questions served). QA passwords/session files deleted.
+* DONE 2026-12-02: targeted production verification of Chapters VI–VIII, COMP and the FINAL (QA account with CH1–CH5 seeded as
+  passed): all modules and the FINAL passed (96,7 %), locks/timers/grading/persistence verified; findings F-1..F-5, F-7 fixed
+  (PR #4, frontend only) and retested in production — verdict OPERATIONAL (Chromium). QA account and all its records removed.
 * OWNER: manual checklist (OPERATIONAL_QA_REPORT.md §6) — real Google login and exam start on iPhone Safari/Chrome, Android,
   Firefox/Edge/Safari desktop; then disable the Email provider and revoke the temporary Supabase access token.
 
