@@ -1,5 +1,5 @@
 import { h, clear, icon, loading, toast } from './ui.js';
-import { sb, configured, api, ApiError } from './api.js';
+import { sb, configured, api, ApiError, NETWORK_MESSAGE, isNetworkFailure } from './api.js';
 
 const NAV = [
   { href: '#/', label: 'Inicio', icon: 'home', tab: true },
@@ -27,7 +27,8 @@ const ROUTES = [
   [/^#\/admin$/, () => import('./views/admin.js')],
 ];
 
-export const state = { session: null, user: null, isAdmin: false, allowed: true, cleanup: null };
+export const state = { session: null, user: null, isAdmin: false, allowed: true, cleanup: null, notice: null, booted: false, routes: 0 };
+const EXPIRED = 'Tu sesión ha caducado. Vuelve a iniciar sesión.';
 const root = document.getElementById('app');
 
 export function navigate(hash) { if (location.hash === hash) route(); else location.hash = hash; }
@@ -38,14 +39,42 @@ function shell(content) {
   const active = (href) => (href === '#/' ? current === '#/' || current === '' : current.startsWith(href)) ? 'page' : null;
   const navLinks = () => NAV.map((n) => h('a', { href: n.href, 'aria-current': active(n.href) }, icon(n.icon), n.label));
   const logout = async () => { await sb().auth.signOut(); location.hash = '#/'; location.reload(); };
+  // mobile menu: modal sheet; Escape / backdrop close it and return focus to the toggle; links close it (OPQA B-14)
+  const menuBtn = h('button', { class: 'btn sm ghost', 'aria-label': 'Abrir menú', 'aria-expanded': 'false', 'aria-controls': 'menu-sheet',
+    'aria-haspopup': 'dialog', onclick: () => openMenu() }, icon('menu'));
   const openMenu = () => {
-    const sheet = h('div', { class: 'menu-sheet', onclick: (e) => { if (e.target === sheet) sheet.remove(); } },
-      h('nav', { class: 'panel nav', 'aria-label': 'Menú' },
-        brandRow(),
-        navLinks(), state.isAdmin ? h('a', { href: '#/admin' }, icon('settings'), 'Administración') : null,
-        h('button', { class: 'btn ghost', style: { justifyContent: 'flex-start', marginTop: '12px' }, onclick: logout }, icon('logout'), 'Cerrar sesión')));
-    sheet.addEventListener('click', (e) => { if (e.target.closest('a')) sheet.remove(); });
+    document.getElementById('menu-sheet')?.remove();
+    const panel = h('nav', { class: 'panel nav', 'aria-label': 'Menú' },
+      brandRow(),
+      navLinks(), state.isAdmin ? h('a', { href: '#/admin' }, icon('settings'), 'Administración') : null,
+      h('button', { class: 'btn ghost', style: { justifyContent: 'flex-start', marginTop: '12px' }, onclick: logout }, icon('logout'), 'Cerrar sesión'));
+    const sheet = h('div', { class: 'menu-sheet', id: 'menu-sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Menú' }, panel);
+    const focusables = () => [...panel.querySelectorAll('a[href], button:not([disabled])')];
+    const close = (restore) => {
+      if (!sheet.isConnected) return;
+      sheet.remove(); document.removeEventListener('keydown', onKey, true);
+      menuBtn.setAttribute('aria-expanded', 'false');
+      if (restore && menuBtn.isConnected) menuBtn.focus();
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); close(true); return; }
+      if (e.key === 'Tab') {                       // keep keyboard focus inside the open menu
+        const f = focusables(); if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        else if (!sheet.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      }
+    };
+    sheet.addEventListener('click', (e) => {
+      if (e.target === sheet) close(true);
+      else if (e.target.closest('a')) close(false);   // navigation: the new page moves focus to its main content
+    });
+    document.addEventListener('keydown', onKey, true);
     document.body.append(sheet);
+    menuBtn.setAttribute('aria-expanded', 'true');
+    (panel.querySelector('a[aria-current="page"]') || focusables()[0])?.focus();
+    onCleanup(() => close(false));
   };
   return h('div', { class: 'shell' },
     h('aside', { class: 'side' },
@@ -55,7 +84,7 @@ function shell(content) {
       h('div', { class: 'foot' }, legalLinks(), h('span', null, state.user?.email || ''),
         h('button', { class: 'btn sm', onclick: logout }, icon('logout'), 'Cerrar sesión'))),
     h('header', { class: 'topbar' }, h('div', { class: 'row', style: { gap: '10px' } }, h('span', { class: 'mark', 'aria-hidden': 'true', style: { width: '32px', height: '32px', fontSize: '1rem' } }, 'C'), h('b', { style: { fontFamily: 'var(--display)', fontSize: '1.08rem' } }, 'Celia sin Límites')),
-      h('button', { class: 'btn sm ghost', 'aria-label': 'Abrir menú', onclick: openMenu }, icon('menu'))),
+      menuBtn),
     h('main', { class: 'main', id: 'main', tabindex: '-1' }, content),
     h('nav', { class: 'tabbar', 'aria-label': 'Accesos rápidos' },
       NAV.filter((n) => n.tab).map((n) => h('a', { href: n.href, 'aria-current': active(n.href) }, icon(n.icon), n.short || n.label))));
@@ -63,6 +92,8 @@ function shell(content) {
 
 export async function route() {
   state.cleanup?.(); state.cleanup = null;
+  state.routes++;   // render counter (diagnostics and the single-render browser check, OPQA B-16)
+  document.documentElement.dataset.routes = String(state.routes);
   const full = location.hash || '#/';
   if (/^#(access_token|error|type)=/.test(full)) return;   // auth redirect fragments are handled by the client
   if (!state.session) return renderLogin();
@@ -73,20 +104,41 @@ export async function route() {
   const holder = h('div', null, loading());
   clear(root).append(shell(holder));
   document.getElementById('main')?.focus({ preventScroll: true });
-  if (!match) { clear(holder).append(h('p', null, 'Página no encontrada.')); return; }
+  if (!match) { clear(holder).append(notFoundBox('Página no encontrada.')); return; }
   const params = hash.match(match[0]).slice(1);
   try {
     const mod = await match[1]();
     await mod.render(holder, { params, hash, query, state });
     announcePage(holder, hash);
   } catch (e) {
-    if (e instanceof ApiError && e.code === 'AML_AUTH') { await sb().auth.signOut(); state.session = null; return renderLogin(); }
+    if (e instanceof ApiError && e.code === 'AML_AUTH') return sessionExpired();
     if (e instanceof ApiError && e.code === 'AML_NOT_ALLOWED') { state.allowed = false; return renderNoAccess(); }
+    // a missing attempt/result cannot be fixed by retrying: offer a way back instead (OPQA B-19)
+    if (e instanceof ApiError && e.code === 'AML_NOT_FOUND') { clear(holder).append(notFoundBox(e.message)); return; }
     console.error(e);
-    clear(holder).append(h('div', { class: 'callout bad', role: 'alert' }, h('p', null, e.message || 'Error al cargar la página.'),
+    // never show raw technical (English) errors: failed view downloads (offline) and other unexpected errors (OPQA B-07)
+    const msg = e instanceof ApiError ? e.message
+      : isNetworkFailure(e) || /dynamically imported module|importing a module script|module script failed/i.test(e?.message || '')
+        ? 'Sin conexión con el servidor: no se ha podido cargar esta página. Comprueba tu conexión y pulsa «Reintentar».'
+        : 'No se ha podido cargar la página. Inténtalo de nuevo.';
+    clear(holder).append(h('div', { class: 'callout bad', role: 'alert' }, h('p', null, msg),
       h('button', { class: 'btn sm', onclick: () => route() }, icon('refresh'), 'Reintentar')));
   }
   window.scrollTo(0, 0);
+}
+
+function notFoundBox(text) {
+  return h('div', { class: 'callout warn', role: 'alert' }, h('p', null, text),
+    h('div', { class: 'row' }, h('a', { class: 'btn sm primary', href: '#/' }, icon('home'), 'Ir a Inicio'),
+      h('a', { class: 'btn sm', href: '#/resultados' }, icon('chart'), 'Mis resultados')));
+}
+
+// The stored session is no longer valid (expired or revoked token): back to the login page with an explanation (OPQA B-15)
+async function sessionExpired() {
+  state.notice = EXPIRED;
+  state.session = null; state.user = null; state.isAdmin = false; state.allowed = true;
+  try { await sb().auth.signOut({ scope: 'local' }); } catch { /* the local session is dropped anyway */ }
+  renderLogin();
 }
 
 // Announce the new page once it has rendered (replaces an app-wide aria-live region that re-read whole pages; audit L-3)
@@ -106,7 +158,7 @@ const PASSWORD_LOGIN = ['localhost', '127.0.0.1'].includes(location.hostname);
 
 function renderLogin(mode = 'login') {
   if (!PASSWORD_LOGIN && mode !== 'login') mode = 'login';
-  const msg = h('p', { class: 'small', role: 'alert', style: { minHeight: '1.4em', color: 'var(--bad)' } });
+  const msg = h('p', { class: 'small', role: 'alert', style: { minHeight: '1.4em', color: 'var(--bad)' } }, mode === 'login' ? state.notice : null);
   const email = h('input', { type: 'email', autocomplete: 'username', required: true, id: 'email' });
   const pass = h('input', { type: 'password', autocomplete: mode === 'reset' ? 'new-password' : 'current-password', required: true, id: 'pass', minlength: 8 });
   const submit = h('button', { class: 'btn primary block', type: 'submit' }, mode === 'reset' ? 'Guardar nueva contraseña' : mode === 'forgot' ? 'Enviar enlace' : 'Entrar');
@@ -123,7 +175,7 @@ function renderLogin(mode = 'login') {
         } else if (mode === 'reset') {
           const { error } = await sb().auth.updateUser({ password: pass.value });
           if (error) throw error;
-          toast('Contraseña actualizada'); location.hash = '#/'; return boot();
+          toast('Contraseña actualizada'); await loadRole(); return navigate('#/');
         }
       } catch (err) {
         msg.style.color = 'var(--bad)';
@@ -212,21 +264,35 @@ async function boot() {
   if (!configured()) return renderNotConfigured();
   let client;
   try { client = sb(); } catch (e) { clear(root).append(h('p', { class: 'noscript' }, e.message)); return; }
+  // A stored session at start-up means the user was signed in; if it cannot be restored, the session has expired.
+  let hadStored = false;
+  try { hadStored = Boolean(localStorage.getItem('aml-auth')); } catch { /* storage unavailable */ }
+  // The client restores the stored session (or completes the OAuth redirect) during initialisation and reports it as
+  // SIGNED_IN; boot() renders the first page itself, so the listener only renders for changes AFTER boot — otherwise
+  // every page load rendered twice (OPQA B-16).
   client.auth.onAuthStateChange((event, session) => {
     const had = Boolean(state.session);
     state.session = session; state.user = session?.user || null;
     if (event === 'PASSWORD_RECOVERY') return renderLogin('reset');
-    if (event === 'SIGNED_IN' && !had) { loadRole().then(route); }
+    if (!state.booted) return;
+    if (event === 'SIGNED_IN' && !had) { state.notice = null; loadRole().then(route); }
     if (event === 'SIGNED_OUT') { state.allowed = true; state.isAdmin = false; renderLogin(); }
   });
-  const { data } = await client.auth.getSession();
+  const { data, error } = await client.auth.getSession();
   state.session = data.session; state.user = data.session?.user || null;
+  if (!state.session && (error || hadStored)) state.notice = navigator.onLine === false ? NETWORK_MESSAGE : EXPIRED;
   if (state.session) await loadRole();
+  state.booted = true;
+  if (state.authFailed) return sessionExpired();
   route();
 }
 async function loadRole() {
+  state.authFailed = false;
   try { const w = await api.whoami(); state.allowed = Boolean(w?.allowed); state.isAdmin = state.allowed && w.role === 'admin'; }
-  catch { state.allowed = true; state.isAdmin = false; }   // network errors surface on the next call
+  catch (e) {
+    state.allowed = true; state.isAdmin = false;   // network errors surface on the next call
+    if (e instanceof ApiError && e.code === 'AML_AUTH') state.authFailed = true;
+  }
 }
 
 window.addEventListener('hashchange', () => { if (state.session) route(); });

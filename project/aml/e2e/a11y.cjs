@@ -54,6 +54,16 @@ const AXE = fs.readFileSync(__dirname + '/.axe.min.js', 'utf8');
     else { await ap.fill('#corr-q', 'Q-CH1-0001'); await ap.click('button:has-text("Buscar intentos")'); await ap.waitForSelector('text=Intentos con Q-CH1-0001'); }
     await ap.addScriptTag({ content: AXE });
     report[`${scheme}:#/admin`] = await audit(ap);
+    // phone: open mobile menu (modal sheet, OPQA B-14)
+    const mp = await (await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme: scheme, bypassCSP: true })).newPage();
+    await mp.goto(BASE);
+    await mp.evaluate((c) => localStorage.setItem('aml-dev-config', c), CFG);
+    await mp.reload();
+    await mp.fill('#email', email); await mp.fill('#pass', pw); await mp.click('button[type=submit]');
+    await mp.waitForSelector('.hero');
+    await mp.click('header.topbar button[aria-label="Abrir menú"]'); await mp.waitForSelector('#menu-sheet');
+    await mp.addScriptTag({ content: AXE });
+    report[`${scheme}:mobile-menu`] = await audit(mp);
   }
   const total = Object.values(report).reduce((a, v) => a + v.length, 0);
   for (const [k, v] of Object.entries(report)) if (v.length) console.log(k, JSON.stringify(v));

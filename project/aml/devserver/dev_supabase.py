@@ -125,6 +125,10 @@ class H(BaseHTTPRequestHandler):
             fn = m.group(1)
             if not FN_RE.match(fn): return self.reply(404, {"code": "PGRST202", "message": "function not found"})
             uid = self.uid()
+            # like PostgREST: a bearer token that is neither the anon key nor a valid session token is rejected with 401
+            bearer = self.headers.get("Authorization", "").split(" ", 1)[-1]
+            if not uid and bearer and bearer != self.headers.get("apikey", ""):
+                return self.reply(401, {"code": "PGRST301", "message": "JWSError JWSInvalidSignature", "details": None, "hint": None})
             if ARGS.latency: time.sleep(ARGS.latency / 1000)
             b = self.body()
             names, vals = [], []

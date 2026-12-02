@@ -138,6 +138,19 @@ Fresh database `aml_r2` built from the final import (development run; the indepe
   and, after a failed exam, that the mistakes session starts); `a11y.cjs` **0 violation groups** over 24 pages (adds
   `#/errores`, light/dark); `overflow.cjs` **OK**; `greeting.cjs` **OK**.
 
+### 2i. Operational audit fixes B-02…B-21 (2026-12-02, migration 020 + frontend, local only)
+* `pytest` — **70 passed** ×3 (63 previous + 7 in `test_admin_validation.py`: thresholds 200/80, 0/0, null → `AML_BAD_THRESHOLD`
+  with nothing changed; time factor 5, 0.5, 3.01, null → `AML_BAD_TIME_FACTOR`, 2.999 → 3.00; a question with a confirmed error
+  cannot be reactivated (`AML_CONFIRMED_ERROR`) until a corrected version is imported, then it can and the new version is
+  served; plain disable/reactivate unchanged; practice on locked chapters / impossible filters → `AML_NO_QUESTIONS`, 0 engine
+  errors (B-03, 019); SECURITY DEFINER, search_path and `authenticated`-only grants; `020_down.sql` restores 008 and 020
+  re-applies); `tools/check_safeupdate.py` — 77 functions, 0 offenders.
+* Real bank (local copy, fresh DB): `journey.cjs` **JOURNEY OK** (adds PDF toggle label, overlay timer on the phone, all admin
+  sections, no raw JSON in coverage); `a11y.cjs` **0 violation groups** over 26 pages (adds the open mobile menu, light/dark);
+  `overflow.cjs` **OK**; `greeting.cjs` **OK**; new `opqa.cjs` **OPQA CHECKS OK** (B-02, B-04, B-05, B-06, B-07, B-08, B-09, B-10,
+  B-13, B-14, B-15, B-16, B-18, B-19, B-20, B-21). The dev API now answers an unknown bearer token with 401 `PGRST301` like
+  PostgREST, so the session-expiry path is exercised.
+
 ## 3. Browser end-to-end — `e2e/journey.cjs` (Playwright, Chromium)
 **JOURNEY OK, 0 console errors.** Login → locked chapters explained → full Chapter I exam through the UI with a pause
 between questions and resume from "Continuar donde lo dejaste" (pause button absent while a question is active) →

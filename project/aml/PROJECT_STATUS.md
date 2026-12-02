@@ -77,6 +77,17 @@ option uniquely longest in 32.2 % (was 49 %). Reports regenerated.
   Rollback: `supabase/rollback/019_down.sql`. Tests: TESTING_REPORT.md §2h. Pending: owner approval, apply 019 to production,
   publish the frontend (the frontend tolerates a database without 019).
 
+## Operational audit fixes B-02…B-21 (prepared 2026-12-02, NOT deployed)
+* Frontend: admin page renders every section (B-02), readable coverage (B-20), Spanish validation for thresholds / time factor /
+  import (B-08, B-09, B-10), confirmed-error dialog matches the rule (B-21); PDF toggle label (B-04) and remaining time over the
+  phone PDF overlay (B-05); offline submit and offline view loads show «Sin conexión…» (B-06, B-07); consistent «pendientes de
+  repaso» / «por reforzar» wording and singulars (B-11); single «Aprobado» (B-12); legal pages without inline style (B-13);
+  accessible mobile menu (B-14); «Tu sesión ha caducado…» on the login page (B-15); one route render per load (B-16); no draft
+  after confirming (B-18); not-found offers Inicio / Mis resultados (B-19).
+* Backend: migration `020_admin_validation.sql` (create or replace only; rollback `supabase/rollback/020_down.sql`). B-03 is fixed
+  by 019 (verified by test). The frontend tolerates a database without 019/020 (B-21 enforcement needs 020).
+* Tests: TESTING_REPORT.md §2i. Pending: owner approval, apply 019 + 020 to production, publish the frontend, retest.
+
 ## Release check (2026-11-30, owner approved publication)
 * Both repositories clean and identical to GitHub; PR #2 mergeable into `main`.
 * Public repo (all tracked files + full branch history): no answer-key data, none of the 1,012 question texts, no secrets (only the

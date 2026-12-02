@@ -60,6 +60,12 @@ async function answerCurrent(page) {
     await page.click('#reveal-btn');
     await page.waitForSelector('.stem');
     assert(!(await page.$('button:has-text("Guardar y continuar más tarde")')), 'pause offered during an active question');
+    if (i === 0) {   // side panel toggle label follows the panel (OPQA B-04)
+      await page.click('.pdf-toggle'); await page.waitForSelector('.with-pdf .pdf');
+      assert.strictEqual((await page.textContent('.pdf-toggle')).trim(), 'Cerrar PDF', 'PDF toggle label not updated');
+      await page.click('.pdf-toggle'); await page.waitForFunction(() => !document.querySelector('.with-pdf'));
+      assert.strictEqual((await page.textContent('.pdf-toggle')).trim(), 'Consultar PDF');
+    }
     // option identifiers in the DOM are per-attempt random tokens, never the stored ids (a, b, v, f, l1, r2, i3…)
     const ids = await page.$$eval('.opts input, .match select option, .order li', (els) => els.map((e) => (e.tagName === 'LI' ? e.dataset.id : e.value)).filter(Boolean));
     assert(ids.length > 0, 'no option ids found');
@@ -147,6 +153,7 @@ async function answerCurrent(page) {
   await mp.waitForSelector('#reveal-btn'); await mp.click('#reveal-btn'); await mp.waitForSelector('.stem');
   await mp.screenshot({ path: `${OUT}/21-mobile-question.png` });
   await mp.click('button:has-text("Consultar PDF")'); await mp.waitForSelector('.pdf-overlay .pdf-page canvas', { timeout: 20000 });
+  assert(/\d\d:\d\d/.test(await mp.locator('.pdf-overlay .timer').textContent()), 'remaining time hidden by the PDF overlay (OPQA B-05)');
   await mp.screenshot({ path: `${OUT}/22-mobile-pdf-overlay.png` });
   assert(!(await mp.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)), 'horizontal overflow on mobile exam');
 
@@ -156,6 +163,12 @@ async function answerCurrent(page) {
   await login(a, 'admin@test.local', 'clave-admin-1');
   await a.goto(BASE + '#/admin'); await a.waitForSelector('text=Cobertura del banco');
   await a.waitForSelector('#h-corr');
+  // every section renders, including the last two (OPQA B-02)
+  for (const t of ['Cuentas autorizadas', 'Cobertura del banco', 'Informes de estudiantes', 'Corrección de resultados', 'Desactivar o reactivar una pregunta',
+    'Estudiantes y adaptaciones de tiempo', 'Umbrales de aprobado', 'Preguntas con peor rendimiento', 'Errores técnicos del motor de exámenes']) {
+    assert.strictEqual(await a.locator(`main h2:has-text("${t}")`).count(), 1, `admin section missing: ${t}`);
+  }
+  assert(!/[{}"]/.test(await a.locator('section:has(#h-cov) table').textContent()), 'raw JSON in the coverage table (OPQA B-20)');
   await a.screenshot({ path: `${OUT}/30-admin.png`, fullPage: true });
   if (reported) {
     // confirm the student's report, open the affected attempts, correct with a mandatory reason, check the history

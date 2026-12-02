@@ -17,7 +17,22 @@ const MESSAGES = {
   AML_NO_MISTAKES: 'Todavía no tienes errores que repasar: aún no has fallado ninguna pregunta. Prueba el Repaso inteligente o haz un examen.',
   AML_NO_QUESTIONS: 'No hay preguntas disponibles con esos criterios. Prueba a ampliar los filtros o elige otros capítulos.',
   AML_INTERNAL: 'Se ha producido un error interno. Inténtalo de nuevo.',
+  // administration input validation (020)
+  AML_BAD_TIME_FACTOR: 'El factor de tiempo debe ser un número entre 1,00 y 3,00 (por ejemplo 1,25).',
+  AML_BAD_THRESHOLD: 'Los umbrales deben ser números enteros entre 1 y 100 (por ejemplo 80/80).',
+  AML_CONFIRMED_ERROR: 'Esta pregunta tiene un error confirmado en su versión actual. Importa una versión corregida y revalidada antes de reactivarla.',
+  // a database CHECK constraint rejected a value (databases without 020)
+  CHECK_VIOLATION: 'Algún valor está fuera del rango permitido. Revisa los datos e inténtalo de nuevo.',
 };
+export const NETWORK_MESSAGE = 'Sin conexión con el servidor. Comprueba tu conexión e inténtalo de nuevo.';
+
+// fetch failures (offline, DNS, CORS, aborted connection) come back from supabase-js as an error object with status 0 and a
+// message such as "TypeError: Failed to fetch" / "Load failed" (Safari) / "NetworkError when attempting to fetch" (Firefox)
+export function isNetworkFailure(raw, status) {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return true;
+  if (status === 0) return true;
+  return /failed to fetch|load failed|networkerror|network request failed|fetch ?error|err_internet_disconnected|timeout|aborted/i.test(String(raw?.message || raw || ''));
+}
 
 export class ApiError extends Error {
   constructor(code, message, raw) { super(message); this.code = code; this.raw = raw; }
@@ -42,7 +57,7 @@ export async function rpc(fn, args = {}, { retries = 2 } = {}) {
       res = await sb().rpc(fn, args);
     } catch (e) {
       if (attempt < retries) { await new Promise((r) => setTimeout(r, 600 * (attempt + 1))); continue; }
-      throw new ApiError('NETWORK', 'Sin conexión con el servidor. Comprueba tu conexión e inténtalo de nuevo.', e);
+      throw new ApiError('NETWORK', NETWORK_MESSAGE, e);
     }
     if (!res.error) {
       const d = res.data;
@@ -58,12 +73,15 @@ export async function rpc(fn, args = {}, { retries = 2 } = {}) {
     }
     const raw = res.error;
     const code = (raw.message || '').match(/AML_[A-Z_]+/)?.[0];
+    const network = !code && isNetworkFailure(raw, res.status);
     // transport-level failures are retried; business errors never are
-    const transient = !code && (raw.code === '' || /fetch|network|timeout|503|502/i.test(raw.message || '') || raw.status >= 500);
+    const transient = !code && (network || raw.code === '' || /fetch|network|timeout|503|502/i.test(raw.message || '') || res.status >= 500);
     if (transient && attempt < retries) { await new Promise((r) => setTimeout(r, 600 * (attempt + 1))); continue; }
-    if (code === 'AML_AUTH' || raw.code === 'PGRST301' || /JWT/i.test(raw.message || '')) {
+    if (network) throw new ApiError('NETWORK', NETWORK_MESSAGE, raw);
+    if (code === 'AML_AUTH' || raw.code === 'PGRST301' || res.status === 401 || /JWT/i.test(raw.message || '')) {
       throw new ApiError('AML_AUTH', MESSAGES.AML_AUTH, raw);
     }
+    if (!code && raw.code === '23514') throw new ApiError('CHECK_VIOLATION', MESSAGES.CHECK_VIOLATION, raw);
     throw new ApiError(code || 'UNKNOWN', MESSAGES[code] || 'Ha ocurrido un error. Inténtalo de nuevo.', raw);
   }
 }
