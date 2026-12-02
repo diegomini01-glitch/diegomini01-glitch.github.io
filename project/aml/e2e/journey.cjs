@@ -37,6 +37,18 @@ async function answerCurrent(page) {
   await login(page, email, pw);
   assert(!(await page.textContent('main')).includes('null'), 'stray null on dashboard');
 
+  // «Repasar mis errores» before any failed question: explained empty state, no start button that cannot work (OPQA-B1)
+  await page.goto(BASE + '#/errores'); await page.waitForSelector('h1:has-text("Repasar mis errores")');
+  await page.waitForSelector('h2:has-text("Todavía no tienes errores que repasar"), button:has-text("Empezar repaso de errores")');
+  const freshMistakes = Boolean(await page.$('h2:has-text("Todavía no tienes errores que repasar")'));
+  if (freshMistakes) {
+    assert(!(await page.$('button:has-text("Empezar repaso de errores")')), 'start button offered with nothing to review');
+    assert(await page.$('main a[href="#/repaso"]:has-text("Repaso inteligente")'), 'empty state links to Repaso inteligente');
+    assert(await page.$('main a[href="#/examenes"]:has-text("exámenes")'), 'empty state links to Exámenes');
+    await page.screenshot({ path: `${OUT}/05-mistakes-empty.png`, fullPage: true });
+  }
+  console.log('mistakes page before the exam:', freshMistakes ? 'empty state' : 'start button (account already has mistakes)');
+
   // locked chapter explains why
   await page.click('a[href="#/examenes"]');
   await page.waitForSelector('text=Aprueba el examen de Capítulo I');
@@ -48,6 +60,12 @@ async function answerCurrent(page) {
     await page.click('#reveal-btn');
     await page.waitForSelector('.stem');
     assert(!(await page.$('button:has-text("Guardar y continuar más tarde")')), 'pause offered during an active question');
+    if (i === 0) {   // side panel toggle label follows the panel (OPQA B-04)
+      await page.click('.pdf-toggle'); await page.waitForSelector('.with-pdf .pdf');
+      assert.strictEqual((await page.textContent('.pdf-toggle')).trim(), 'Cerrar PDF', 'PDF toggle label not updated');
+      await page.click('.pdf-toggle'); await page.waitForFunction(() => !document.querySelector('.with-pdf'));
+      assert.strictEqual((await page.textContent('.pdf-toggle')).trim(), 'Consultar PDF');
+    }
     // option identifiers in the DOM are per-attempt random tokens, never the stored ids (a, b, v, f, l1, r2, i3…)
     const ids = await page.$$eval('.opts input, .match select option, .order li', (els) => els.map((e) => (e.tagName === 'LI' ? e.dataset.id : e.value)).filter(Boolean));
     assert(ids.length > 0, 'no option ids found');
@@ -90,6 +108,15 @@ async function answerCurrent(page) {
   await page.waitForSelector('.pdf-page .hl', { timeout: 30000 });
   await page.screenshot({ path: `${OUT}/11-pdf-search.png` });
 
+  // with failed questions «Repasar mis errores» offers a session that really starts
+  if (wrong > 0) {
+    await page.goto(BASE + '#/errores'); await page.waitForSelector('button:has-text("Empezar repaso de errores")');
+    assert(/preguntas? disponibles? sobre \d+ conceptos?/.test(await page.textContent('main')), 'mistakes count shown');
+    await page.click('button:has-text("Empezar repaso de errores")');
+    await page.waitForSelector('#reveal-btn');
+    assert(!(await page.$('.callout.bad')), 'error box on mistakes session');
+  }
+
   // practice with immediate feedback
   await page.goto(BASE + '#/repaso');
   await page.click('button:has-text("Empezar repaso")');
@@ -126,6 +153,7 @@ async function answerCurrent(page) {
   await mp.waitForSelector('#reveal-btn'); await mp.click('#reveal-btn'); await mp.waitForSelector('.stem');
   await mp.screenshot({ path: `${OUT}/21-mobile-question.png` });
   await mp.click('button:has-text("Consultar PDF")'); await mp.waitForSelector('.pdf-overlay .pdf-page canvas', { timeout: 20000 });
+  assert(/\d\d:\d\d/.test(await mp.locator('.pdf-overlay .timer').textContent()), 'remaining time hidden by the PDF overlay (OPQA B-05)');
   await mp.screenshot({ path: `${OUT}/22-mobile-pdf-overlay.png` });
   assert(!(await mp.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)), 'horizontal overflow on mobile exam');
 
@@ -135,6 +163,12 @@ async function answerCurrent(page) {
   await login(a, 'admin@test.local', 'clave-admin-1');
   await a.goto(BASE + '#/admin'); await a.waitForSelector('text=Cobertura del banco');
   await a.waitForSelector('#h-corr');
+  // every section renders, including the last two (OPQA B-02)
+  for (const t of ['Cuentas autorizadas', 'Cobertura del banco', 'Informes de estudiantes', 'Corrección de resultados', 'Desactivar o reactivar una pregunta',
+    'Estudiantes y adaptaciones de tiempo', 'Umbrales de aprobado', 'Preguntas con peor rendimiento', 'Errores técnicos del motor de exámenes']) {
+    assert.strictEqual(await a.locator(`main h2:has-text("${t}")`).count(), 1, `admin section missing: ${t}`);
+  }
+  assert(!/[{}"]/.test(await a.locator('section:has(#h-cov) table').textContent()), 'raw JSON in the coverage table (OPQA B-20)');
   await a.screenshot({ path: `${OUT}/30-admin.png`, fullPage: true });
   if (reported) {
     // confirm the student's report, open the affected attempts, correct with a mandatory reason, check the history

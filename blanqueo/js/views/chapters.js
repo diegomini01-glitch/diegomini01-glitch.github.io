@@ -63,7 +63,7 @@ export function chapterList(chapters, { compact = false, exams = false } = {}) {
           c.best_pct !== null && c.best_pct !== undefined ? h('span', null, `Mejor: ${pct(c.best_pct)}`) : null,
           c.last_pct !== null && c.last_pct !== undefined ? h('span', null, `Último: ${pct(c.last_pct)}`) : null,
           !isFinal && c.concepts_evaluated ? h('span', null, `Dominio: ${pct(c.mastery, 0)} (${c.concepts_evaluated}/${c.concepts_total} conceptos)`) : null,
-          c.due ? h('span', null, `${c.due} conceptos por repasar`) : null),
+          c.due ? h('span', null, `${c.due} ${c.due === 1 ? 'concepto pendiente' : 'conceptos pendientes'} de repaso`) : null),
         lockedWhy ? h('div', { class: 'xs muted', style: { marginTop: '4px' } }, lockedWhy) : null),
       h('div', { class: 'actions' }, actions));
   }));

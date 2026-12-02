@@ -20,6 +20,8 @@ request; open the dashboard and press *Restore* (data is kept). Regular studying
 4. **SQL Editor**: run, in order, the files in `project/aml/supabase/migrations/` (`001_schema.sql` … `017_result_corrections.sql`).
    Existing projects: run only the new ones (015 opaque option ids, 016 section mastery, 017 result corrections); each is
    additive and ends by re-applying the function privileges. Partial rollback: `supabase/rollback/015_017_down.sql`.
+   Later additive migrations, each with its own rollback in `supabase/rollback/`: 018 (safeupdate hotfix), 019 (practice
+   availability), 020 (administration input validation and the confirmed-error reactivation rule, `020_down.sql`).
    Each is idempotent-safe on a fresh project. Do **not** run anything in `supabase/test/`.
 5. **Authentication → Users → Add user**: create the student account and your own admin account (tick *Auto confirm*).
 6. SQL Editor — make your account an administrator:
@@ -88,6 +90,10 @@ run the `legal-qa-agent` on it, merge, rebuild the import, import. New attempts 
 the version they were graded with. To withdraw immediately: Administración → Desactivar.
 
 A confirmed student report (Administración → Informes → *Error confirmado*) disables the question automatically.
+From migration 020 it **cannot be reactivated** («Reactivar» answers «Esta pregunta tiene un error confirmado…») while its
+current version is the version the error was confirmed on: import the corrected, re-validated version first, then press
+«Reactivar» (importing does not reactivate a question by itself). Questions disabled manually without a confirmed error
+can be reactivated at any time.
 If an error affected past results, use the audited correction (`aml_admin_credit_question`), which records before/after
 in `aml.result_corrections` and can only improve a result (unlocks are never revoked).
 

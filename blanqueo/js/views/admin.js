@@ -1,10 +1,47 @@
-import { h, append, clear, icon, toast, date, pct, confirmDialog, promptDialog, CHAPTER_LABEL, MODE_LABEL } from '../ui.js';
-import { api } from '../api.js';
+import { h, append, clear, icon, toast, date, pct, confirmDialog, promptDialog, CHAPTER_LABEL, MODE_LABEL, TYPE_LABEL, KIND_LABEL } from '../ui.js';
+import { api, ApiError } from '../api.js';
+
+// ---------------------------------------------------------------- input validation (OPQA B-08, B-09, B-10)
+const THRESHOLD_HELP = 'Escribe dos números enteros entre 1 y 100 separados por una barra (global/capítulo), por ejemplo 80/80.';
+const FACTOR_HELP = 'El factor de tiempo debe ser un número entre 1,00 y 3,00 (por ejemplo 1,25 o 1.5).';
+
+// «80/80», «85 / 90» -> { total, chapter }; anything else (text, decimals, out of range) -> null
+export function parseThresholds(text) {
+  const m = /^\s*(\d{1,3})\s*\/\s*(\d{1,3})\s*$/.exec(text || '');
+  if (!m) return null;
+  const total = Number(m[1]), chapter = Number(m[2]);
+  return total >= 1 && total <= 100 && chapter >= 1 && chapter <= 100 ? { total, chapter } : null;
+}
+// «1,25», «1.5», «2» -> number in [1, 3] with at most two decimals; anything else -> null
+export function parseTimeFactor(text) {
+  const t = String(text ?? '').trim().replace(',', '.');
+  if (!/^\d(\.\d{1,2})?$/.test(t)) return null;
+  const v = Number(t);
+  return v >= 1 && v <= 3 ? v : null;
+}
+const factorLabel = (v) => Number(v).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const isRangeError = (e) => e instanceof ApiError && ['CHECK_VIOLATION', 'AML_BAD_REQUEST'].includes(e.code);
+
+// ---------------------------------------------------------------- coverage table formatting (OPQA B-20)
+const STATUS_LABEL = { APPROVED: 'aprobadas', PENDING: 'pendientes', REQUIRES_REVISION: 'en revisión', REJECTED: 'rechazadas' };
+const STATUS_ORDER = ['APPROVED', 'PENDING', 'REQUIRES_REVISION', 'REJECTED'];
+function listCounts(obj, order, label) {
+  const keys = Object.keys(obj || {});
+  if (!keys.length) return '—';
+  keys.sort((a, b) => (order ? (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99) : 0) || String(a).localeCompare(String(b), 'es', { numeric: true }));
+  return h('ul', { class: 'plain xs' }, keys.map((k) => h('li', null, `${label(k)}: ${obj[k]}`)));
+}
+const statusCell = (o) => listCounts(o, STATUS_ORDER, (k) => STATUS_LABEL[k] || k);
+const difficultyCell = (o) => listCounts(o, null, (k) => `Nivel ${k}`);
+const kindCell = (o) => listCounts(o, ['theory', 'practice'], (k) => KIND_LABEL[k] || k);
+const typeCell = (o) => listCounts(o, Object.keys(TYPE_LABEL), (k) => TYPE_LABEL[k] || k);
 
 export async function render(el, { state }) {
   if (!state.isAdmin) { append(clear(el), h('p', null, 'Acceso restringido.')); return; }
   const [o, allowed, candidates, corrHistory] = await Promise.all([api.admin.overview(), api.admin.allowed(),
     api.admin.correctionCandidates(), api.admin.correctionHistory()]);
+  const rerender = () => render(el, { state });
+
   const newEmail = h('input', { type: 'email', placeholder: 'correo@gmail.com', 'aria-label': 'Correo a autorizar' });
   const newRole = h('select', { 'aria-label': 'Rol', style: { width: 'auto' } }, h('option', { value: 'student' }, 'Estudiante'), h('option', { value: 'admin' }, 'Administrador'));
   const access = h('section', { class: 'card stack', style: { marginTop: '16px' } }, h('h2', null, 'Cuentas autorizadas'),
@@ -13,18 +50,23 @@ export async function render(el, { state }) {
       h('div', { class: 'body' }, h('div', { class: 'small' }, a.email), h('div', { class: 'sub' }, a.role === 'admin' ? 'Administrador' : 'Estudiante')),
       h('button', { class: 'btn sm ghost', onclick: async () => {
         if (!(await confirmDialog({ title: 'Retirar acceso', body: `${a.email} dejará de poder usar la plataforma. Sus datos se conservan.`, ok: 'Retirar', danger: true }))) return;
-        try { await api.admin.allow(a.email, a.role, false); render(el, { state }); } catch (e) { toast(e.message); } } }, 'Retirar')))),
+        try { await api.admin.allow(a.email, a.role, false); rerender(); } catch (e) { toast(e.message); } } }, 'Retirar')))),
     h('div', { class: 'row' }, newEmail, newRole, h('button', { class: 'btn sm primary', onclick: async () => {
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(newEmail.value.trim())) return toast('Introduce un correo válido');
-      try { await api.admin.allow(newEmail.value.trim(), newRole.value, true); render(el, { state }); } catch (e) { toast(e.message); } } }, 'Autorizar')));
+      try { await api.admin.allow(newEmail.value.trim(), newRole.value, true); rerender(); } catch (e) { toast(e.message); } } }, 'Autorizar')));
+
   const file = h('input', { type: 'file', accept: 'application/json', 'aria-label': 'Archivo de importación' });
   const importBtn = h('button', { class: 'btn primary sm', onclick: async () => {
       const f = file.files?.[0]; if (!f) return toast('Selecciona el archivo JSON generado con build_import.py');
+      let payload;
+      try { payload = JSON.parse(await f.text()); } catch { return toast('El archivo no es un JSON válido. Usa el archivo generado con build_import.py.'); }
+      if (!payload || typeof payload !== 'object' || Array.isArray(payload) || !Array.isArray(payload.questions)) {
+        return toast('El archivo no tiene el formato de importación esperado (falta la lista «questions»). Usa el archivo generado con build_import.py.');
+      }
       importBtn.disabled = true;
       try {
-        const payload = JSON.parse(await f.text());
         // import in chunks so large banks stay under request limits
-        const qs = payload.questions || [];
+        const qs = payload.questions;
         let res = await api.admin.import({ topics: payload.topics, concepts: payload.concepts, questions: [], validation_records: [] });
         const totals = { questions_written: 0, unchanged: 0, conflicts: [] };
         for (let i = 0; i < qs.length; i += 150) {
@@ -36,75 +78,104 @@ export async function render(el, { state }) {
         for (let i = 0; i < recs.length; i += 300) nrec += (await api.admin.import({ validation_records: recs.slice(i, i + 300) })).validation_records;
         toast(`Importación: ${totals.questions_written} escritas, ${totals.unchanged} sin cambios, ${nrec} registros QA, ${totals.conflicts.length} conflictos`);
         if (totals.conflicts.length) console.warn('Conflictos', totals.conflicts);
-        render(el, { state });
-      } catch (e) { toast(e.message); } finally { importBtn.disabled = false; }
+        rerender();
+      } catch (e) { toast(e instanceof ApiError ? e.message : 'No se ha podido completar la importación. Revisa el archivo e inténtalo de nuevo.'); }
+      finally { importBtn.disabled = false; }
     } }, 'Importar');
 
   const download = async () => {
-    const data = await api.admin.exportQa();
-    const blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
-    const a = h('a', { href: URL.createObjectURL(blob), download: `qa-export-${new Date().toISOString().slice(0, 10)}.json` });
-    document.body.append(a); a.click(); a.remove();
+    try {
+      const data = await api.admin.exportQa();
+      const blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
+      const a = h('a', { href: URL.createObjectURL(blob), download: `qa-export-${new Date().toISOString().slice(0, 10)}.json` });
+      document.body.append(a); a.click(); a.remove();
+    } catch (e) { toast(e.message); }
   };
 
-  append(clear(el), 
-    h('div', { class: 'page-head' }, h('div', null, h('h1', null, 'Administración'), h('p', null, 'Banco de preguntas, validación, incidencias y configuración.')),
-      h('button', { class: 'btn sm', onclick: download }, 'Exportar informe QA')),
-    access,
-    h('section', { class: 'card', style: { marginTop: '16px' } }, h('h2', null, 'Cobertura del banco'),
-      h('div', { class: 'scroll-x' }, h('table', { class: 'simple' },
-        h('thead', null, h('tr', null, ['Módulo', 'Disponibles', 'Estados (versión actual)', 'Desactivadas', 'Dificultad', 'Teoría/Práctica', 'Conceptos cubiertos'].map((t) => h('th', null, t)))),
-        h('tbody', null, o.coverage.map((c) => h('tr', null, h('td', null, CHAPTER_LABEL[c.chapter_id]), h('td', null, c.servable),
-          h('td', { class: 'small' }, JSON.stringify(c.by_status || {})), h('td', null, c.disabled),
-          h('td', { class: 'small' }, JSON.stringify(c.by_difficulty || {})), h('td', { class: 'small' }, JSON.stringify(c.by_kind || {})),
-          h('td', null, `${c.concepts_covered}/${c.concepts}`))))))),
-    h('section', { class: 'card', style: { marginTop: '16px' } }, h('h2', null, `Informes de estudiantes (${o.reports.length})`),
-      o.reports.length ? h('div', { class: 'list' }, o.reports.map((r) => h('div', { class: 'item' },
-        h('div', { class: 'body' }, h('div', { class: 'title small' }, `${r.question_id} v${r.version} · ${date(r.created_at)}`),
-          h('div', { class: 'small' }, r.stem), h('div', { class: 'sub' }, `Motivo: ${r.reason}`)),
-        h('div', { class: 'actions row' },
-          h('button', { class: 'btn sm', onclick: async () => { try { await api.admin.updateReport(r.id, 'in_review', null); render(el, { state }); } catch (e) { toast(e.message); } } }, 'En revisión'),
-          h('button', { class: 'btn sm danger', onclick: async () => {
-            const ok = await confirmDialog({ title: 'Confirmar error', body: 'La pregunta se desactivará hasta importar una versión corregida y revalidada.', ok: 'Confirmar error', danger: true });
-            if (ok) { try { await api.admin.updateReport(r.id, 'confirmed_error', 'Confirmado por administración'); render(el, { state }); } catch (e) { toast(e.message); } } } }, 'Error confirmado'),
-          h('button', { class: 'btn sm ghost', onclick: async () => { try { await api.admin.updateReport(r.id, 'dismissed', null); render(el, { state }); } catch (e) { toast(e.message); } } }, 'Descartar')))))
-        : h('p', { class: 'empty' }, 'No hay informes abiertos.')),
-    corrections(candidates, corrHistory),
-    h('div', { class: 'grid g2', style: { marginTop: '16px' } },
-      h('section', { class: 'card stack' }, h('h2', null, 'Desactivar o reactivar una pregunta'),
-        (() => {
-          const qid = h('input', { type: 'text', placeholder: 'Q-CH2-0001', 'aria-label': 'Identificador' });
-          return h('div', { class: 'stack' }, qid, h('div', { class: 'row' },
-            h('button', { class: 'btn sm danger', onclick: async () => {
-              const reason = await promptDialog({ title: 'Motivo de la desactivación', placeholder: 'Motivo…' });
-              if (reason) { try { await api.admin.setActive(qid.value.trim(), false, reason); toast('Desactivada'); } catch (e) { toast(e.message); } } } }, 'Desactivar'),
-            h('button', { class: 'btn sm', onclick: async () => { try { await api.admin.setActive(qid.value.trim(), true, null); toast('Reactivada'); } catch (e) { toast(e.message); } } }, 'Reactivar')));
-        })(),
-        h('h2', { style: { marginTop: '10px' } }, 'Importar preguntas validadas'),
-        h('p', { class: 'small muted' }, 'Archivo generado con project/aml/tools/build_import.py desde el repositorio privado. Las versiones existentes no se sobrescriben.'),
-        h('div', { class: 'row' }, file, importBtn)),
-      h('section', { class: 'card stack' }, h('h2', null, 'Estudiantes y adaptaciones de tiempo'),
-        h('div', { class: 'list' }, (o.students || []).map((s) => h('div', { class: 'item' }, h('div', { class: 'body' }, h('div', { class: 'small' }, s.email),
-          h('div', { class: 'sub' }, `Factor de tiempo ×${s.time_factor}${s.is_test_user ? ' · cuenta de pruebas' : ''}`)),
-          h('button', { class: 'btn sm', onclick: async () => {
-            const v = await promptDialog({ title: `Factor de tiempo para ${s.email}`, body: 'Entre 1.00 y 3.00. Se aplica a exámenes nuevos.', placeholder: String(s.time_factor) });
-            if (v) { try { await api.admin.setStudent(s.email, Number(v.replace(',', '.')), s.is_test_user); render(el, { state }); } catch (e) { toast(e.message); } } } }, 'Cambiar'))))),
-        h('h2', { style: { marginTop: '10px' } }, 'Umbrales de aprobado'),
-        h('div', { class: 'scroll-x' }, h('table', { class: 'simple' }, h('tbody', null, o.chapters_config.map((c) => h('tr', null, h('td', null, CHAPTER_LABEL[c.id]),
-          h('td', null, `${c.pass_total_pct}% global / ${c.pass_chapter_pct}% capítulo`),
-          h('td', null, h('button', { class: 'btn sm ghost', onclick: async () => {
-            const v = await promptDialog({ title: `Umbral de ${CHAPTER_LABEL[c.id]}`, body: 'Formato: global/capítulo, por ejemplo 80/80. Se aplica a intentos nuevos.', placeholder: `${c.pass_total_pct}/${c.pass_chapter_pct}` });
-            const m = /^(\d{1,3})\s*\/\s*(\d{1,3})$/.exec(v || '');
-            if (m) { await api.admin.setThresholds(c.id, Number(m[1]), Number(m[2])); render(el, { state }); } } }, 'Editar'))))))))),
-    h('div', { class: 'grid g2', style: { marginTop: '16px' } },
-      h('section', { class: 'card' }, h('h2', null, 'Preguntas con peor rendimiento'),
-        o.question_stats.length ? h('div', { class: 'scroll-x' }, h('table', { class: 'simple' }, h('tbody', null, o.question_stats.map((q) => h('tr', null, h('td', null, q.question_id),
-          h('td', null, `${q.accuracy}% acierto`), h('td', null, `${q.answers} respuestas`), h('td', null, `${q.timeouts} sin tiempo`))))))
-          : h('p', { class: 'empty' }, 'Aún no hay datos suficientes (se excluyen las cuentas de prueba).')),
-      h('section', { class: 'card' }, h('h2', null, 'Errores técnicos del motor de exámenes'),
-        o.errors.length ? h('div', { class: 'list' }, o.errors.map((e) => h('details', { class: 'item' },
-          h('summary', null, `${date(e.created_at)} · ${e.context}`), h('pre', { class: 'xs', style: { whiteSpace: 'pre-wrap' } }, JSON.stringify(e.detail, null, 1)))))
-          : h('p', { class: 'empty' }, 'Sin errores registrados.')));
+  const head = h('div', { class: 'page-head' }, h('div', null, h('h1', null, 'Administración'), h('p', null, 'Banco de preguntas, validación, incidencias y configuración.')),
+    h('button', { class: 'btn sm', onclick: download }, 'Exportar informe QA'));
+
+  const coverage = h('section', { class: 'card', style: { marginTop: '16px' }, 'aria-labelledby': 'h-cov' }, h('h2', { id: 'h-cov' }, 'Cobertura del banco'),
+    h('div', { class: 'scroll-x' }, h('table', { class: 'simple' },
+      h('thead', null, h('tr', null, ['Módulo', 'Disponibles', 'Estados (versión actual)', 'Desactivadas', 'Dificultad', 'Teoría/Práctica', 'Tipos', 'Conceptos cubiertos'].map((t) => h('th', { scope: 'col' }, t)))),
+      h('tbody', null, (o.coverage || []).map((c) => h('tr', null, h('td', null, CHAPTER_LABEL[c.chapter_id]), h('td', null, c.servable),
+        h('td', { class: 'small' }, statusCell(c.by_status)), h('td', null, c.disabled),
+        h('td', { class: 'small' }, difficultyCell(c.by_difficulty)), h('td', { class: 'small' }, kindCell(c.by_kind)),
+        h('td', { class: 'small' }, typeCell(c.by_type)),
+        h('td', null, `${c.concepts_covered}/${c.concepts}`)))))));
+
+  const reports = h('section', { class: 'card', style: { marginTop: '16px' } }, h('h2', null, `Informes de estudiantes (${o.reports.length})`),
+    o.reports.length ? h('div', { class: 'list' }, o.reports.map((r) => h('div', { class: 'item' },
+      h('div', { class: 'body' }, h('div', { class: 'title small' }, `${r.question_id} v${r.version} · ${date(r.created_at)}`),
+        h('div', { class: 'small' }, r.stem), h('div', { class: 'sub' }, `Motivo: ${r.reason}`)),
+      h('div', { class: 'actions row' },
+        h('button', { class: 'btn sm', onclick: async () => { try { await api.admin.updateReport(r.id, 'in_review', null); rerender(); } catch (e) { toast(e.message); } } }, 'En revisión'),
+        h('button', { class: 'btn sm danger', onclick: async () => {
+          // B-21: the question stays disabled until a corrected, re-validated version is imported (enforced by the server, 020)
+          const ok = await confirmDialog({ title: 'Confirmar error',
+            body: 'La pregunta se desactivará y no se podrá reactivar hasta importar una versión corregida y revalidada. Después podrás corregir los resultados afectados.',
+            ok: 'Confirmar error', danger: true });
+          if (ok) { try { await api.admin.updateReport(r.id, 'confirmed_error', 'Confirmado por administración'); rerender(); } catch (e) { toast(e.message); } } } }, 'Error confirmado'),
+        h('button', { class: 'btn sm ghost', onclick: async () => { try { await api.admin.updateReport(r.id, 'dismissed', null); rerender(); } catch (e) { toast(e.message); } } }, 'Descartar')))))
+      : h('p', { class: 'empty' }, 'No hay informes abiertos.'));
+
+  const qid = h('input', { type: 'text', placeholder: 'Q-CH2-0001', 'aria-label': 'Identificador de la pregunta' });
+  const questionTools = h('section', { class: 'card stack' }, h('h2', null, 'Desactivar o reactivar una pregunta'),
+    h('p', { class: 'small muted' }, 'Una pregunta con un error confirmado solo puede reactivarse después de importar una versión corregida y revalidada.'),
+    h('div', { class: 'stack' }, qid, h('div', { class: 'row' },
+      h('button', { class: 'btn sm danger', onclick: async () => {
+        if (!qid.value.trim()) return toast('Indica el identificador de la pregunta.');
+        const reason = await promptDialog({ title: 'Motivo de la desactivación', placeholder: 'Motivo…' });
+        if (reason === null) return;
+        if (reason.length < 3) return toast('Indica el motivo de la desactivación.');
+        try { await api.admin.setActive(qid.value.trim(), false, reason); toast('Desactivada'); rerender(); } catch (e) { toast(e.message); } } }, 'Desactivar'),
+      h('button', { class: 'btn sm', onclick: async () => {
+        if (!qid.value.trim()) return toast('Indica el identificador de la pregunta.');
+        try { await api.admin.setActive(qid.value.trim(), true, null); toast('Reactivada'); rerender(); } catch (e) { toast(e.message); } } }, 'Reactivar'))),
+    h('h2', { style: { marginTop: '10px' } }, 'Importar preguntas validadas'),
+    h('p', { class: 'small muted' }, 'Archivo generado con project/aml/tools/build_import.py desde el repositorio privado. Las versiones existentes no se sobrescriben.'),
+    h('div', { class: 'row' }, file, importBtn));
+
+  const settings = h('section', { class: 'card stack' }, h('h2', null, 'Estudiantes y adaptaciones de tiempo'),
+    h('p', { class: 'small muted' }, 'El factor multiplica el tiempo de cada pregunta: 1,00 = sin adaptación, 3,00 = el triple (máximo). Se aplica a exámenes nuevos.'),
+    h('div', { class: 'list' }, (o.students || []).map((s) => h('div', { class: 'item' }, h('div', { class: 'body' }, h('div', { class: 'small' }, s.email),
+      h('div', { class: 'sub' }, `Factor de tiempo ×${factorLabel(s.time_factor)}${s.is_test_user ? ' · cuenta de pruebas' : ''}`)),
+      h('button', { class: 'btn sm', onclick: async () => {
+        const v = await promptDialog({ title: `Factor de tiempo para ${s.email}`,
+          body: 'Número entre 1,00 (sin adaptación) y 3,00 (el triple de tiempo), con coma o punto decimal, por ejemplo 1,25. Se aplica a exámenes nuevos.',
+          placeholder: factorLabel(s.time_factor), ok: 'Guardar' });
+        if (v === null || v === '') return;
+        const f = parseTimeFactor(v);
+        if (f === null) return toast(FACTOR_HELP);
+        try { await api.admin.setStudent(s.email, f, s.is_test_user); toast(`Factor de tiempo: ×${factorLabel(f)}`); rerender(); }
+        catch (e) { toast(isRangeError(e) ? FACTOR_HELP : e.message); } } }, 'Cambiar')))),
+    h('h2', { style: { marginTop: '10px' } }, 'Umbrales de aprobado'),
+    h('div', { class: 'scroll-x' }, h('table', { class: 'simple' }, h('tbody', null, o.chapters_config.map((c) => h('tr', null, h('td', null, CHAPTER_LABEL[c.id]),
+      h('td', null, `${c.pass_total_pct}% global / ${c.pass_chapter_pct}% capítulo`),
+      h('td', null, h('button', { class: 'btn sm ghost', 'aria-label': `Editar umbral de ${CHAPTER_LABEL[c.id]}`, onclick: async () => {
+        const v = await promptDialog({ title: `Umbral de ${CHAPTER_LABEL[c.id]}`,
+          body: `${THRESHOLD_HELP} Se aplica a intentos nuevos.`, placeholder: `${c.pass_total_pct}/${c.pass_chapter_pct}`, ok: 'Guardar' });
+        if (v === null || v === '') return;
+        const t = parseThresholds(v);
+        if (!t) return toast(`Valor no válido. ${THRESHOLD_HELP}`);
+        try { await api.admin.setThresholds(c.id, t.total, t.chapter); toast(`Umbral de ${CHAPTER_LABEL[c.id]}: ${t.total}/${t.chapter}`); rerender(); }
+        catch (e) { toast(isRangeError(e) ? `Valor no válido. ${THRESHOLD_HELP}` : e.message); } } }, 'Editar'))))))));
+
+  const stats = h('section', { class: 'card', 'aria-labelledby': 'h-qstats' }, h('h2', { id: 'h-qstats' }, 'Preguntas con peor rendimiento'),
+    o.question_stats.length ? h('div', { class: 'scroll-x' }, h('table', { class: 'simple' },
+      h('thead', null, h('tr', null, ['Pregunta', 'Acierto', 'Respuestas', 'Sin tiempo'].map((t) => h('th', { scope: 'col' }, t)))),
+      h('tbody', null, o.question_stats.map((q) => h('tr', null, h('td', null, q.question_id),
+        h('td', null, pct(q.accuracy)), h('td', null, q.answers), h('td', null, q.timeouts))))))
+      : h('p', { class: 'empty' }, 'Aún no hay datos suficientes (se excluyen las cuentas de prueba).'));
+  const errors = h('section', { class: 'card', 'aria-labelledby': 'h-engine' }, h('h2', { id: 'h-engine' }, 'Errores técnicos del motor de exámenes'),
+    o.errors.length ? h('div', { class: 'list' }, o.errors.map((e) => h('details', { class: 'item' },
+      h('summary', null, `${date(e.created_at)} · ${e.context}`), h('pre', { class: 'xs', style: { whiteSpace: 'pre-wrap' } }, JSON.stringify(e.detail, null, 1)))))
+      : h('p', { class: 'empty' }, 'Sin errores registrados.'));
+
+  // every section is appended explicitly (OPQA B-02: the last grid used to fall outside the append call and was discarded)
+  append(clear(el), head, access, coverage, reports, corrections(candidates, corrHistory),
+    h('div', { class: 'grid g2', style: { marginTop: '16px' } }, questionTools, settings),
+    h('div', { class: 'grid g2', style: { marginTop: '16px' } }, stats, errors));
 }
 
 // ---------------------------------------------------------------- corrección de resultados (error confirmado)

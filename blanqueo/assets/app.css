@@ -222,6 +222,9 @@ textarea{min-height:90px;resize:vertical}
 .pdf-page .hl{background:rgba(255,200,0,.45);border-radius:2px}
 .pdf-overlay{position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;flex-direction:column;padding:10px}
 .pdf-overlay .pdf{height:auto;flex:1}
+/* remaining time of the open question stays visible over the phone PDF overlay (OPQA B-05) */
+.pdf-overlay-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px 8px}
+.pdf-overlay-head [hidden]{display:none}
 
 /* charts */
 .chart svg{width:100%;height:auto;display:block}
@@ -282,6 +285,8 @@ table.simple th{font-weight:600;color:var(--muted);border-top:0}
 .card{border-radius:var(--radius)}
 .legal-links{display:flex;gap:14px;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
 .legal-links a{color:var(--muted)}
+ul.plain{list-style:none;margin:0;padding:0}
+ul.plain li{white-space:nowrap}
 /* login / landing */
 .landing{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(360px,.9fr)}
 .landing .side-art{background:linear-gradient(150deg,#2a1f3d 0%,#3f2f5c 50%,#5b4a8a 100%);color:#fffaf2;padding:clamp(28px,5vw,72px);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
@@ -297,6 +302,7 @@ table.simple th{font-weight:600;color:var(--muted);border-top:0}
 @media (max-width:900px){.landing{grid-template-columns:1fr}.landing .form-side{order:-1;padding:18px 16px 26px;place-items:stretch}.landing .form-side .card{width:100%;padding:24px}.landing .side-art{padding:28px 20px;gap:18px}.landing .side-art h1{font-size:2rem;margin:6px 0 10px}.landing .feat{grid-template-columns:1fr}.landing .side-art>.row:first-child{display:none}}
 .legal-page{max-width:860px;margin:0 auto;padding:40px 18px 70px}
 .legal-page h1{margin-bottom:6px}
+.legal-page .legal-foot{margin-top:32px}
 .legal-page h2{margin:28px 0 8px;font-size:1.25rem}
 .legal-page p,.legal-page li{color:var(--ink-2)}
 .legal-page table{width:100%;border-collapse:collapse;font-size:.92rem;margin:8px 0}

@@ -23,7 +23,8 @@ export async function render(el, { params }) {
       h('span', { style: { fontSize: '2.2rem', fontWeight: 700, color: `var(--${tone})` } }, pct(res.pct)),
       h('span', { class: 'spacer' }),
       isExam ? h('span', { class: `badge ${res.passed ? 'ok' : 'bad'}` }, icon(res.passed ? 'check' : 'x'), res.passed ? 'Aprobado' : 'No aprobado') : null,
-      h('span', { class: 'badge' }, res.classification)),
+      // the classification is shown only when it adds information to the pass badge (never «Aprobado» twice, OPQA B-12)
+      isExam && res.classification === (res.passed ? 'Aprobado' : 'No aprobado') ? null : h('span', { class: 'badge' }, res.classification)),
     h('div', { style: { margin: '10px 0 16px' } }, bar(res.pct, tone === 'ok' ? 'ok' : tone === 'bad' ? 'warn' : tone, true, 'Porcentaje de aciertos')),
     h('div', { class: 'grid g4' },
       stat('Correctas', res.correct, 'ok'), stat('Incorrectas', res.incorrect, 'bad'), stat('Sin tiempo', res.timed_out, ''),

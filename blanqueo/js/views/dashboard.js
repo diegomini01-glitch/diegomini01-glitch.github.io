@@ -35,7 +35,7 @@ export async function render(el) {
       h('div', { class: 'hero-stats' },
         hs('Nota media', pct(o.avg_exam_pct), o.avg_exam_pct === null ? 'Aún sin exámenes' : 'de tus exámenes'),
         hs('Preguntas respondidas', num(o.questions_answered), `Acierto ${pct(o.accuracy_pct)}`),
-        hs('Conceptos dominados', `${o.concepts_mastered}`, `de ${o.concepts_total} · ${o.concepts_to_review} por repasar`),
+        hs('Conceptos dominados', `${o.concepts_mastered}`, `de ${o.concepts_total} · ${o.concepts_to_review} por reforzar`),
         hs('Banco visto', `${o.bank_seen}`, `de ${o.bank_total} preguntas`))),
 
     h('div', { class: 'dash' },
@@ -47,7 +47,7 @@ export async function render(el) {
         d.open_attempt ? continueCard(d.open_attempt) : null,
         h('section', { class: 'card', 'aria-labelledby': 'h-due' },
           h('div', { class: 'card-head' }, h('h2', { id: 'h-due' }, 'Repaso recomendado'),
-            h('span', { class: `badge ${d.due_reviews.count ? 'warn' : 'ok'}` }, `${d.due_reviews.count} pendientes`)),
+            h('span', { class: `badge ${d.due_reviews.count ? 'warn' : 'ok'}` }, `${d.due_reviews.count} ${d.due_reviews.count === 1 ? 'pendiente' : 'pendientes'} de repaso`)),
           d.due_reviews.items.length
             ? h('div', { class: 'list' }, d.due_reviews.items.slice(0, 4).map((c) => h('div', { class: 'item' },
                 h('div', { class: 'ico warn' }, icon('refresh')),
@@ -89,7 +89,8 @@ export async function render(el) {
     h('p', { class: 'disclaimer', style: { marginTop: '22px' } },
       `Fuente: ${d.source?.title || 'Ley 10/2010'} — ${d.source?.version || ''}. `,
       'Los umbrales de aprobado son objetivos internos de estudio y no representan el sistema de calificación de ningún examen oficial. ',
-      'Progreso del temario = módulos aprobados; banco visto = preguntas distintas que has respondido (son datos diferentes).'));
+      'Progreso del temario = módulos aprobados; banco visto = preguntas distintas que has respondido (son datos diferentes). ',
+      'Pendientes de repaso = conceptos cuya fecha de repaso espaciado ya ha llegado; por reforzar = conceptos con dominio inferior al 60 % o con un repaso pendiente.'));
 }
 
 // Mastery by section. In the Ley 10/2010 only Chapter II is divided into sections. Status = text + icon, never colour only.

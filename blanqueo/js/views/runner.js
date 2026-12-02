@@ -25,7 +25,12 @@ export async function render(el, { params }) {
   wrap.append(left);
   append(clear(el), wrap);
 
-  const stopTimer = () => { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; } };
+  // compact copy of the question timer shown in the phone PDF overlay, so the remaining time stays visible (OPQA B-05)
+  const overlayTimer = h('span', { class: 'timer', role: 'timer', 'aria-label': 'Tiempo restante de la pregunta' });
+  const overlayClock = h('span', { class: 'row small', style: { gap: '8px' }, hidden: true }, h('span', { class: 'muted' }, 'Tiempo restante'), overlayTimer);
+  const stopTimer = () => { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; } overlayClock.hidden = true; };
+  // a pending draft must never be sent after the answer was confirmed or the attempt finished (OPQA B-18)
+  const cancelDraft = () => { clearTimeout(draftTimer); draftTimer = null; };
   const onVisible = () => { if (document.visibilityState === 'visible' && !busy && !pendingFeedback) refresh(); };
   document.addEventListener('visibilitychange', onVisible);
   onCleanup(() => { stopTimer(); clearTimeout(draftTimer); document.removeEventListener('visibilitychange', onVisible); viewer?.destroy(); });
@@ -34,14 +39,33 @@ export async function render(el, { params }) {
     try { st = await api.attempt(id); draw(); } catch (e) { toast(e.message); }
   }
 
+  // the toggle label and state follow the panel (OPQA B-04)
+  function syncPdfButtons() {
+    left.querySelectorAll('.pdf-toggle').forEach((b) => {
+      b.replaceChildren(icon(pdfOpen ? 'x' : 'file'), pdfOpen ? 'Cerrar PDF' : 'Consultar PDF');
+      b.setAttribute('aria-expanded', String(pdfOpen));
+    });
+  }
+
   function togglePdf(force) {
+    const was = pdfOpen;
     pdfOpen = force ?? !pdfOpen;
     const wide = window.matchMedia('(min-width: 1100px)').matches;
-    if (!pdfOpen) { viewer?.destroy(); viewer = null; pdfHolder.remove(); document.querySelector('.pdf-overlay')?.remove(); wrap.classList.remove('with-pdf'); return; }
+    if (!pdfOpen) {
+      viewer?.destroy(); viewer = null; pdfHolder.remove(); document.querySelector('.pdf-overlay')?.remove(); wrap.classList.remove('with-pdf');
+      syncPdfButtons();
+      if (was && !wide) left.querySelector('.pdf-toggle')?.focus({ preventScroll: true });
+      return;
+    }
     viewer = createViewer({ page: 1, compact: wide, onClose: () => togglePdf(false) });
     clear(pdfHolder).append(viewer.el);
     if (wide) { wrap.classList.add('with-pdf'); wrap.append(pdfHolder); }
-    else document.body.append(h('div', { class: 'pdf-overlay', role: 'dialog', 'aria-label': 'Documento PDF' }, pdfHolder));
+    else {
+      document.body.append(h('div', { class: 'pdf-overlay', role: 'dialog', 'aria-label': 'Documento PDF' },
+        h('div', { class: 'pdf-overlay-head' }, h('b', { class: 'small' }, 'Documento PDF'), overlayClock),
+        pdfHolder));
+    }
+    syncPdfButtons();
   }
 
   function header(positionOverride) {
@@ -56,11 +80,11 @@ export async function render(el, { params }) {
 
   function toolButtons(extra = []) {
     return h('div', { class: 'row', style: { marginTop: '14px' } },
-      h('button', { class: 'btn', onclick: () => togglePdf() }, icon('file'), pdfOpen ? 'Cerrar PDF' : 'Consultar PDF'), ...extra);
+      h('button', { class: 'btn pdf-toggle', 'aria-expanded': String(pdfOpen), onclick: () => togglePdf() }, icon(pdfOpen ? 'x' : 'file'), pdfOpen ? 'Cerrar PDF' : 'Consultar PDF'), ...extra);
   }
 
   function draw() {
-    stopTimer();
+    stopTimer(); cancelDraft();
     clear(left);
     if (['completed', 'passed', 'failed'].includes(st.status)) return navigate(`#/resultado/${id}`);
     if (st.finished) return drawFinish();
@@ -99,10 +123,12 @@ export async function render(el, { params }) {
     try { sessionStorage.setItem(reqKey, reqId); } catch { /* private mode */ }
 
     const confirmBtn = h('button', { class: 'btn primary block', disabled: true }, 'Confirmar respuesta');
+    let confirming = false;
     const input = answerInput(q, cur.draft, (ans) => {
       confirmBtn.disabled = !input.complete();
-      clearTimeout(draftTimer);
-      draftTimer = setTimeout(() => { if (ans) api.draft(id, cur.position, ans).catch(() => {}); }, 900);
+      cancelDraft();
+      if (confirming || expired) return;
+      draftTimer = setTimeout(() => { draftTimer = null; if (ans && !confirming) api.draft(id, cur.position, ans).catch(() => {}); }, 900);
     });
     confirmBtn.disabled = !input.complete();
 
@@ -117,14 +143,15 @@ export async function render(el, { params }) {
       if (!st.timed) return;
       const rem = Math.max(0, rem0 - (performance.now() - t0));
       timerEl.replaceChildren(icon('clock'), clock(rem));
+      overlayTimer.replaceChildren(icon('clock'), clock(rem)); overlayClock.hidden = false;
       tb.style.width = `${(100 * rem) / limitMs}%`;
       const w = rem <= limitMs * 0.25, c = rem <= 5000;
-      timerEl.classList.toggle('warn', w && !c); timerEl.classList.toggle('crit', c);
+      for (const t of [timerEl, overlayTimer]) { t.classList.toggle('warn', w && !c); t.classList.toggle('crit', c); }
       timeBar.classList.toggle('warn', w && !c); timeBar.classList.toggle('crit', c);
       if (w && !warned) { warned = true; sr.textContent = `Queda un cuarto del tiempo: ${clock(rem)}`; }
       if (c && !crit) { crit = true; sr.textContent = 'Quedan 5 segundos'; }
       if (rem <= 0 && !expired) {
-        expired = true; stopTimer();
+        expired = true; stopTimer(); cancelDraft(); overlayClock.hidden = false;   // keep showing 00:00 over the PDF
         confirmBtn.disabled = true; confirmBtn.textContent = 'Tiempo agotado';
         left.querySelectorAll('input, select, .order button').forEach((x) => { x.disabled = true; });
         sr.textContent = 'Tiempo agotado';
@@ -136,7 +163,7 @@ export async function render(el, { params }) {
     confirmBtn.addEventListener('click', async () => {
       const ans = input.get();
       if (!ans || busy) return;
-      busy = true; confirmBtn.disabled = true; confirmBtn.textContent = 'Enviando…';
+      busy = true; confirming = true; cancelDraft(); confirmBtn.disabled = true; confirmBtn.textContent = 'Enviando…';
       try {
         const r = await api.submit(id, cur.position, ans, reqId);
         sessionStorage.removeItem(reqKey);
@@ -147,7 +174,7 @@ export async function render(el, { params }) {
         draw();
       } catch (e) {
         if (e instanceof ApiError && ['AML_ALREADY_ANSWERED', 'AML_CLOSED', 'AML_NOT_REVEALED'].includes(e.code)) { toast(e.message); await refresh(); }
-        else { toast(e.message + ' Pulsa de nuevo para reintentar: no se duplicará.'); confirmBtn.disabled = false; confirmBtn.textContent = 'Confirmar respuesta'; }
+        else { confirming = false; toast(e.message + ' Pulsa de nuevo para reintentar: no se duplicará.'); confirmBtn.disabled = false; confirmBtn.textContent = 'Confirmar respuesta'; }
       } finally { busy = false; }
     });
 

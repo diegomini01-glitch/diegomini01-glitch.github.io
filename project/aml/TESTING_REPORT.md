@@ -126,6 +126,31 @@ Fresh database `aml_r2` built from the final import (development run; the indepe
 * `a11y.cjs` — **0 violation groups** (22 pages; scrollable tables are now keyboard-focusable regions);
 * `greeting.cjs` — **OK** (centring at 1440/1920/2560 px unchanged).
 
+### 2h. Bug OPQA-B1 — empty / small practice pools (2026-12-02, migration 019, local only)
+* Root cause reproduced on a local DB after `rollback/019_down.sql`: a fresh student's `aml_start_practice('mistakes')` →
+  `no_valid_exam` and one `engine_errors` row `generation_failed` (validation error `empty practice set`); with 019 re-applied →
+  `AML_NO_MISTAKES` (hint in Spanish), 0 engine errors, nothing written.
+* `pytest` — **63 passed** ×2 (56 previous + 7 in `test_practice_availability.py`: no mistakes (fresh and after a perfect exam,
+  open sessions kept), one failed concept → shorter mistakes session, Práctica libre empty filters → `AML_NO_QUESTIONS` and
+  restrictive filters → shorter session, Repaso inteligente on a locked chapter / single small topic, pool count equal to
+  the generator's candidate table, RPC security); `tools/check_safeupdate.py` — 0 offenders.
+* Real bank (local copy, 1,012 questions): `journey.cjs` **JOURNEY OK** (now checks the #/errores empty state on a fresh account
+  and, after a failed exam, that the mistakes session starts); `a11y.cjs` **0 violation groups** over 24 pages (adds
+  `#/errores`, light/dark); `overflow.cjs` **OK**; `greeting.cjs` **OK**.
+
+### 2i. Operational audit fixes B-02…B-21 (2026-12-02, migration 020 + frontend, local only)
+* `pytest` — **70 passed** ×3 (63 previous + 7 in `test_admin_validation.py`: thresholds 200/80, 0/0, null → `AML_BAD_THRESHOLD`
+  with nothing changed; time factor 5, 0.5, 3.01, null → `AML_BAD_TIME_FACTOR`, 2.999 → 3.00; a question with a confirmed error
+  cannot be reactivated (`AML_CONFIRMED_ERROR`) until a corrected version is imported, then it can and the new version is
+  served; plain disable/reactivate unchanged; practice on locked chapters / impossible filters → `AML_NO_QUESTIONS`, 0 engine
+  errors (B-03, 019); SECURITY DEFINER, search_path and `authenticated`-only grants; `020_down.sql` restores 008 and 020
+  re-applies); `tools/check_safeupdate.py` — 77 functions, 0 offenders.
+* Real bank (local copy, fresh DB): `journey.cjs` **JOURNEY OK** (adds PDF toggle label, overlay timer on the phone, all admin
+  sections, no raw JSON in coverage); `a11y.cjs` **0 violation groups** over 26 pages (adds the open mobile menu, light/dark);
+  `overflow.cjs` **OK**; `greeting.cjs` **OK**; new `opqa.cjs` **OPQA CHECKS OK** (B-02, B-04, B-05, B-06, B-07, B-08, B-09, B-10,
+  B-13, B-14, B-15, B-16, B-18, B-19, B-20, B-21). The dev API now answers an unknown bearer token with 401 `PGRST301` like
+  PostgREST, so the session-expiry path is exercised.
+
 ## 3. Browser end-to-end — `e2e/journey.cjs` (Playwright, Chromium)
 **JOURNEY OK, 0 console errors.** Login → locked chapters explained → full Chapter I exam through the UI with a pause
 between questions and resume from "Continuar donde lo dejaste" (pause button absent while a question is active) →
